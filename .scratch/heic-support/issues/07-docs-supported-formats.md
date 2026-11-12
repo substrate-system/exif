@@ -16,7 +16,7 @@ versioning").
 (`loadFromBlob`, `removeFromBlob`), `src/cli.ts` help text, `package.json`
 `keywords` (add `heic` and `avif`)
 
-**Status:** ready-for-agent
+**Status:** done
 
 Notes:
 
@@ -25,12 +25,12 @@ Notes:
 - Do not claim animated AVIF (`avis`) or HEIF sequence support; both
   are out of scope.
 
-- [ ] The README has a short supported-formats statement covering read,
+- [x] The README has a short supported-formats statement covering read,
       strip and write
-- [ ] No doc comment on the read or strip functions and helpers
+- [x] No doc comment on the read or strip functions and helpers
       describes them as JPEG-only
-- [ ] The `stripExif` doc comment describes the HEIC and AVIF
+- [x] The `stripExif` doc comment describes the HEIC and AVIF
       behavior: same
       length, EXIF payload overwritten in place, throws on HEIF it
       cannot safely handle
-- [ ] `npm run lint` and `npm test` pass
+- [x] `npm run lint` and `npm test` pass

@@ -11,10 +11,25 @@
 
 Read and modify EXIF data in Browsers and Node.
 
+## Supported formats
+
+| Operation | Functions | Formats |
+| --- | --- | --- |
+| Read | `load` and its helpers | JPEG, HEIC, AVIF |
+| Strip | `stripExif` and its helpers | JPEG, PNG, WebP, HEIC, AVIF |
+| Write | `insert`, `dump` and their helpers | JPEG only |
+
+HEIC and AVIF are still images in a HEIF container. Image sequences and
+animated AVIF are not supported. Stripping a HEIC or AVIF overwrites the
+EXIF payload in place, so the output is the same length as the input.
+`stripExif` throws if it recognizes a HEIF file but cannot safely locate
+or remove its EXIF. It returns unrecognized formats unchanged.
+
 <details><summary><h2>Contents</h2></summary>
 
 <!-- toc -->
 
+- [Supported formats](#supported-formats)
 - [Install](#install)
 - [Example](#example)
   * [Read EXIF data](#read-exif-data)
@@ -68,12 +83,13 @@ const info = getSummary(exif)
 
 ### Remove EXIF data
 
-Just remove all the exif data from an image.
+Just remove all the exif data from an image. Works with JPEG, PNG, WebP,
+HEIC and AVIF.
 
 ```ts
 import { stripExif } from '@substrate-system/exif/remove'
 
-const stripped = stripExif(jpeg)  // => Uint8Array
+const stripped = stripExif(imageBytes)  // => Uint8Array
 ```
 
 ## Browsers
@@ -198,7 +214,7 @@ const newImageBuffer = exif.insertIntoBuffer(exifBuffer, buffer)
 Available as named exports from all entry points.
 
 - `load(data: Uint8Array): Exif`
-  Parse EXIF data from a JPEG binary array.
+  Parse EXIF data from a JPEG, HEIC or AVIF binary array.
 - `dump(exifData: Exif): Uint8Array`
   Convert an EXIF object into a binary array ready for insertion.
 - `insert(exifBinary: Uint8Array, jpegData: Uint8Array): Uint8Array`
@@ -240,7 +256,8 @@ const altitude = exifData.GPS[GPSIFD.GPSAltitude]
 - `loadFromUrl(url: string): Promise<Exif>`
 - `dumpToBlob(exifData: Exif): Blob`
 - `insertIntoBlob(exifBlob: Blob, jpegBlob: Blob): Promise<Blob>`
-- `removeFromBlob(blob: Blob): Promise<Blob>` - Strip EXIF from JPEG, PNG, or WebP
+- `removeFromBlob(blob: Blob): Promise<Blob>` - Strip EXIF from JPEG,
+  PNG, WebP, HEIC or AVIF
 
 #### Node JS
 
@@ -250,7 +267,8 @@ const altitude = exifData.GPS[GPSIFD.GPSAltitude]
 - `loadFromBuffer(buffer: Buffer): Exif`
 - `dumpToBuffer(exifData: Exif): Buffer`
 - `insertIntoBuffer(exifBuffer: Buffer, jpegBuffer: Buffer): Buffer`
-- `removeFromBuffer(buffer: Buffer): Buffer` - Strip EXIF from JPEG, PNG, or WebP
+- `removeFromBuffer(buffer: Buffer): Buffer` - Strip EXIF from JPEG,
+  PNG, WebP, HEIC or AVIF
 - `modifyFile(input: string, output: string, callback: (data: Exif) => Exif): void`
 
 #### GPS Helper
@@ -282,12 +300,16 @@ exif --help
 
 ### Strip EXIF data
 
+Works with JPEG, PNG, WebP, HEIC and AVIF files.
+
 ```sh
 exif strip photo.jpg
-exif strip photo.jpg -o photo-clean.jpg
+exif strip photo.heic -o photo-clean.heic
 ```
 
 ### Print EXIF summary as JSON
+
+Works with JPEG, HEIC and AVIF files.
 
 ```sh
 exif print photo.jpg

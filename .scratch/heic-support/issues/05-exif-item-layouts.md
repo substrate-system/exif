@@ -14,18 +14,18 @@ contains").
 **Touches:** `src/heif.ts`, `src/remove.ts`, the test-only HEIF builder,
 the node HEIF test file
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] An Exif item stored in `idat` (construction method 1) loads the
+- [x] An Exif item stored in `idat` (construction method 1) loads the
       expected tags and is neutralized, with every byte outside its
       payload unchanged
-- [ ] An Exif payload split across two extents loads the expected tags
+- [x] An Exif payload split across two extents loads the expected tags
       (extents concatenated) and is neutralized across both extents
-- [ ] With two Exif items, `load()` returns the tags of the item linked
+- [x] With two Exif items, `load()` returns the tags of the item linked
       by `cdsc` to the `pitm` primary item, regardless of item order
-- [ ] With two Exif items and no `cdsc` link to the primary item,
+- [x] With two Exif items and no `cdsc` link to the primary item,
       `load()` returns the first Exif item's tags
-- [ ] With two Exif items, `stripExif()` neutralizes both, and `load()`
+- [x] With two Exif items, `stripExif()` neutralizes both, and `load()`
       on the result returns empty IFDs
-- [ ] An Exif payload shorter than 18 bytes is zero-filled entirely,
+- [x] An Exif payload shorter than 18 bytes is zero-filled entirely,
       with the file length unchanged

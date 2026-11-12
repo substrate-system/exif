@@ -17,6 +17,9 @@ import { GPSVersionID, GPSDateStamp } from '../src/tags/gps-ifd.js'
 import * as exif from '../src/node.js'
 
 import './remove.js'
+import './heic.js'
+import './heif-variants.js'
+import './avif.js'
 
 // When bundled and piped to node, we need to use process.cwd()
 const testFilesDir = path.join(process.cwd(), 'test', 'files')

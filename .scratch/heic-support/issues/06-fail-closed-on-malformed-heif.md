@@ -13,7 +13,7 @@ Spec: `specs/heic-support.md` (section "Fail closed").
 **Touches:** `src/heif.ts`, `src/remove.ts`, `src/index.ts`, the
 test-only HEIF builder, the node HEIF test file
 
-**Status:** ready-for-agent
+**Status:** done
 
 Notes:
 
@@ -23,16 +23,16 @@ Notes:
   and against the bytes remaining before use. No loop or allocation is
   driven by an unchecked count.
 
-- [ ] A HEIF buffer truncated mid-box makes both functions throw
-- [ ] A box whose declared size runs past its parent or the file makes
+- [x] A HEIF buffer truncated mid-box makes both functions throw
+- [x] A box whose declared size runs past its parent or the file makes
       both functions throw
-- [ ] A HEIF with no `meta` box makes both functions throw
-- [ ] An `iinf` or `iloc` entry count far larger than the remaining
+- [x] A HEIF with no `meta` box makes both functions throw
+- [x] An `iinf` or `iloc` entry count far larger than the remaining
       bytes (for example 0xFFFFFFFF) makes both functions throw promptly,
       without hanging or allocating a large amount of memory
-- [ ] An Exif extent that lies past the end of the file makes both
+- [x] An Exif extent that lies past the end of the file makes both
       functions throw
-- [ ] An Exif extent in `idat` that lies outside the `idat` data makes
+- [x] An Exif extent in `idat` that lies outside the `idat` data makes
       both functions throw
-- [ ] An Exif item using construction method 2 makes `stripExif()` throw
-- [ ] In every throwing case, the input buffer is not modified
+- [x] An Exif item using construction method 2 makes `stripExif()` throw
+- [x] In every throwing case, the input buffer is not modified

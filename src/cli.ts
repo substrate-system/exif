@@ -17,7 +17,7 @@ interface StripArgs extends FileArgs {
 yargs(hideBin(process.argv))
     .command<StripArgs>(
         'strip <file>',
-        'Strip EXIF metadata from an image file',
+        'Strip EXIF metadata from a JPEG, PNG, WebP, HEIC or AVIF file',
         (yargs:Argv) => {
             return yargs
                 .positional('file', {
@@ -59,7 +59,7 @@ yargs(hideBin(process.argv))
     )
     .command<FileArgs>(
         'print <file>',
-        'Print EXIF metadata as JSON',
+        'Print EXIF metadata as JSON (JPEG, HEIC or AVIF)',
         (yargs:Argv) => {
             return yargs
                 .positional('file', {

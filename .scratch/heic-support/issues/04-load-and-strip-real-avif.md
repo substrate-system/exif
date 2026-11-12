@@ -19,7 +19,7 @@ builder, `test/browser.ts`, `test/types.d.ts` (module declaration for
 `*.avif`), `package.json` (`test:browser` script gets
 `--loader:.avif=binary`)
 
-**Status:** ready-for-agent
+**Status:** done
 
 Notes:
 
@@ -36,19 +36,19 @@ Notes:
 - Match `avif` explicitly in detection. Do not branch on the brand
   anywhere after detection.
 
-- [ ] `load()` on the AVIF fixture returns a non-empty `0th` IFD
-- [ ] `stripExif()` on the AVIF fixture returns a buffer of the same
+- [x] `load()` on the AVIF fixture returns a non-empty `0th` IFD
+- [x] `stripExif()` on the AVIF fixture returns a buffer of the same
       length, a different reference, and leaves the input unmodified
-- [ ] `load()` on the stripped AVIF returns empty IFDs and a null
+- [x] `load()` on the stripped AVIF returns empty IFDs and a null
       thumbnail
-- [ ] Every byte that differs between the AVIF input and output falls
+- [x] Every byte that differs between the AVIF input and output falls
       within one contiguous span no longer than the original Exif
       payload
-- [ ] Stripping the stripped AVIF again yields identical bytes
-- [ ] In the browser run, `createImageBitmap` decodes both the original
+- [x] Stripping the stripped AVIF again yields identical bytes
+- [x] In the browser run, `createImageBitmap` decodes both the original
       and the stripped AVIF to the same width and height
-- [ ] `removeFromBlob()` on an `image/avif` Blob of the fixture returns
+- [x] `removeFromBlob()` on an `image/avif` Blob of the fixture returns
       a Blob with type `image/avif` whose EXIF loads as empty
-- [ ] A synthetic HEIF whose `ftyp` has major brand `avif` and no `mif1`
+- [x] A synthetic HEIF whose `ftyp` has major brand `avif` and no `mif1`
       compatible brand is recognized: `load()` returns its tags and
       `stripExif()` neutralizes them

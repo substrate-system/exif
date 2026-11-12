@@ -15,7 +15,7 @@ neutralized payload contains", "Orientation is safe to drop").
 JPEG, PNG and WebP checks), `src/heif.ts`, node test file that holds the
 HEIC fixture tests
 
-**Status:** ready-for-agent
+**Status:** done
 
 Notes:
 
@@ -29,14 +29,14 @@ Notes:
   the input.
 - Unrecognized non-HEIF formats keep returning the input unchanged.
 
-- [ ] `stripExif()` on the HEIC fixture returns a buffer with the same
+- [x] `stripExif()` on the HEIC fixture returns a buffer with the same
       length as the input and a different reference
-- [ ] The input buffer is byte-for-byte unchanged after the call
-- [ ] `load()` on the stripped buffer returns empty IFDs and a null
+- [x] The input buffer is byte-for-byte unchanged after the call
+- [x] `load()` on the stripped buffer returns empty IFDs and a null
       thumbnail
-- [ ] Every byte that differs between input and output falls within one
+- [x] Every byte that differs between input and output falls within one
       contiguous span no longer than the original Exif payload (88
       bytes for the fixture)
-- [ ] Stripping the stripped buffer again yields identical bytes
-- [ ] `removeFromBlob()` on an `image/heic` Blob of the fixture returns
+- [x] Stripping the stripped buffer again yields identical bytes
+- [x] `removeFromBlob()` on an `image/heic` Blob of the fixture returns
       a Blob with type `image/heic` whose EXIF loads as empty

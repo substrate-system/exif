@@ -33,7 +33,7 @@
     "lint": "eslint \"./**/*.{ts,js}\"",
     "test": "npm run test:node && npm run test:browser",
     "test:node": "esbuild ./test/index.ts --bundle --platform=node --format=esm | node",
-    "test:browser": "esbuild ./test/browser.ts --bundle --loader:.jpg=binary | tapout",
+    "test:browser": "esbuild ./test/browser.ts --bundle --loader:.jpg=binary --loader:.heic=binary --loader:.avif=binary | tapout",
     "build-cjs": "esbuild $(find src/** -maxdepth 1 -name '*.ts' ! -name 'node.ts' ! -name 'cli.ts') --format=cjs --keep-names --tsconfig=tsconfig.build.json --outdir=./dist --out-extension:.js=.cjs --sourcemap",
     "build-cjs:min": "esbuild $(find src/** -maxdepth 1 -name '*.ts' ! -name 'node.ts' ! -name 'cli.ts') --format=cjs --minify --keep-names --tsconfig=tsconfig.build.json --outdir=./dist --out-extension:.js=.min.cjs --sourcemap",
     "build-esm": "esbuild $(find src/** -maxdepth 1 -name '*.ts' ! -name 'node.ts' ! -name 'cli.ts') --format=esm --metafile=dist/meta.json --keep-names --tsconfig=tsconfig.build.json --outdir=./dist --sourcemap && tsc --emitDeclarationOnly --project tsconfig.build.json --outDir dist",
@@ -84,6 +84,8 @@
   },
   "keywords": [
     "jpeg",
+    "heic",
+    "avif",
     "exif",
     "metadata"
   ],

@@ -22,14 +22,14 @@ export function uint8ArrayToBuffer (arr:Uint8Array):Buffer {
 }
 
 /**
- * Load EXIF data from a Buffer
+ * Load EXIF data from a JPEG, HEIC or AVIF Buffer
  */
 export function loadFromBuffer (buffer:Buffer):Exif {
     return load(bufferToUint8Array(buffer))
 }
 
 /**
- * Load EXIF data from a file path
+ * Load EXIF data from a JPEG, HEIC or AVIF file path
  */
 export function loadFromFile (filePath:string):Exif {
     const buffer = fs.readFileSync(filePath)
@@ -56,7 +56,8 @@ export function insertIntoBuffer (exif:Buffer, jpeg:Buffer):Buffer {
 }
 
 /**
- * Remove EXIF data from JPEG Buffer
+ * Remove EXIF data from a JPEG, PNG, WebP, HEIC or AVIF Buffer.
+ * See `stripExif` for per-format behavior and when it throws.
  */
 export function removeFromBuffer (jpeg:Buffer):Buffer {
     const result = stripExif(bufferToUint8Array(jpeg))

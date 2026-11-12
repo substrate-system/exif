@@ -7,16 +7,22 @@ import {
     RIFF_HEADER,
     WEBP_HEADER
 } from './util.js'
+import { isHeif, findExifItems } from './heif.js'
 
 /**
  * Strip EXIF metadata from an image buffer.
  *
  * Automatically detects the image format via magic bytes and removes
- * EXIF data accordingly. Supports JPEG, PNG, and WebP formats.
+ * EXIF data accordingly. Supports JPEG, PNG, WebP, HEIC and AVIF.
  *
  * @param buffer - The raw image data as a Uint8Array
  * @returns A new Uint8Array with EXIF data removed. If the format is
- *   unrecognized, the original buffer is returned unchanged.
+ *   unrecognized, the original buffer is returned unchanged. For HEIC
+ *   and AVIF the result is always a new copy, even with no EXIF, and the
+ *   input is never modified.
+ * @throws If a HEIC or AVIF file is malformed, or its EXIF cannot be
+ *   safely located or removed (for example an Exif item stored with
+ *   construction method 2). It never returns bytes that only look clean.
  *
  * @example
  * ```ts
@@ -30,6 +36,10 @@ import {
  * - **JPEG**: Removes APP1 segments containing the "Exif\0\0" header
  * - **PNG**: Removes eXIf chunks
  * - **WebP**: Removes EXIF chunks and updates the RIFF size header
+ * - **HEIC and AVIF**: Overwrites each Exif item payload in place (on a
+ *   copy) with an empty EXIF block padded with zeros. The output has the
+ *   same length as the input and every other byte is unchanged. The
+ *   Exif item itself stays declared in the container.
  * - Other APP1 data (like XMP) is preserved in JPEGs
  */
 export function stripExif (buffer:Uint8Array):Uint8Array {
@@ -51,8 +61,58 @@ export function stripExif (buffer:Uint8Array):Uint8Array {
         return stripWebPExif(buffer)
     }
 
+    if (isHeif(buffer)) {
+        return stripHeifExif(buffer)
+    }
+
     // If unknown, return as is
     return buffer
+}
+
+/**
+ * A minimal empty EXIF item payload: `exif_tiff_header_offset` 0, then a
+ * big-endian TIFF header (IFD0 at offset 8), then an IFD0 with no entries
+ * and no next IFD.
+ */
+const EMPTY_HEIF_EXIF = new Uint8Array([
+    0, 0, 0, 0,  // exif_tiff_header_offset
+    0x4d, 0x4d, 0, 42, 0, 0, 0, 8,  // 'MM', 42, IFD0 offset
+    0, 0,  // IFD0 entry count
+    0, 0, 0, 0  // next IFD offset
+])
+
+/**
+ * Overwrite every Exif item payload in place, on a copy, so no box size
+ * or `iloc` offset changes. The payload becomes an empty EXIF block, then
+ * zeros to its original length. A payload too short to hold the block is
+ * zero-filled.
+ */
+function stripHeifExif (buffer:Uint8Array):Uint8Array {
+    const { items } = findExifItems(buffer)
+    // Not `buffer.slice()`: on a Node Buffer that returns a view of the
+    // same memory, so the strip would mutate the caller's input
+    const result = new Uint8Array(buffer)
+
+    for (const item of items) {
+        const total = item.extents.reduce((n, e) => n + e.length, 0)
+        const block = total < EMPTY_HEIF_EXIF.length ?
+            new Uint8Array(0) :
+            EMPTY_HEIF_EXIF
+        // The payload is the item's extents, concatenated in order
+        let written = 0
+        for (const { offset, length } of item.extents) {
+            const extent = result.subarray(offset, offset + length)
+            extent.fill(0)
+            const fromBlock = block.subarray(
+                written,
+                written + length
+            )
+            extent.set(fromBlock)
+            written += fromBlock.length
+        }
+    }
+
+    return result
 }
 
 function stripJpegExif (buffer:Uint8Array):Uint8Array {

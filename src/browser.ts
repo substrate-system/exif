@@ -22,7 +22,7 @@ export function uint8ArrayToBlob (arr:Uint8Array, type = 'image/jpeg'):Blob {
 }
 
 /**
- * Load EXIF data from a Blob
+ * Load EXIF data from a JPEG, HEIC or AVIF Blob
  */
 export async function loadFromBlob (blob:Blob | File):Promise<Exif> {
     const arr = await blobToUint8Array(blob)
@@ -53,7 +53,9 @@ export async function insertIntoBlob (exif:Blob, jpeg:Blob):Promise<Blob> {
 }
 
 /**
- * Remove EXIF data from JPEG Blob
+ * Remove EXIF data from a JPEG, PNG, WebP, HEIC or AVIF Blob.
+ * Keeps the input Blob's MIME type. See `stripExif` for per-format
+ * behavior and when it throws.
  */
 export async function removeFromBlob (jpeg:Blob):Promise<Blob> {
     const arr = await blobToUint8Array(jpeg)

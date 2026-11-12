@@ -1,0 +1,717 @@
+npm notice run @substrate-system/exif@1.0.18 test
+npm notice run npm run test:node && npm run test:browser
+npm notice run @substrate-system/exif@1.0.18 test:node
+npm notice run esbuild ./test/index.ts --bundle --platform=node --format=esm | node
+TAP version 13
+# stripExif - JPEG
+ok 1 buffer size should decrease
+ok 2 should preserve SOI 0
+ok 3 should preserve SOI 1
+ok 4 should remove EXIF marker
+ok 5 should preserve SOS marker
+# stripExif - PNG
+ok 6 PNG size should decrease
+ok 7 should preserve PNG signature
+ok 8 should not contain eXIf chunk type
+ok 9 should preserve IHDR
+ok 10 should preserve IEND
+# stripExif - WebP
+ok 11 WebP size should decrease
+ok 12 should update RIFF size header
+ok 13 should remove EXIF chunk
+ok 14 should preserve image data chunk
+# stripExif - pass through
+ok 15 should return original if format unknown
+ok 16 content should be identical
+# load() reads the 0th IFD from an iPhone HEIC
+ok 17 should have a non-empty 0th IFD
+ok 18 should contain the Orientation tag
+# load() on a HEIC gives the same keys as on a JPEG
+ok 19 should have the same dictionary keys
+# stripExif() on a HEIC keeps the length and returns a copy
+ok 20 should keep the same length
+ok 21 should return a different buffer
+# stripExif() does not modify the input HEIC
+ok 22 input should be byte-for-byte unchanged
+# load() on a stripped HEIC returns empty IFDs
+ok 23 should have empty IFDs and a null thumbnail
+# stripExif() on a HEIC changes only the Exif payload bytes
+ok 24 should change some bytes
+ok 25 changed bytes should fit in one span no longer than the payload
+# stripExif() on a stripped HEIC changes nothing
+ok 26 stripping twice should equal stripping once
+# HEIF with iloc version 0 and several field widths
+ok 27 iloc v0 {"offset":4,"length":4,"base":0}: should load Make
+ok 28 iloc v0 {"offset":4,"length":4,"base":0}: should load Software
+ok 29 iloc v0 {"offset":4,"length":4,"base":0}: should keep length
+ok 30 iloc v0 {"offset":4,"length":4,"base":0}: stripped should be empty
+ok 31 iloc v0 {"offset":8,"length":4,"base":0}: should load Make
+ok 32 iloc v0 {"offset":8,"length":4,"base":0}: should load Software
+ok 33 iloc v0 {"offset":8,"length":4,"base":0}: should keep length
+ok 34 iloc v0 {"offset":8,"length":4,"base":0}: stripped should be empty
+ok 35 iloc v0 {"offset":4,"length":8,"base":0}: should load Make
+ok 36 iloc v0 {"offset":4,"length":8,"base":0}: should load Software
+ok 37 iloc v0 {"offset":4,"length":8,"base":0}: should keep length
+ok 38 iloc v0 {"offset":4,"length":8,"base":0}: stripped should be empty
+ok 39 iloc v0 {"offset":8,"length":8,"base":8}: should load Make
+ok 40 iloc v0 {"offset":8,"length":8,"base":8}: should load Software
+ok 41 iloc v0 {"offset":8,"length":8,"base":8}: should keep length
+ok 42 iloc v0 {"offset":8,"length":8,"base":8}: stripped should be empty
+ok 43 iloc v0 {"offset":4,"length":4,"base":4}: should load Make
+ok 44 iloc v0 {"offset":4,"length":4,"base":4}: should load Software
+ok 45 iloc v0 {"offset":4,"length":4,"base":4}: should keep length
+ok 46 iloc v0 {"offset":4,"length":4,"base":4}: stripped should be empty
+ok 47 iloc v0 {"offset":0,"length":4,"base":4}: should load Make
+ok 48 iloc v0 {"offset":0,"length":4,"base":4}: should load Software
+ok 49 iloc v0 {"offset":0,"length":4,"base":4}: should keep length
+ok 50 iloc v0 {"offset":0,"length":4,"base":4}: stripped should be empty
+# HEIF with iloc version 1 and several field widths
+ok 51 iloc v1 {"offset":4,"length":4,"base":0} index 0: should load Make
+ok 52 iloc v1 {"offset":4,"length":4,"base":0} index 0: should load Software
+ok 53 iloc v1 {"offset":4,"length":4,"base":0} index 0: should keep length
+ok 54 iloc v1 {"offset":4,"length":4,"base":0} index 0: stripped should be empty
+ok 55 iloc v1 {"offset":4,"length":4,"base":0} index 4: should load Make
+ok 56 iloc v1 {"offset":4,"length":4,"base":0} index 4: should load Software
+ok 57 iloc v1 {"offset":4,"length":4,"base":0} index 4: should keep length
+ok 58 iloc v1 {"offset":4,"length":4,"base":0} index 4: stripped should be empty
+ok 59 iloc v1 {"offset":4,"length":4,"base":0} index 8: should load Make
+ok 60 iloc v1 {"offset":4,"length":4,"base":0} index 8: should load Software
+ok 61 iloc v1 {"offset":4,"length":4,"base":0} index 8: should keep length
+ok 62 iloc v1 {"offset":4,"length":4,"base":0} index 8: stripped should be empty
+ok 63 iloc v1 {"offset":8,"length":4,"base":0} index 0: should load Make
+ok 64 iloc v1 {"offset":8,"length":4,"base":0} index 0: should load Software
+ok 65 iloc v1 {"offset":8,"length":4,"base":0} index 0: should keep length
+ok 66 iloc v1 {"offset":8,"length":4,"base":0} index 0: stripped should be empty
+ok 67 iloc v1 {"offset":8,"length":4,"base":0} index 4: should load Make
+ok 68 iloc v1 {"offset":8,"length":4,"base":0} index 4: should load Software
+ok 69 iloc v1 {"offset":8,"length":4,"base":0} index 4: should keep length
+ok 70 iloc v1 {"offset":8,"length":4,"base":0} index 4: stripped should be empty
+ok 71 iloc v1 {"offset":8,"length":4,"base":0} index 8: should load Make
+ok 72 iloc v1 {"offset":8,"length":4,"base":0} index 8: should load Software
+ok 73 iloc v1 {"offset":8,"length":4,"base":0} index 8: should keep length
+ok 74 iloc v1 {"offset":8,"length":4,"base":0} index 8: stripped should be empty
+ok 75 iloc v1 {"offset":4,"length":8,"base":0} index 0: should load Make
+ok 76 iloc v1 {"offset":4,"length":8,"base":0} index 0: should load Software
+ok 77 iloc v1 {"offset":4,"length":8,"base":0} index 0: should keep length
+ok 78 iloc v1 {"offset":4,"length":8,"base":0} index 0: stripped should be empty
+ok 79 iloc v1 {"offset":4,"length":8,"base":0} index 4: should load Make
+ok 80 iloc v1 {"offset":4,"length":8,"base":0} index 4: should load Software
+ok 81 iloc v1 {"offset":4,"length":8,"base":0} index 4: should keep length
+ok 82 iloc v1 {"offset":4,"length":8,"base":0} index 4: stripped should be empty
+ok 83 iloc v1 {"offset":4,"length":8,"base":0} index 8: should load Make
+ok 84 iloc v1 {"offset":4,"length":8,"base":0} index 8: should load Software
+ok 85 iloc v1 {"offset":4,"length":8,"base":0} index 8: should keep length
+ok 86 iloc v1 {"offset":4,"length":8,"base":0} index 8: stripped should be empty
+ok 87 iloc v1 {"offset":8,"length":8,"base":8} index 0: should load Make
+ok 88 iloc v1 {"offset":8,"length":8,"base":8} index 0: should load Software
+ok 89 iloc v1 {"offset":8,"length":8,"base":8} index 0: should keep length
+ok 90 iloc v1 {"offset":8,"length":8,"base":8} index 0: stripped should be empty
+ok 91 iloc v1 {"offset":8,"length":8,"base":8} index 4: should load Make
+ok 92 iloc v1 {"offset":8,"length":8,"base":8} index 4: should load Software
+ok 93 iloc v1 {"offset":8,"length":8,"base":8} index 4: should keep length
+ok 94 iloc v1 {"offset":8,"length":8,"base":8} index 4: stripped should be empty
+ok 95 iloc v1 {"offset":8,"length":8,"base":8} index 8: should load Make
+ok 96 iloc v1 {"offset":8,"length":8,"base":8} index 8: should load Software
+ok 97 iloc v1 {"offset":8,"length":8,"base":8} index 8: should keep length
+ok 98 iloc v1 {"offset":8,"length":8,"base":8} index 8: stripped should be empty
+ok 99 iloc v1 {"offset":4,"length":4,"base":4} index 0: should load Make
+ok 100 iloc v1 {"offset":4,"length":4,"base":4} index 0: should load Software
+ok 101 iloc v1 {"offset":4,"length":4,"base":4} index 0: should keep length
+ok 102 iloc v1 {"offset":4,"length":4,"base":4} index 0: stripped should be empty
+ok 103 iloc v1 {"offset":4,"length":4,"base":4} index 4: should load Make
+ok 104 iloc v1 {"offset":4,"length":4,"base":4} index 4: should load Software
+ok 105 iloc v1 {"offset":4,"length":4,"base":4} index 4: should keep length
+ok 106 iloc v1 {"offset":4,"length":4,"base":4} index 4: stripped should be empty
+ok 107 iloc v1 {"offset":4,"length":4,"base":4} index 8: should load Make
+ok 108 iloc v1 {"offset":4,"length":4,"base":4} index 8: should load Software
+ok 109 iloc v1 {"offset":4,"length":4,"base":4} index 8: should keep length
+ok 110 iloc v1 {"offset":4,"length":4,"base":4} index 8: stripped should be empty
+ok 111 iloc v1 {"offset":0,"length":4,"base":4} index 0: should load Make
+ok 112 iloc v1 {"offset":0,"length":4,"base":4} index 0: should load Software
+ok 113 iloc v1 {"offset":0,"length":4,"base":4} index 0: should keep length
+ok 114 iloc v1 {"offset":0,"length":4,"base":4} index 0: stripped should be empty
+ok 115 iloc v1 {"offset":0,"length":4,"base":4} index 4: should load Make
+ok 116 iloc v1 {"offset":0,"length":4,"base":4} index 4: should load Software
+ok 117 iloc v1 {"offset":0,"length":4,"base":4} index 4: should keep length
+ok 118 iloc v1 {"offset":0,"length":4,"base":4} index 4: stripped should be empty
+ok 119 iloc v1 {"offset":0,"length":4,"base":4} index 8: should load Make
+ok 120 iloc v1 {"offset":0,"length":4,"base":4} index 8: should load Software
+ok 121 iloc v1 {"offset":0,"length":4,"base":4} index 8: should keep length
+ok 122 iloc v1 {"offset":0,"length":4,"base":4} index 8: stripped should be empty
+# HEIF with iloc version 2 and several field widths
+ok 123 iloc v2 {"offset":4,"length":4,"base":0} index 0: should load Make
+ok 124 iloc v2 {"offset":4,"length":4,"base":0} index 0: should load Software
+ok 125 iloc v2 {"offset":4,"length":4,"base":0} index 0: should keep length
+ok 126 iloc v2 {"offset":4,"length":4,"base":0} index 0: stripped should be empty
+ok 127 iloc v2 {"offset":4,"length":4,"base":0} index 4: should load Make
+ok 128 iloc v2 {"offset":4,"length":4,"base":0} index 4: should load Software
+ok 129 iloc v2 {"offset":4,"length":4,"base":0} index 4: should keep length
+ok 130 iloc v2 {"offset":4,"length":4,"base":0} index 4: stripped should be empty
+ok 131 iloc v2 {"offset":4,"length":4,"base":0} index 8: should load Make
+ok 132 iloc v2 {"offset":4,"length":4,"base":0} index 8: should load Software
+ok 133 iloc v2 {"offset":4,"length":4,"base":0} index 8: should keep length
+ok 134 iloc v2 {"offset":4,"length":4,"base":0} index 8: stripped should be empty
+ok 135 iloc v2 {"offset":8,"length":4,"base":0} index 0: should load Make
+ok 136 iloc v2 {"offset":8,"length":4,"base":0} index 0: should load Software
+ok 137 iloc v2 {"offset":8,"length":4,"base":0} index 0: should keep length
+ok 138 iloc v2 {"offset":8,"length":4,"base":0} index 0: stripped should be empty
+ok 139 iloc v2 {"offset":8,"length":4,"base":0} index 4: should load Make
+ok 140 iloc v2 {"offset":8,"length":4,"base":0} index 4: should load Software
+ok 141 iloc v2 {"offset":8,"length":4,"base":0} index 4: should keep length
+ok 142 iloc v2 {"offset":8,"length":4,"base":0} index 4: stripped should be empty
+ok 143 iloc v2 {"offset":8,"length":4,"base":0} index 8: should load Make
+ok 144 iloc v2 {"offset":8,"length":4,"base":0} index 8: should load Software
+ok 145 iloc v2 {"offset":8,"length":4,"base":0} index 8: should keep length
+ok 146 iloc v2 {"offset":8,"length":4,"base":0} index 8: stripped should be empty
+ok 147 iloc v2 {"offset":4,"length":8,"base":0} index 0: should load Make
+ok 148 iloc v2 {"offset":4,"length":8,"base":0} index 0: should load Software
+ok 149 iloc v2 {"offset":4,"length":8,"base":0} index 0: should keep length
+ok 150 iloc v2 {"offset":4,"length":8,"base":0} index 0: stripped should be empty
+ok 151 iloc v2 {"offset":4,"length":8,"base":0} index 4: should load Make
+ok 152 iloc v2 {"offset":4,"length":8,"base":0} index 4: should load Software
+ok 153 iloc v2 {"offset":4,"length":8,"base":0} index 4: should keep length
+ok 154 iloc v2 {"offset":4,"length":8,"base":0} index 4: stripped should be empty
+ok 155 iloc v2 {"offset":4,"length":8,"base":0} index 8: should load Make
+ok 156 iloc v2 {"offset":4,"length":8,"base":0} index 8: should load Software
+ok 157 iloc v2 {"offset":4,"length":8,"base":0} index 8: should keep length
+ok 158 iloc v2 {"offset":4,"length":8,"base":0} index 8: stripped should be empty
+ok 159 iloc v2 {"offset":8,"length":8,"base":8} index 0: should load Make
+ok 160 iloc v2 {"offset":8,"length":8,"base":8} index 0: should load Software
+ok 161 iloc v2 {"offset":8,"length":8,"base":8} index 0: should keep length
+ok 162 iloc v2 {"offset":8,"length":8,"base":8} index 0: stripped should be empty
+ok 163 iloc v2 {"offset":8,"length":8,"base":8} index 4: should load Make
+ok 164 iloc v2 {"offset":8,"length":8,"base":8} index 4: should load Software
+ok 165 iloc v2 {"offset":8,"length":8,"base":8} index 4: should keep length
+ok 166 iloc v2 {"offset":8,"length":8,"base":8} index 4: stripped should be empty
+ok 167 iloc v2 {"offset":8,"length":8,"base":8} index 8: should load Make
+ok 168 iloc v2 {"offset":8,"length":8,"base":8} index 8: should load Software
+ok 169 iloc v2 {"offset":8,"length":8,"base":8} index 8: should keep length
+ok 170 iloc v2 {"offset":8,"length":8,"base":8} index 8: stripped should be empty
+ok 171 iloc v2 {"offset":4,"length":4,"base":4} index 0: should load Make
+ok 172 iloc v2 {"offset":4,"length":4,"base":4} index 0: should load Software
+ok 173 iloc v2 {"offset":4,"length":4,"base":4} index 0: should keep length
+ok 174 iloc v2 {"offset":4,"length":4,"base":4} index 0: stripped should be empty
+ok 175 iloc v2 {"offset":4,"length":4,"base":4} index 4: should load Make
+ok 176 iloc v2 {"offset":4,"length":4,"base":4} index 4: should load Software
+ok 177 iloc v2 {"offset":4,"length":4,"base":4} index 4: should keep length
+ok 178 iloc v2 {"offset":4,"length":4,"base":4} index 4: stripped should be empty
+ok 179 iloc v2 {"offset":4,"length":4,"base":4} index 8: should load Make
+ok 180 iloc v2 {"offset":4,"length":4,"base":4} index 8: should load Software
+ok 181 iloc v2 {"offset":4,"length":4,"base":4} index 8: should keep length
+ok 182 iloc v2 {"offset":4,"length":4,"base":4} index 8: stripped should be empty
+ok 183 iloc v2 {"offset":0,"length":4,"base":4} index 0: should load Make
+ok 184 iloc v2 {"offset":0,"length":4,"base":4} index 0: should load Software
+ok 185 iloc v2 {"offset":0,"length":4,"base":4} index 0: should keep length
+ok 186 iloc v2 {"offset":0,"length":4,"base":4} index 0: stripped should be empty
+ok 187 iloc v2 {"offset":0,"length":4,"base":4} index 4: should load Make
+ok 188 iloc v2 {"offset":0,"length":4,"base":4} index 4: should load Software
+ok 189 iloc v2 {"offset":0,"length":4,"base":4} index 4: should keep length
+ok 190 iloc v2 {"offset":0,"length":4,"base":4} index 4: stripped should be empty
+ok 191 iloc v2 {"offset":0,"length":4,"base":4} index 8: should load Make
+ok 192 iloc v2 {"offset":0,"length":4,"base":4} index 8: should load Software
+ok 193 iloc v2 {"offset":0,"length":4,"base":4} index 8: should keep length
+ok 194 iloc v2 {"offset":0,"length":4,"base":4} index 8: stripped should be empty
+# HEIF with iinf versions 0 and 1 and infe versions 2 and 3
+ok 195 iinf v0 infe v2: should load Make
+ok 196 iinf v0 infe v2: should load Software
+ok 197 iinf v0 infe v2: should keep length
+ok 198 iinf v0 infe v2: stripped should be empty
+ok 199 iinf v0 infe v3: should load Make
+ok 200 iinf v0 infe v3: should load Software
+ok 201 iinf v0 infe v3: should keep length
+ok 202 iinf v0 infe v3: stripped should be empty
+ok 203 iinf v1 infe v2: should load Make
+ok 204 iinf v1 infe v2: should load Software
+ok 205 iinf v1 infe v2: should keep length
+ok 206 iinf v1 infe v2: stripped should be empty
+ok 207 iinf v1 infe v3: should load Make
+ok 208 iinf v1 infe v3: should load Software
+ok 209 iinf v1 infe v3: should keep length
+ok 210 iinf v1 infe v3: stripped should be empty
+# HEIF with infe version 3 and 32-bit item IDs
+ok 211 infe v3 with large IDs: should load Make
+ok 212 infe v3 with large IDs: should load Software
+ok 213 infe v3 with large IDs: should keep length
+ok 214 infe v3 with large IDs: stripped should be empty
+# HEIF with 64-bit largesize boxes and a final box of size 0
+ok 215 largesize meta: should load Make
+ok 216 largesize meta: should load Software
+ok 217 largesize meta: should keep length
+ok 218 largesize meta: stripped should be empty
+ok 219 largesize mdat: should load Make
+ok 220 largesize mdat: should load Software
+ok 221 largesize mdat: should keep length
+ok 222 largesize mdat: stripped should be empty
+ok 223 size 0 mdat last: should load Make
+ok 224 size 0 mdat last: should load Software
+ok 225 size 0 mdat last: should keep length
+ok 226 size 0 mdat last: stripped should be empty
+ok 227 size 0 meta last: should load Make
+ok 228 size 0 meta last: should load Software
+ok 229 size 0 meta last: should keep length
+ok 230 size 0 meta last: stripped should be empty
+ok 231 largesize mdat then size 0 meta: should load Make
+ok 232 largesize mdat then size 0 meta: should load Software
+ok 233 largesize mdat then size 0 meta: should keep length
+ok 234 largesize mdat then size 0 meta: stripped should be empty
+# HEIF with meta placed after mdat
+ok 235 meta after mdat: should load Make
+ok 236 meta after mdat: should load Software
+ok 237 meta after mdat: should keep length
+ok 238 meta after mdat: stripped should be empty
+ok 239 meta after mdat, iloc v2: should load Make
+ok 240 meta after mdat, iloc v2: should load Software
+ok 241 meta after mdat, iloc v2: should keep length
+ok 242 meta after mdat, iloc v2: stripped should be empty
+# HEIF Exif payloads with exif_tiff_header_offset 6 and 0
+ok 243 payloads should differ by the 6-byte prefix
+ok 244 offset 6: should load Make
+ok 245 offset 6: should load Software
+ok 246 offset 6: should keep length
+ok 247 offset 6: stripped should be empty
+ok 248 offset 0: should load Make
+ok 249 offset 0: should load Software
+ok 250 offset 0: should keep length
+ok 251 offset 0: stripped should be empty
+# HEIF Exif payload without a TIFF byte-order mark loads empty
+ok 252 should return the empty dictionary
+# an ftyp box with no HEIF brand is not treated as HEIF
+ok 253 stripExif() should return the input
+ok 254 load() should throw the invalid-data error
+# HEIF with no Exif item
+ok 255 load() should return empty IFDs
+ok 256 stripExif() should return a new buffer
+ok 257 stripExif() copy should be identical
+# basic load, dump, and insert
+ok 258 exif data should roundtrip correctly
+# roundtrip test - load, dump, insert
+ok 259 r_canon.jpg - 0th tag 270 should match
+ok 260 r_canon.jpg - 0th tag 271 should match
+ok 261 r_canon.jpg - 0th tag 272 should match
+ok 262 r_canon.jpg - 0th tag 274 should match
+ok 263 r_canon.jpg - 0th tag 282 should match
+ok 264 r_canon.jpg - 0th tag 283 should match
+ok 265 r_canon.jpg - 0th tag 296 should match
+ok 266 r_canon.jpg - 0th tag 306 should match
+ok 267 r_canon.jpg - 0th tag 315 should match
+ok 268 r_canon.jpg - 0th tag 531 should match
+ok 269 r_canon.jpg - 0th tag 33432 should match
+ok 270 r_canon.jpg - Exif tag 33434 should match
+ok 271 r_canon.jpg - Exif tag 33437 should match
+ok 272 r_canon.jpg - Exif tag 34855 should match
+ok 273 r_canon.jpg - Exif tag 34864 should match
+ok 274 r_canon.jpg - Exif tag 36864 should match
+ok 275 r_canon.jpg - Exif tag 36867 should match
+ok 276 r_canon.jpg - Exif tag 36868 should match
+ok 277 r_canon.jpg - Exif tag 37121 should match
+ok 278 r_canon.jpg - Exif tag 37122 should match
+ok 279 r_canon.jpg - Exif tag 37377 should match
+ok 280 r_canon.jpg - Exif tag 37378 should match
+ok 281 r_canon.jpg - Exif tag 37380 should match
+ok 282 r_canon.jpg - Exif tag 37381 should match
+ok 283 r_canon.jpg - Exif tag 37383 should match
+ok 284 r_canon.jpg - Exif tag 37385 should match
+ok 285 r_canon.jpg - Exif tag 37386 should match
+ok 286 r_canon.jpg - Exif tag 37500 should match
+ok 287 r_canon.jpg - Exif tag 37510 should match
+ok 288 r_canon.jpg - Exif tag 40960 should match
+ok 289 r_canon.jpg - Exif tag 40961 should match
+ok 290 r_canon.jpg - Exif tag 40962 should match
+ok 291 r_canon.jpg - Exif tag 40963 should match
+ok 292 r_canon.jpg - Exif tag 41486 should match
+ok 293 r_canon.jpg - Exif tag 41487 should match
+ok 294 r_canon.jpg - Exif tag 41488 should match
+ok 295 r_canon.jpg - Exif tag 41495 should match
+ok 296 r_canon.jpg - Exif tag 41728 should match
+ok 297 r_canon.jpg - Exif tag 41985 should match
+ok 298 r_canon.jpg - Exif tag 41986 should match
+ok 299 r_canon.jpg - Exif tag 41987 should match
+ok 300 r_canon.jpg - Exif tag 41988 should match
+ok 301 r_canon.jpg - Exif tag 41990 should match
+ok 302 r_canon.jpg - Exif tag 42032 should match
+ok 303 r_canon.jpg - GPS tag 0 should match
+ok 304 r_canon.jpg - Interop tag 1 should match
+ok 305 r_canon.jpg - 1st tag 259 should match
+ok 306 r_canon.jpg - 1st tag 282 should match
+ok 307 r_canon.jpg - 1st tag 283 should match
+ok 308 r_canon.jpg - 1st tag 296 should match
+ok 309 r_casio.jpg - 0th tag 271 should match
+ok 310 r_casio.jpg - 0th tag 272 should match
+ok 311 r_casio.jpg - 0th tag 274 should match
+ok 312 r_casio.jpg - 0th tag 282 should match
+ok 313 r_casio.jpg - 0th tag 283 should match
+ok 314 r_casio.jpg - 0th tag 296 should match
+ok 315 r_casio.jpg - 0th tag 305 should match
+ok 316 r_casio.jpg - 0th tag 306 should match
+ok 317 r_casio.jpg - 0th tag 531 should match
+ok 318 r_casio.jpg - 0th tag 50341 should match
+ok 319 r_casio.jpg - Exif tag 33434 should match
+ok 320 r_casio.jpg - Exif tag 33437 should match
+ok 321 r_casio.jpg - Exif tag 34850 should match
+ok 322 r_casio.jpg - Exif tag 34855 should match
+ok 323 r_casio.jpg - Exif tag 34864 should match
+ok 324 r_casio.jpg - Exif tag 36864 should match
+ok 325 r_casio.jpg - Exif tag 36867 should match
+ok 326 r_casio.jpg - Exif tag 36868 should match
+ok 327 r_casio.jpg - Exif tag 37121 should match
+ok 328 r_casio.jpg - Exif tag 37122 should match
+ok 329 r_casio.jpg - Exif tag 37380 should match
+ok 330 r_casio.jpg - Exif tag 37381 should match
+ok 331 r_casio.jpg - Exif tag 37383 should match
+ok 332 r_casio.jpg - Exif tag 37384 should match
+ok 333 r_casio.jpg - Exif tag 37385 should match
+ok 334 r_casio.jpg - Exif tag 37386 should match
+ok 335 r_casio.jpg - Exif tag 37500 should match
+ok 336 r_casio.jpg - Exif tag 40960 should match
+ok 337 r_casio.jpg - Exif tag 40961 should match
+ok 338 r_casio.jpg - Exif tag 40962 should match
+ok 339 r_casio.jpg - Exif tag 40963 should match
+ok 340 r_casio.jpg - Exif tag 41728 should match
+ok 341 r_casio.jpg - Exif tag 41985 should match
+ok 342 r_casio.jpg - Exif tag 41986 should match
+ok 343 r_casio.jpg - Exif tag 41987 should match
+ok 344 r_casio.jpg - Exif tag 41988 should match
+ok 345 r_casio.jpg - Exif tag 41989 should match
+ok 346 r_casio.jpg - Exif tag 41990 should match
+ok 347 r_casio.jpg - Exif tag 41991 should match
+ok 348 r_casio.jpg - Exif tag 41992 should match
+ok 349 r_casio.jpg - Exif tag 41993 should match
+ok 350 r_casio.jpg - Exif tag 41994 should match
+ok 351 r_casio.jpg - Exif tag 42033 should match
+ok 352 r_casio.jpg - Interop tag 1 should match
+ok 353 r_casio.jpg - 1st tag 259 should match
+ok 354 r_casio.jpg - 1st tag 282 should match
+ok 355 r_casio.jpg - 1st tag 283 should match
+ok 356 r_casio.jpg - 1st tag 296 should match
+ok 357 r_olympus.jpg - 0th tag 270 should match
+ok 358 r_olympus.jpg - 0th tag 271 should match
+ok 359 r_olympus.jpg - 0th tag 272 should match
+ok 360 r_olympus.jpg - 0th tag 274 should match
+ok 361 r_olympus.jpg - 0th tag 282 should match
+ok 362 r_olympus.jpg - 0th tag 283 should match
+ok 363 r_olympus.jpg - 0th tag 296 should match
+ok 364 r_olympus.jpg - 0th tag 305 should match
+ok 365 r_olympus.jpg - 0th tag 306 should match
+ok 366 r_olympus.jpg - 0th tag 315 should match
+ok 367 r_olympus.jpg - 0th tag 531 should match
+ok 368 r_olympus.jpg - 0th tag 33432 should match
+ok 369 r_olympus.jpg - 0th tag 50341 should match
+ok 370 r_olympus.jpg - Exif tag 33434 should match
+ok 371 r_olympus.jpg - Exif tag 33437 should match
+ok 372 r_olympus.jpg - Exif tag 34850 should match
+ok 373 r_olympus.jpg - Exif tag 34855 should match
+ok 374 r_olympus.jpg - Exif tag 34864 should match
+ok 375 r_olympus.jpg - Exif tag 36864 should match
+ok 376 r_olympus.jpg - Exif tag 36867 should match
+ok 377 r_olympus.jpg - Exif tag 36868 should match
+ok 378 r_olympus.jpg - Exif tag 37121 should match
+ok 379 r_olympus.jpg - Exif tag 37380 should match
+ok 380 r_olympus.jpg - Exif tag 37381 should match
+ok 381 r_olympus.jpg - Exif tag 37383 should match
+ok 382 r_olympus.jpg - Exif tag 37384 should match
+ok 383 r_olympus.jpg - Exif tag 37385 should match
+ok 384 r_olympus.jpg - Exif tag 37386 should match
+ok 385 r_olympus.jpg - Exif tag 37500 should match
+ok 386 r_olympus.jpg - Exif tag 37510 should match
+ok 387 r_olympus.jpg - Exif tag 40960 should match
+ok 388 r_olympus.jpg - Exif tag 40961 should match
+ok 389 r_olympus.jpg - Exif tag 40962 should match
+ok 390 r_olympus.jpg - Exif tag 40963 should match
+ok 391 r_olympus.jpg - Exif tag 41728 should match
+ok 392 r_olympus.jpg - Exif tag 41985 should match
+ok 393 r_olympus.jpg - Exif tag 41986 should match
+ok 394 r_olympus.jpg - Exif tag 41987 should match
+ok 395 r_olympus.jpg - Exif tag 41988 should match
+ok 396 r_olympus.jpg - Exif tag 41989 should match
+ok 397 r_olympus.jpg - Exif tag 41990 should match
+ok 398 r_olympus.jpg - Exif tag 41991 should match
+ok 399 r_olympus.jpg - Exif tag 41992 should match
+ok 400 r_olympus.jpg - Exif tag 41993 should match
+ok 401 r_olympus.jpg - Exif tag 41994 should match
+ok 402 r_olympus.jpg - Exif tag 42034 should match
+ok 403 r_olympus.jpg - Exif tag 42036 should match
+ok 404 r_olympus.jpg - GPS tag 0 should match
+ok 405 r_olympus.jpg - Interop tag 1 should match
+ok 406 r_olympus.jpg - 1st tag 259 should match
+ok 407 r_olympus.jpg - 1st tag 282 should match
+ok 408 r_olympus.jpg - 1st tag 283 should match
+ok 409 r_olympus.jpg - 1st tag 296 should match
+ok 410 r_pana.jpg - 0th tag 271 should match
+ok 411 r_pana.jpg - 0th tag 272 should match
+ok 412 r_pana.jpg - 0th tag 274 should match
+ok 413 r_pana.jpg - 0th tag 282 should match
+ok 414 r_pana.jpg - 0th tag 283 should match
+ok 415 r_pana.jpg - 0th tag 296 should match
+ok 416 r_pana.jpg - 0th tag 306 should match
+ok 417 r_pana.jpg - 0th tag 531 should match
+ok 418 r_pana.jpg - 0th tag 50341 should match
+ok 419 r_pana.jpg - Exif tag 33434 should match
+ok 420 r_pana.jpg - Exif tag 33437 should match
+ok 421 r_pana.jpg - Exif tag 34850 should match
+ok 422 r_pana.jpg - Exif tag 34855 should match
+ok 423 r_pana.jpg - Exif tag 36864 should match
+ok 424 r_pana.jpg - Exif tag 36867 should match
+ok 425 r_pana.jpg - Exif tag 36868 should match
+ok 426 r_pana.jpg - Exif tag 37121 should match
+ok 427 r_pana.jpg - Exif tag 37122 should match
+ok 428 r_pana.jpg - Exif tag 37380 should match
+ok 429 r_pana.jpg - Exif tag 37381 should match
+ok 430 r_pana.jpg - Exif tag 37383 should match
+ok 431 r_pana.jpg - Exif tag 37384 should match
+ok 432 r_pana.jpg - Exif tag 37385 should match
+ok 433 r_pana.jpg - Exif tag 37386 should match
+ok 434 r_pana.jpg - Exif tag 37500 should match
+ok 435 r_pana.jpg - Exif tag 40960 should match
+ok 436 r_pana.jpg - Exif tag 40961 should match
+ok 437 r_pana.jpg - Exif tag 40962 should match
+ok 438 r_pana.jpg - Exif tag 40963 should match
+ok 439 r_pana.jpg - Exif tag 41495 should match
+ok 440 r_pana.jpg - Exif tag 41728 should match
+ok 441 r_pana.jpg - Exif tag 41729 should match
+ok 442 r_pana.jpg - Exif tag 41985 should match
+ok 443 r_pana.jpg - Exif tag 41986 should match
+ok 444 r_pana.jpg - Exif tag 41987 should match
+ok 445 r_pana.jpg - Exif tag 41988 should match
+ok 446 r_pana.jpg - Exif tag 41989 should match
+ok 447 r_pana.jpg - Exif tag 41990 should match
+ok 448 r_pana.jpg - Exif tag 41991 should match
+ok 449 r_pana.jpg - Exif tag 41992 should match
+ok 450 r_pana.jpg - Exif tag 41993 should match
+ok 451 r_pana.jpg - Exif tag 41994 should match
+ok 452 r_pana.jpg - Interop tag 1 should match
+ok 453 r_pana.jpg - 1st tag 259 should match
+ok 454 r_pana.jpg - 1st tag 274 should match
+ok 455 r_pana.jpg - 1st tag 282 should match
+ok 456 r_pana.jpg - 1st tag 283 should match
+ok 457 r_pana.jpg - 1st tag 296 should match
+ok 458 r_pana.jpg - 1st tag 531 should match
+ok 459 r_ricoh.jpg - 0th tag 270 should match
+ok 460 r_ricoh.jpg - 0th tag 271 should match
+ok 461 r_ricoh.jpg - 0th tag 272 should match
+ok 462 r_ricoh.jpg - 0th tag 274 should match
+ok 463 r_ricoh.jpg - 0th tag 282 should match
+ok 464 r_ricoh.jpg - 0th tag 283 should match
+ok 465 r_ricoh.jpg - 0th tag 296 should match
+ok 466 r_ricoh.jpg - 0th tag 305 should match
+ok 467 r_ricoh.jpg - 0th tag 306 should match
+ok 468 r_ricoh.jpg - 0th tag 531 should match
+ok 469 r_ricoh.jpg - 0th tag 33432 should match
+ok 470 r_ricoh.jpg - 0th tag 50341 should match
+ok 471 r_ricoh.jpg - Exif tag 33434 should match
+ok 472 r_ricoh.jpg - Exif tag 33437 should match
+ok 473 r_ricoh.jpg - Exif tag 34850 should match
+ok 474 r_ricoh.jpg - Exif tag 34855 should match
+ok 475 r_ricoh.jpg - Exif tag 34864 should match
+ok 476 r_ricoh.jpg - Exif tag 36864 should match
+ok 477 r_ricoh.jpg - Exif tag 36867 should match
+ok 478 r_ricoh.jpg - Exif tag 36868 should match
+ok 479 r_ricoh.jpg - Exif tag 37121 should match
+ok 480 r_ricoh.jpg - Exif tag 37122 should match
+ok 481 r_ricoh.jpg - Exif tag 37378 should match
+ok 482 r_ricoh.jpg - Exif tag 37379 should match
+ok 483 r_ricoh.jpg - Exif tag 37380 should match
+ok 484 r_ricoh.jpg - Exif tag 37381 should match
+ok 485 r_ricoh.jpg - Exif tag 37383 should match
+ok 486 r_ricoh.jpg - Exif tag 37384 should match
+ok 487 r_ricoh.jpg - Exif tag 37385 should match
+ok 488 r_ricoh.jpg - Exif tag 37386 should match
+ok 489 r_ricoh.jpg - Exif tag 37500 should match
+ok 490 r_ricoh.jpg - Exif tag 37510 should match
+ok 491 r_ricoh.jpg - Exif tag 40960 should match
+ok 492 r_ricoh.jpg - Exif tag 40961 should match
+ok 493 r_ricoh.jpg - Exif tag 40962 should match
+ok 494 r_ricoh.jpg - Exif tag 40963 should match
+ok 495 r_ricoh.jpg - Exif tag 41986 should match
+ok 496 r_ricoh.jpg - Exif tag 41987 should match
+ok 497 r_ricoh.jpg - Exif tag 41989 should match
+ok 498 r_ricoh.jpg - Exif tag 41990 should match
+ok 499 r_ricoh.jpg - Exif tag 41994 should match
+ok 500 r_ricoh.jpg - Exif tag 42032 should match
+ok 501 r_ricoh.jpg - Exif tag 42034 should match
+ok 502 r_ricoh.jpg - Exif tag 42035 should match
+ok 503 r_ricoh.jpg - Exif tag 42036 should match
+ok 504 r_ricoh.jpg - Interop tag 1 should match
+ok 505 r_ricoh.jpg - 1st tag 259 should match
+ok 506 r_ricoh.jpg - 1st tag 282 should match
+ok 507 r_ricoh.jpg - 1st tag 283 should match
+ok 508 r_ricoh.jpg - 1st tag 296 should match
+ok 509 r_sigma.jpg - 0th tag 271 should match
+ok 510 r_sigma.jpg - 0th tag 272 should match
+ok 511 r_sigma.jpg - 0th tag 274 should match
+ok 512 r_sigma.jpg - 0th tag 282 should match
+ok 513 r_sigma.jpg - 0th tag 283 should match
+ok 514 r_sigma.jpg - 0th tag 296 should match
+ok 515 r_sigma.jpg - 0th tag 305 should match
+ok 516 r_sigma.jpg - 0th tag 306 should match
+ok 517 r_sigma.jpg - 0th tag 531 should match
+ok 518 r_sigma.jpg - Exif tag 33434 should match
+ok 519 r_sigma.jpg - Exif tag 33437 should match
+ok 520 r_sigma.jpg - Exif tag 34850 should match
+ok 521 r_sigma.jpg - Exif tag 34855 should match
+ok 522 r_sigma.jpg - Exif tag 36864 should match
+ok 523 r_sigma.jpg - Exif tag 36867 should match
+ok 524 r_sigma.jpg - Exif tag 36868 should match
+ok 525 r_sigma.jpg - Exif tag 37121 should match
+ok 526 r_sigma.jpg - Exif tag 37380 should match
+ok 527 r_sigma.jpg - Exif tag 37381 should match
+ok 528 r_sigma.jpg - Exif tag 37383 should match
+ok 529 r_sigma.jpg - Exif tag 37385 should match
+ok 530 r_sigma.jpg - Exif tag 37386 should match
+ok 531 r_sigma.jpg - Exif tag 37500 should match
+ok 532 r_sigma.jpg - Exif tag 40960 should match
+ok 533 r_sigma.jpg - Exif tag 40961 should match
+ok 534 r_sigma.jpg - Exif tag 40962 should match
+ok 535 r_sigma.jpg - Exif tag 40963 should match
+ok 536 r_sigma.jpg - Exif tag 41495 should match
+ok 537 r_sigma.jpg - Exif tag 41728 should match
+ok 538 r_sigma.jpg - Exif tag 41985 should match
+ok 539 r_sigma.jpg - Exif tag 41986 should match
+ok 540 r_sigma.jpg - Exif tag 41987 should match
+ok 541 r_sigma.jpg - Exif tag 41989 should match
+ok 542 r_sigma.jpg - Exif tag 41990 should match
+ok 543 r_sigma.jpg - Exif tag 42016 should match
+ok 544 r_sigma.jpg - 1st tag 259 should match
+ok 545 r_sigma.jpg - 1st tag 282 should match
+ok 546 r_sigma.jpg - 1st tag 283 should match
+ok 547 r_sigma.jpg - 1st tag 296 should match
+ok 548 r_sigma.jpg - 1st tag 531 should match
+ok 549 r_sony.jpg - 0th tag 270 should match
+ok 550 r_sony.jpg - 0th tag 271 should match
+ok 551 r_sony.jpg - 0th tag 272 should match
+ok 552 r_sony.jpg - 0th tag 274 should match
+ok 553 r_sony.jpg - 0th tag 282 should match
+ok 554 r_sony.jpg - 0th tag 283 should match
+ok 555 r_sony.jpg - 0th tag 296 should match
+ok 556 r_sony.jpg - 0th tag 305 should match
+ok 557 r_sony.jpg - 0th tag 306 should match
+ok 558 r_sony.jpg - 0th tag 531 should match
+ok 559 r_sony.jpg - 0th tag 50341 should match
+ok 560 r_sony.jpg - Exif tag 33434 should match
+ok 561 r_sony.jpg - Exif tag 33437 should match
+ok 562 r_sony.jpg - Exif tag 34850 should match
+ok 563 r_sony.jpg - Exif tag 34855 should match
+ok 564 r_sony.jpg - Exif tag 34864 should match
+ok 565 r_sony.jpg - Exif tag 34866 should match
+ok 566 r_sony.jpg - Exif tag 36864 should match
+ok 567 r_sony.jpg - Exif tag 36867 should match
+ok 568 r_sony.jpg - Exif tag 36868 should match
+ok 569 r_sony.jpg - Exif tag 37121 should match
+ok 570 r_sony.jpg - Exif tag 37122 should match
+ok 571 r_sony.jpg - Exif tag 37379 should match
+ok 572 r_sony.jpg - Exif tag 37380 should match
+ok 573 r_sony.jpg - Exif tag 37381 should match
+ok 574 r_sony.jpg - Exif tag 37383 should match
+ok 575 r_sony.jpg - Exif tag 37384 should match
+ok 576 r_sony.jpg - Exif tag 37385 should match
+ok 577 r_sony.jpg - Exif tag 37386 should match
+ok 578 r_sony.jpg - Exif tag 37500 should match
+ok 579 r_sony.jpg - Exif tag 37510 should match
+ok 580 r_sony.jpg - Exif tag 40960 should match
+ok 581 r_sony.jpg - Exif tag 40961 should match
+ok 582 r_sony.jpg - Exif tag 40962 should match
+ok 583 r_sony.jpg - Exif tag 40963 should match
+ok 584 r_sony.jpg - Exif tag 41728 should match
+ok 585 r_sony.jpg - Exif tag 41729 should match
+ok 586 r_sony.jpg - Exif tag 41985 should match
+ok 587 r_sony.jpg - Exif tag 41986 should match
+ok 588 r_sony.jpg - Exif tag 41987 should match
+ok 589 r_sony.jpg - Exif tag 41988 should match
+ok 590 r_sony.jpg - Exif tag 41989 should match
+ok 591 r_sony.jpg - Exif tag 41990 should match
+ok 592 r_sony.jpg - Exif tag 41992 should match
+ok 593 r_sony.jpg - Exif tag 41993 should match
+ok 594 r_sony.jpg - Exif tag 41994 should match
+ok 595 r_sony.jpg - Exif tag 42034 should match
+ok 596 r_sony.jpg - Interop tag 1 should match
+ok 597 r_sony.jpg - 1st tag 259 should match
+ok 598 r_sony.jpg - 1st tag 270 should match
+ok 599 r_sony.jpg - 1st tag 271 should match
+ok 600 r_sony.jpg - 1st tag 272 should match
+ok 601 r_sony.jpg - 1st tag 274 should match
+ok 602 r_sony.jpg - 1st tag 282 should match
+ok 603 r_sony.jpg - 1st tag 283 should match
+ok 604 r_sony.jpg - 1st tag 296 should match
+ok 605 r_sony.jpg - 1st tag 305 should match
+ok 606 r_sony.jpg - 1st tag 306 should match
+ok 607 r_sony.jpg - 1st tag 531 should match
+ok 608 passed 8 file(s)
+# remove test
+ok 609 should have 0 failed files (got 0)
+ok 610 passed 7 file(s)
+
+1..610
+# tests 610
+# pass  610
+
+# ok
+npm notice run @substrate-system/exif@1.0.18 test:browser
+npm notice run esbuild ./test/browser.ts --bundle --loader:.jpg=binary --loader:.heic=binary | tapout
+# Running tests in chromium
+TAP version 13
+# loadFromBlob - should load EXIF from Blob
+ok 1 should return EXIF data
+ok 2 should have 0th IFD
+ok 3 should have Exif IFD
+# dumpToBlob - should create Blob from EXIF data
+ok 4 should return a Blob
+ok 5 should have correct type
+ok 6 blob should contain data
+ok 7 should start with Exif header
+# insertIntoBlob - should insert EXIF into JPEG Blob
+ok 8 should return a Blob
+ok 9 should have JPEG mime type
+ok 10 should read back the Make tag
+ok 11 should read back the Software tag
+# roundtrip - load, dump, insert with Blobs
+ok 12 Make should survive roundtrip
+ok 13 Model should survive roundtrip
+ok 14 DateTimeOriginal should survive roundtrip
+# tag constants are accessible
+ok 15 ImageIFD.Make should be a number
+ok 16 ExifIFD.DateTimeOriginal should be a number
+ok 17 GPSIFD.GPSLatitude should be a number
+# GPS helper functions
+ok 18 degToDmsRational should return array
+ok 19 should return 3 components
+ok 20 degrees should be array
+ok 21 degrees should be 37
+ok 22 dmsRationalToDeg should return number
+ok 23 should convert back to approximately the same value
+ok 24 South should be negative
+ok 25 South should be negative value
+# removeFromBlob - should remove EXIF from JPEG
+ok 26 original should have EXIF
+ok 27 should return a Blob
+ok 28 should maintain JPEG type
+ok 29 file without EXIF should be smaller
+# work with multiple image formats
+ok 30 canon: should load EXIF data
+ok 31 canon: should have 0th IFD
+ok 32 canon: roundtrip should preserve 0th IFD
+ok 33 casio: should load EXIF data
+ok 34 casio: should have 0th IFD
+ok 35 casio: roundtrip should preserve 0th IFD
+ok 36 olympus: should load EXIF data
+ok 37 olympus: should have 0th IFD
+ok 38 olympus: roundtrip should preserve 0th IFD
+ok 39 panasonic: should load EXIF data
+ok 40 panasonic: should have 0th IFD
+ok 41 panasonic: roundtrip should preserve 0th IFD
+# modify EXIF data
+ok 42 Software tag should be modified
+ok 43 Artist tag should be added
+ok 44 UserComment should be modified
+# loadFromBlob - should load EXIF from a HEIC Blob
+ok 45 should have Orientation tag
+# removeFromBlob - should neutralize EXIF in a HEIC Blob
+ok 46 should keep the HEIC MIME type
+ok 47 should have an empty 0th IFD
+ok 48 should have an empty Exif IFD
+ok 49 should have no thumbnail
+# all done
+
+1..49
+# tests 49
+# pass  49
+
+# ok

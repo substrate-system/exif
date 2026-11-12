@@ -1,0 +1,2697 @@
+npm notice run @substrate-system/exif@1.0.18 test
+npm notice run npm run test:node && npm run test:browser
+npm notice run @substrate-system/exif@1.0.18 test:node
+npm notice run esbuild ./test/index.ts --bundle --platform=node --format=esm | node
+TAP version 13
+# stripExif - JPEG
+ok 1 buffer size should decrease
+ok 2 should preserve SOI 0
+ok 3 should preserve SOI 1
+ok 4 should remove EXIF marker
+ok 5 should preserve SOS marker
+# stripExif - PNG
+ok 6 PNG size should decrease
+ok 7 should preserve PNG signature
+ok 8 should not contain eXIf chunk type
+ok 9 should preserve IHDR
+ok 10 should preserve IEND
+# stripExif - WebP
+ok 11 WebP size should decrease
+ok 12 should update RIFF size header
+ok 13 should remove EXIF chunk
+ok 14 should preserve image data chunk
+# stripExif - pass through
+ok 15 should return original if format unknown
+ok 16 content should be identical
+# load() reads the 0th IFD from an iPhone HEIC
+ok 17 should have a non-empty 0th IFD
+ok 18 should contain the Orientation tag
+# load() on a HEIC gives the same keys as on a JPEG
+ok 19 should have the same dictionary keys
+# stripExif() on a HEIC keeps the length and returns a copy
+ok 20 should keep the same length
+ok 21 should return a different buffer
+# stripExif() does not modify the input HEIC
+ok 22 input should be byte-for-byte unchanged
+# stripExif() does not modify an input Node Buffer
+ok 23 input Buffer should be byte-for-byte unchanged
+ok 24 should not share memory with the input
+# load() on a stripped HEIC returns empty IFDs
+ok 25 should have empty IFDs and a null thumbnail
+# stripExif() on a HEIC changes only the Exif payload bytes
+ok 26 should change some bytes
+ok 27 changed bytes should fit in one span no longer than the payload
+# stripExif() on a stripped HEIC changes nothing
+ok 28 stripping twice should equal stripping once
+# HEIF with iloc version 0 and several field widths
+ok 29 iloc v0 {"offset":4,"length":4,"base":0}: should load Make
+ok 30 iloc v0 {"offset":4,"length":4,"base":0}: should load Software
+ok 31 iloc v0 {"offset":4,"length":4,"base":0}: should keep length
+ok 32 iloc v0 {"offset":4,"length":4,"base":0}: stripped should be empty
+ok 33 iloc v0 {"offset":8,"length":4,"base":0}: should load Make
+ok 34 iloc v0 {"offset":8,"length":4,"base":0}: should load Software
+ok 35 iloc v0 {"offset":8,"length":4,"base":0}: should keep length
+ok 36 iloc v0 {"offset":8,"length":4,"base":0}: stripped should be empty
+ok 37 iloc v0 {"offset":4,"length":8,"base":0}: should load Make
+ok 38 iloc v0 {"offset":4,"length":8,"base":0}: should load Software
+ok 39 iloc v0 {"offset":4,"length":8,"base":0}: should keep length
+ok 40 iloc v0 {"offset":4,"length":8,"base":0}: stripped should be empty
+ok 41 iloc v0 {"offset":8,"length":8,"base":8}: should load Make
+ok 42 iloc v0 {"offset":8,"length":8,"base":8}: should load Software
+ok 43 iloc v0 {"offset":8,"length":8,"base":8}: should keep length
+ok 44 iloc v0 {"offset":8,"length":8,"base":8}: stripped should be empty
+ok 45 iloc v0 {"offset":4,"length":4,"base":4}: should load Make
+ok 46 iloc v0 {"offset":4,"length":4,"base":4}: should load Software
+ok 47 iloc v0 {"offset":4,"length":4,"base":4}: should keep length
+ok 48 iloc v0 {"offset":4,"length":4,"base":4}: stripped should be empty
+ok 49 iloc v0 {"offset":0,"length":4,"base":4}: should load Make
+ok 50 iloc v0 {"offset":0,"length":4,"base":4}: should load Software
+ok 51 iloc v0 {"offset":0,"length":4,"base":4}: should keep length
+ok 52 iloc v0 {"offset":0,"length":4,"base":4}: stripped should be empty
+# HEIF with iloc version 1 and several field widths
+ok 53 iloc v1 {"offset":4,"length":4,"base":0} index 0: should load Make
+ok 54 iloc v1 {"offset":4,"length":4,"base":0} index 0: should load Software
+ok 55 iloc v1 {"offset":4,"length":4,"base":0} index 0: should keep length
+ok 56 iloc v1 {"offset":4,"length":4,"base":0} index 0: stripped should be empty
+ok 57 iloc v1 {"offset":4,"length":4,"base":0} index 4: should load Make
+ok 58 iloc v1 {"offset":4,"length":4,"base":0} index 4: should load Software
+ok 59 iloc v1 {"offset":4,"length":4,"base":0} index 4: should keep length
+ok 60 iloc v1 {"offset":4,"length":4,"base":0} index 4: stripped should be empty
+ok 61 iloc v1 {"offset":4,"length":4,"base":0} index 8: should load Make
+ok 62 iloc v1 {"offset":4,"length":4,"base":0} index 8: should load Software
+ok 63 iloc v1 {"offset":4,"length":4,"base":0} index 8: should keep length
+ok 64 iloc v1 {"offset":4,"length":4,"base":0} index 8: stripped should be empty
+ok 65 iloc v1 {"offset":8,"length":4,"base":0} index 0: should load Make
+ok 66 iloc v1 {"offset":8,"length":4,"base":0} index 0: should load Software
+ok 67 iloc v1 {"offset":8,"length":4,"base":0} index 0: should keep length
+ok 68 iloc v1 {"offset":8,"length":4,"base":0} index 0: stripped should be empty
+ok 69 iloc v1 {"offset":8,"length":4,"base":0} index 4: should load Make
+ok 70 iloc v1 {"offset":8,"length":4,"base":0} index 4: should load Software
+ok 71 iloc v1 {"offset":8,"length":4,"base":0} index 4: should keep length
+ok 72 iloc v1 {"offset":8,"length":4,"base":0} index 4: stripped should be empty
+ok 73 iloc v1 {"offset":8,"length":4,"base":0} index 8: should load Make
+ok 74 iloc v1 {"offset":8,"length":4,"base":0} index 8: should load Software
+ok 75 iloc v1 {"offset":8,"length":4,"base":0} index 8: should keep length
+ok 76 iloc v1 {"offset":8,"length":4,"base":0} index 8: stripped should be empty
+ok 77 iloc v1 {"offset":4,"length":8,"base":0} index 0: should load Make
+ok 78 iloc v1 {"offset":4,"length":8,"base":0} index 0: should load Software
+ok 79 iloc v1 {"offset":4,"length":8,"base":0} index 0: should keep length
+ok 80 iloc v1 {"offset":4,"length":8,"base":0} index 0: stripped should be empty
+ok 81 iloc v1 {"offset":4,"length":8,"base":0} index 4: should load Make
+ok 82 iloc v1 {"offset":4,"length":8,"base":0} index 4: should load Software
+ok 83 iloc v1 {"offset":4,"length":8,"base":0} index 4: should keep length
+ok 84 iloc v1 {"offset":4,"length":8,"base":0} index 4: stripped should be empty
+ok 85 iloc v1 {"offset":4,"length":8,"base":0} index 8: should load Make
+ok 86 iloc v1 {"offset":4,"length":8,"base":0} index 8: should load Software
+ok 87 iloc v1 {"offset":4,"length":8,"base":0} index 8: should keep length
+ok 88 iloc v1 {"offset":4,"length":8,"base":0} index 8: stripped should be empty
+ok 89 iloc v1 {"offset":8,"length":8,"base":8} index 0: should load Make
+ok 90 iloc v1 {"offset":8,"length":8,"base":8} index 0: should load Software
+ok 91 iloc v1 {"offset":8,"length":8,"base":8} index 0: should keep length
+ok 92 iloc v1 {"offset":8,"length":8,"base":8} index 0: stripped should be empty
+ok 93 iloc v1 {"offset":8,"length":8,"base":8} index 4: should load Make
+ok 94 iloc v1 {"offset":8,"length":8,"base":8} index 4: should load Software
+ok 95 iloc v1 {"offset":8,"length":8,"base":8} index 4: should keep length
+ok 96 iloc v1 {"offset":8,"length":8,"base":8} index 4: stripped should be empty
+ok 97 iloc v1 {"offset":8,"length":8,"base":8} index 8: should load Make
+ok 98 iloc v1 {"offset":8,"length":8,"base":8} index 8: should load Software
+ok 99 iloc v1 {"offset":8,"length":8,"base":8} index 8: should keep length
+ok 100 iloc v1 {"offset":8,"length":8,"base":8} index 8: stripped should be empty
+ok 101 iloc v1 {"offset":4,"length":4,"base":4} index 0: should load Make
+ok 102 iloc v1 {"offset":4,"length":4,"base":4} index 0: should load Software
+ok 103 iloc v1 {"offset":4,"length":4,"base":4} index 0: should keep length
+ok 104 iloc v1 {"offset":4,"length":4,"base":4} index 0: stripped should be empty
+ok 105 iloc v1 {"offset":4,"length":4,"base":4} index 4: should load Make
+ok 106 iloc v1 {"offset":4,"length":4,"base":4} index 4: should load Software
+ok 107 iloc v1 {"offset":4,"length":4,"base":4} index 4: should keep length
+ok 108 iloc v1 {"offset":4,"length":4,"base":4} index 4: stripped should be empty
+ok 109 iloc v1 {"offset":4,"length":4,"base":4} index 8: should load Make
+ok 110 iloc v1 {"offset":4,"length":4,"base":4} index 8: should load Software
+ok 111 iloc v1 {"offset":4,"length":4,"base":4} index 8: should keep length
+ok 112 iloc v1 {"offset":4,"length":4,"base":4} index 8: stripped should be empty
+ok 113 iloc v1 {"offset":0,"length":4,"base":4} index 0: should load Make
+ok 114 iloc v1 {"offset":0,"length":4,"base":4} index 0: should load Software
+ok 115 iloc v1 {"offset":0,"length":4,"base":4} index 0: should keep length
+ok 116 iloc v1 {"offset":0,"length":4,"base":4} index 0: stripped should be empty
+ok 117 iloc v1 {"offset":0,"length":4,"base":4} index 4: should load Make
+ok 118 iloc v1 {"offset":0,"length":4,"base":4} index 4: should load Software
+ok 119 iloc v1 {"offset":0,"length":4,"base":4} index 4: should keep length
+ok 120 iloc v1 {"offset":0,"length":4,"base":4} index 4: stripped should be empty
+ok 121 iloc v1 {"offset":0,"length":4,"base":4} index 8: should load Make
+ok 122 iloc v1 {"offset":0,"length":4,"base":4} index 8: should load Software
+ok 123 iloc v1 {"offset":0,"length":4,"base":4} index 8: should keep length
+ok 124 iloc v1 {"offset":0,"length":4,"base":4} index 8: stripped should be empty
+# HEIF with iloc version 2 and several field widths
+ok 125 iloc v2 {"offset":4,"length":4,"base":0} index 0: should load Make
+ok 126 iloc v2 {"offset":4,"length":4,"base":0} index 0: should load Software
+ok 127 iloc v2 {"offset":4,"length":4,"base":0} index 0: should keep length
+ok 128 iloc v2 {"offset":4,"length":4,"base":0} index 0: stripped should be empty
+ok 129 iloc v2 {"offset":4,"length":4,"base":0} index 4: should load Make
+ok 130 iloc v2 {"offset":4,"length":4,"base":0} index 4: should load Software
+ok 131 iloc v2 {"offset":4,"length":4,"base":0} index 4: should keep length
+ok 132 iloc v2 {"offset":4,"length":4,"base":0} index 4: stripped should be empty
+ok 133 iloc v2 {"offset":4,"length":4,"base":0} index 8: should load Make
+ok 134 iloc v2 {"offset":4,"length":4,"base":0} index 8: should load Software
+ok 135 iloc v2 {"offset":4,"length":4,"base":0} index 8: should keep length
+ok 136 iloc v2 {"offset":4,"length":4,"base":0} index 8: stripped should be empty
+ok 137 iloc v2 {"offset":8,"length":4,"base":0} index 0: should load Make
+ok 138 iloc v2 {"offset":8,"length":4,"base":0} index 0: should load Software
+ok 139 iloc v2 {"offset":8,"length":4,"base":0} index 0: should keep length
+ok 140 iloc v2 {"offset":8,"length":4,"base":0} index 0: stripped should be empty
+ok 141 iloc v2 {"offset":8,"length":4,"base":0} index 4: should load Make
+ok 142 iloc v2 {"offset":8,"length":4,"base":0} index 4: should load Software
+ok 143 iloc v2 {"offset":8,"length":4,"base":0} index 4: should keep length
+ok 144 iloc v2 {"offset":8,"length":4,"base":0} index 4: stripped should be empty
+ok 145 iloc v2 {"offset":8,"length":4,"base":0} index 8: should load Make
+ok 146 iloc v2 {"offset":8,"length":4,"base":0} index 8: should load Software
+ok 147 iloc v2 {"offset":8,"length":4,"base":0} index 8: should keep length
+ok 148 iloc v2 {"offset":8,"length":4,"base":0} index 8: stripped should be empty
+ok 149 iloc v2 {"offset":4,"length":8,"base":0} index 0: should load Make
+ok 150 iloc v2 {"offset":4,"length":8,"base":0} index 0: should load Software
+ok 151 iloc v2 {"offset":4,"length":8,"base":0} index 0: should keep length
+ok 152 iloc v2 {"offset":4,"length":8,"base":0} index 0: stripped should be empty
+ok 153 iloc v2 {"offset":4,"length":8,"base":0} index 4: should load Make
+ok 154 iloc v2 {"offset":4,"length":8,"base":0} index 4: should load Software
+ok 155 iloc v2 {"offset":4,"length":8,"base":0} index 4: should keep length
+ok 156 iloc v2 {"offset":4,"length":8,"base":0} index 4: stripped should be empty
+ok 157 iloc v2 {"offset":4,"length":8,"base":0} index 8: should load Make
+ok 158 iloc v2 {"offset":4,"length":8,"base":0} index 8: should load Software
+ok 159 iloc v2 {"offset":4,"length":8,"base":0} index 8: should keep length
+ok 160 iloc v2 {"offset":4,"length":8,"base":0} index 8: stripped should be empty
+ok 161 iloc v2 {"offset":8,"length":8,"base":8} index 0: should load Make
+ok 162 iloc v2 {"offset":8,"length":8,"base":8} index 0: should load Software
+ok 163 iloc v2 {"offset":8,"length":8,"base":8} index 0: should keep length
+ok 164 iloc v2 {"offset":8,"length":8,"base":8} index 0: stripped should be empty
+ok 165 iloc v2 {"offset":8,"length":8,"base":8} index 4: should load Make
+ok 166 iloc v2 {"offset":8,"length":8,"base":8} index 4: should load Software
+ok 167 iloc v2 {"offset":8,"length":8,"base":8} index 4: should keep length
+ok 168 iloc v2 {"offset":8,"length":8,"base":8} index 4: stripped should be empty
+ok 169 iloc v2 {"offset":8,"length":8,"base":8} index 8: should load Make
+ok 170 iloc v2 {"offset":8,"length":8,"base":8} index 8: should load Software
+ok 171 iloc v2 {"offset":8,"length":8,"base":8} index 8: should keep length
+ok 172 iloc v2 {"offset":8,"length":8,"base":8} index 8: stripped should be empty
+ok 173 iloc v2 {"offset":4,"length":4,"base":4} index 0: should load Make
+ok 174 iloc v2 {"offset":4,"length":4,"base":4} index 0: should load Software
+ok 175 iloc v2 {"offset":4,"length":4,"base":4} index 0: should keep length
+ok 176 iloc v2 {"offset":4,"length":4,"base":4} index 0: stripped should be empty
+ok 177 iloc v2 {"offset":4,"length":4,"base":4} index 4: should load Make
+ok 178 iloc v2 {"offset":4,"length":4,"base":4} index 4: should load Software
+ok 179 iloc v2 {"offset":4,"length":4,"base":4} index 4: should keep length
+ok 180 iloc v2 {"offset":4,"length":4,"base":4} index 4: stripped should be empty
+ok 181 iloc v2 {"offset":4,"length":4,"base":4} index 8: should load Make
+ok 182 iloc v2 {"offset":4,"length":4,"base":4} index 8: should load Software
+ok 183 iloc v2 {"offset":4,"length":4,"base":4} index 8: should keep length
+ok 184 iloc v2 {"offset":4,"length":4,"base":4} index 8: stripped should be empty
+ok 185 iloc v2 {"offset":0,"length":4,"base":4} index 0: should load Make
+ok 186 iloc v2 {"offset":0,"length":4,"base":4} index 0: should load Software
+ok 187 iloc v2 {"offset":0,"length":4,"base":4} index 0: should keep length
+ok 188 iloc v2 {"offset":0,"length":4,"base":4} index 0: stripped should be empty
+ok 189 iloc v2 {"offset":0,"length":4,"base":4} index 4: should load Make
+ok 190 iloc v2 {"offset":0,"length":4,"base":4} index 4: should load Software
+ok 191 iloc v2 {"offset":0,"length":4,"base":4} index 4: should keep length
+ok 192 iloc v2 {"offset":0,"length":4,"base":4} index 4: stripped should be empty
+ok 193 iloc v2 {"offset":0,"length":4,"base":4} index 8: should load Make
+ok 194 iloc v2 {"offset":0,"length":4,"base":4} index 8: should load Software
+ok 195 iloc v2 {"offset":0,"length":4,"base":4} index 8: should keep length
+ok 196 iloc v2 {"offset":0,"length":4,"base":4} index 8: stripped should be empty
+# HEIF with iinf versions 0 and 1 and infe versions 2 and 3
+ok 197 iinf v0 infe v2: should load Make
+ok 198 iinf v0 infe v2: should load Software
+ok 199 iinf v0 infe v2: should keep length
+ok 200 iinf v0 infe v2: stripped should be empty
+ok 201 iinf v0 infe v3: should load Make
+ok 202 iinf v0 infe v3: should load Software
+ok 203 iinf v0 infe v3: should keep length
+ok 204 iinf v0 infe v3: stripped should be empty
+ok 205 iinf v1 infe v2: should load Make
+ok 206 iinf v1 infe v2: should load Software
+ok 207 iinf v1 infe v2: should keep length
+ok 208 iinf v1 infe v2: stripped should be empty
+ok 209 iinf v1 infe v3: should load Make
+ok 210 iinf v1 infe v3: should load Software
+ok 211 iinf v1 infe v3: should keep length
+ok 212 iinf v1 infe v3: stripped should be empty
+# HEIF with infe version 3 and 32-bit item IDs
+ok 213 infe v3 with large IDs: should load Make
+ok 214 infe v3 with large IDs: should load Software
+ok 215 infe v3 with large IDs: should keep length
+ok 216 infe v3 with large IDs: stripped should be empty
+# HEIF with 64-bit largesize boxes and a final box of size 0
+ok 217 largesize meta: should load Make
+ok 218 largesize meta: should load Software
+ok 219 largesize meta: should keep length
+ok 220 largesize meta: stripped should be empty
+ok 221 largesize mdat: should load Make
+ok 222 largesize mdat: should load Software
+ok 223 largesize mdat: should keep length
+ok 224 largesize mdat: stripped should be empty
+ok 225 size 0 mdat last: should load Make
+ok 226 size 0 mdat last: should load Software
+ok 227 size 0 mdat last: should keep length
+ok 228 size 0 mdat last: stripped should be empty
+ok 229 size 0 meta last: should load Make
+ok 230 size 0 meta last: should load Software
+ok 231 size 0 meta last: should keep length
+ok 232 size 0 meta last: stripped should be empty
+ok 233 largesize mdat then size 0 meta: should load Make
+ok 234 largesize mdat then size 0 meta: should load Software
+ok 235 largesize mdat then size 0 meta: should keep length
+ok 236 largesize mdat then size 0 meta: stripped should be empty
+# HEIF with meta placed after mdat
+ok 237 meta after mdat: should load Make
+ok 238 meta after mdat: should load Software
+ok 239 meta after mdat: should keep length
+ok 240 meta after mdat: stripped should be empty
+ok 241 meta after mdat, iloc v2: should load Make
+ok 242 meta after mdat, iloc v2: should load Software
+ok 243 meta after mdat, iloc v2: should keep length
+ok 244 meta after mdat, iloc v2: stripped should be empty
+# HEIF Exif payloads with exif_tiff_header_offset 6 and 0
+ok 245 payloads should differ by the 6-byte prefix
+ok 246 offset 6: should load Make
+ok 247 offset 6: should load Software
+ok 248 offset 6: should keep length
+ok 249 offset 6: stripped should be empty
+ok 250 offset 0: should load Make
+ok 251 offset 0: should load Software
+ok 252 offset 0: should keep length
+ok 253 offset 0: stripped should be empty
+# HEIF Exif payload without a TIFF byte-order mark loads empty
+ok 254 should return the empty dictionary
+# an ftyp box with no HEIF brand is not treated as HEIF
+ok 255 stripExif() should return the input
+ok 256 load() should throw the invalid-data error
+# HEIF with no Exif item
+ok 257 load() should return empty IFDs
+ok 258 stripExif() should return a new buffer
+ok 259 stripExif() copy should be identical
+# a HEIF truncated mid-box makes both functions throw
+ok 260 image first, cut to 24 bytes: load should throw
+ok 261 image first, cut to 24 bytes: strip should throw
+ok 262 image first, cut to 24 bytes: input should be unchanged
+ok 263 image first, cut to 25 bytes: load should throw
+ok 264 image first, cut to 25 bytes: strip should throw
+ok 265 image first, cut to 25 bytes: input should be unchanged
+ok 266 image first, cut to 26 bytes: load should throw
+ok 267 image first, cut to 26 bytes: strip should throw
+ok 268 image first, cut to 26 bytes: input should be unchanged
+ok 269 image first, cut to 27 bytes: load should throw
+ok 270 image first, cut to 27 bytes: strip should throw
+ok 271 image first, cut to 27 bytes: input should be unchanged
+ok 272 image first, cut to 28 bytes: load should throw
+ok 273 image first, cut to 28 bytes: strip should throw
+ok 274 image first, cut to 28 bytes: input should be unchanged
+ok 275 image first, cut to 29 bytes: load should throw
+ok 276 image first, cut to 29 bytes: strip should throw
+ok 277 image first, cut to 29 bytes: input should be unchanged
+ok 278 image first, cut to 30 bytes: load should throw
+ok 279 image first, cut to 30 bytes: strip should throw
+ok 280 image first, cut to 30 bytes: input should be unchanged
+ok 281 image first, cut to 31 bytes: load should throw
+ok 282 image first, cut to 31 bytes: strip should throw
+ok 283 image first, cut to 31 bytes: input should be unchanged
+ok 284 image first, cut to 32 bytes: load should throw
+ok 285 image first, cut to 32 bytes: strip should throw
+ok 286 image first, cut to 32 bytes: input should be unchanged
+ok 287 image first, cut to 33 bytes: load should throw
+ok 288 image first, cut to 33 bytes: strip should throw
+ok 289 image first, cut to 33 bytes: input should be unchanged
+ok 290 image first, cut to 34 bytes: load should throw
+ok 291 image first, cut to 34 bytes: strip should throw
+ok 292 image first, cut to 34 bytes: input should be unchanged
+ok 293 image first, cut to 35 bytes: load should throw
+ok 294 image first, cut to 35 bytes: strip should throw
+ok 295 image first, cut to 35 bytes: input should be unchanged
+ok 296 image first, cut to 36 bytes: load should throw
+ok 297 image first, cut to 36 bytes: strip should throw
+ok 298 image first, cut to 36 bytes: input should be unchanged
+ok 299 image first, cut to 37 bytes: load should throw
+ok 300 image first, cut to 37 bytes: strip should throw
+ok 301 image first, cut to 37 bytes: input should be unchanged
+ok 302 image first, cut to 38 bytes: load should throw
+ok 303 image first, cut to 38 bytes: strip should throw
+ok 304 image first, cut to 38 bytes: input should be unchanged
+ok 305 image first, cut to 39 bytes: load should throw
+ok 306 image first, cut to 39 bytes: strip should throw
+ok 307 image first, cut to 39 bytes: input should be unchanged
+ok 308 image first, cut to 40 bytes: load should throw
+ok 309 image first, cut to 40 bytes: strip should throw
+ok 310 image first, cut to 40 bytes: input should be unchanged
+ok 311 image first, cut to 41 bytes: load should throw
+ok 312 image first, cut to 41 bytes: strip should throw
+ok 313 image first, cut to 41 bytes: input should be unchanged
+ok 314 image first, cut to 42 bytes: load should throw
+ok 315 image first, cut to 42 bytes: strip should throw
+ok 316 image first, cut to 42 bytes: input should be unchanged
+ok 317 image first, cut to 43 bytes: load should throw
+ok 318 image first, cut to 43 bytes: strip should throw
+ok 319 image first, cut to 43 bytes: input should be unchanged
+ok 320 image first, cut to 44 bytes: load should throw
+ok 321 image first, cut to 44 bytes: strip should throw
+ok 322 image first, cut to 44 bytes: input should be unchanged
+ok 323 image first, cut to 45 bytes: load should throw
+ok 324 image first, cut to 45 bytes: strip should throw
+ok 325 image first, cut to 45 bytes: input should be unchanged
+ok 326 image first, cut to 46 bytes: load should throw
+ok 327 image first, cut to 46 bytes: strip should throw
+ok 328 image first, cut to 46 bytes: input should be unchanged
+ok 329 image first, cut to 47 bytes: load should throw
+ok 330 image first, cut to 47 bytes: strip should throw
+ok 331 image first, cut to 47 bytes: input should be unchanged
+ok 332 image first, cut to 48 bytes: load should throw
+ok 333 image first, cut to 48 bytes: strip should throw
+ok 334 image first, cut to 48 bytes: input should be unchanged
+ok 335 image first, cut to 49 bytes: load should throw
+ok 336 image first, cut to 49 bytes: strip should throw
+ok 337 image first, cut to 49 bytes: input should be unchanged
+ok 338 image first, cut to 50 bytes: load should throw
+ok 339 image first, cut to 50 bytes: strip should throw
+ok 340 image first, cut to 50 bytes: input should be unchanged
+ok 341 image first, cut to 51 bytes: load should throw
+ok 342 image first, cut to 51 bytes: strip should throw
+ok 343 image first, cut to 51 bytes: input should be unchanged
+ok 344 image first, cut to 52 bytes: load should throw
+ok 345 image first, cut to 52 bytes: strip should throw
+ok 346 image first, cut to 52 bytes: input should be unchanged
+ok 347 image first, cut to 53 bytes: load should throw
+ok 348 image first, cut to 53 bytes: strip should throw
+ok 349 image first, cut to 53 bytes: input should be unchanged
+ok 350 image first, cut to 54 bytes: load should throw
+ok 351 image first, cut to 54 bytes: strip should throw
+ok 352 image first, cut to 54 bytes: input should be unchanged
+ok 353 image first, cut to 55 bytes: load should throw
+ok 354 image first, cut to 55 bytes: strip should throw
+ok 355 image first, cut to 55 bytes: input should be unchanged
+ok 356 image first, cut to 56 bytes: load should throw
+ok 357 image first, cut to 56 bytes: strip should throw
+ok 358 image first, cut to 56 bytes: input should be unchanged
+ok 359 image first, cut to 57 bytes: load should throw
+ok 360 image first, cut to 57 bytes: strip should throw
+ok 361 image first, cut to 57 bytes: input should be unchanged
+ok 362 image first, cut to 58 bytes: load should throw
+ok 363 image first, cut to 58 bytes: strip should throw
+ok 364 image first, cut to 58 bytes: input should be unchanged
+ok 365 image first, cut to 59 bytes: load should throw
+ok 366 image first, cut to 59 bytes: strip should throw
+ok 367 image first, cut to 59 bytes: input should be unchanged
+ok 368 image first, cut to 60 bytes: load should throw
+ok 369 image first, cut to 60 bytes: strip should throw
+ok 370 image first, cut to 60 bytes: input should be unchanged
+ok 371 image first, cut to 61 bytes: load should throw
+ok 372 image first, cut to 61 bytes: strip should throw
+ok 373 image first, cut to 61 bytes: input should be unchanged
+ok 374 image first, cut to 62 bytes: load should throw
+ok 375 image first, cut to 62 bytes: strip should throw
+ok 376 image first, cut to 62 bytes: input should be unchanged
+ok 377 image first, cut to 63 bytes: load should throw
+ok 378 image first, cut to 63 bytes: strip should throw
+ok 379 image first, cut to 63 bytes: input should be unchanged
+ok 380 image first, cut to 64 bytes: load should throw
+ok 381 image first, cut to 64 bytes: strip should throw
+ok 382 image first, cut to 64 bytes: input should be unchanged
+ok 383 image first, cut to 65 bytes: load should throw
+ok 384 image first, cut to 65 bytes: strip should throw
+ok 385 image first, cut to 65 bytes: input should be unchanged
+ok 386 image first, cut to 66 bytes: load should throw
+ok 387 image first, cut to 66 bytes: strip should throw
+ok 388 image first, cut to 66 bytes: input should be unchanged
+ok 389 image first, cut to 67 bytes: load should throw
+ok 390 image first, cut to 67 bytes: strip should throw
+ok 391 image first, cut to 67 bytes: input should be unchanged
+ok 392 image first, cut to 68 bytes: load should throw
+ok 393 image first, cut to 68 bytes: strip should throw
+ok 394 image first, cut to 68 bytes: input should be unchanged
+ok 395 image first, cut to 69 bytes: load should throw
+ok 396 image first, cut to 69 bytes: strip should throw
+ok 397 image first, cut to 69 bytes: input should be unchanged
+ok 398 image first, cut to 70 bytes: load should throw
+ok 399 image first, cut to 70 bytes: strip should throw
+ok 400 image first, cut to 70 bytes: input should be unchanged
+ok 401 image first, cut to 71 bytes: load should throw
+ok 402 image first, cut to 71 bytes: strip should throw
+ok 403 image first, cut to 71 bytes: input should be unchanged
+ok 404 image first, cut to 72 bytes: load should throw
+ok 405 image first, cut to 72 bytes: strip should throw
+ok 406 image first, cut to 72 bytes: input should be unchanged
+ok 407 image first, cut to 73 bytes: load should throw
+ok 408 image first, cut to 73 bytes: strip should throw
+ok 409 image first, cut to 73 bytes: input should be unchanged
+ok 410 image first, cut to 74 bytes: load should throw
+ok 411 image first, cut to 74 bytes: strip should throw
+ok 412 image first, cut to 74 bytes: input should be unchanged
+ok 413 image first, cut to 75 bytes: load should throw
+ok 414 image first, cut to 75 bytes: strip should throw
+ok 415 image first, cut to 75 bytes: input should be unchanged
+ok 416 image first, cut to 76 bytes: load should throw
+ok 417 image first, cut to 76 bytes: strip should throw
+ok 418 image first, cut to 76 bytes: input should be unchanged
+ok 419 image first, cut to 77 bytes: load should throw
+ok 420 image first, cut to 77 bytes: strip should throw
+ok 421 image first, cut to 77 bytes: input should be unchanged
+ok 422 image first, cut to 78 bytes: load should throw
+ok 423 image first, cut to 78 bytes: strip should throw
+ok 424 image first, cut to 78 bytes: input should be unchanged
+ok 425 image first, cut to 79 bytes: load should throw
+ok 426 image first, cut to 79 bytes: strip should throw
+ok 427 image first, cut to 79 bytes: input should be unchanged
+ok 428 image first, cut to 80 bytes: load should throw
+ok 429 image first, cut to 80 bytes: strip should throw
+ok 430 image first, cut to 80 bytes: input should be unchanged
+ok 431 image first, cut to 81 bytes: load should throw
+ok 432 image first, cut to 81 bytes: strip should throw
+ok 433 image first, cut to 81 bytes: input should be unchanged
+ok 434 image first, cut to 82 bytes: load should throw
+ok 435 image first, cut to 82 bytes: strip should throw
+ok 436 image first, cut to 82 bytes: input should be unchanged
+ok 437 image first, cut to 83 bytes: load should throw
+ok 438 image first, cut to 83 bytes: strip should throw
+ok 439 image first, cut to 83 bytes: input should be unchanged
+ok 440 image first, cut to 84 bytes: load should throw
+ok 441 image first, cut to 84 bytes: strip should throw
+ok 442 image first, cut to 84 bytes: input should be unchanged
+ok 443 image first, cut to 85 bytes: load should throw
+ok 444 image first, cut to 85 bytes: strip should throw
+ok 445 image first, cut to 85 bytes: input should be unchanged
+ok 446 image first, cut to 86 bytes: load should throw
+ok 447 image first, cut to 86 bytes: strip should throw
+ok 448 image first, cut to 86 bytes: input should be unchanged
+ok 449 image first, cut to 87 bytes: load should throw
+ok 450 image first, cut to 87 bytes: strip should throw
+ok 451 image first, cut to 87 bytes: input should be unchanged
+ok 452 image first, cut to 88 bytes: load should throw
+ok 453 image first, cut to 88 bytes: strip should throw
+ok 454 image first, cut to 88 bytes: input should be unchanged
+ok 455 image first, cut to 89 bytes: load should throw
+ok 456 image first, cut to 89 bytes: strip should throw
+ok 457 image first, cut to 89 bytes: input should be unchanged
+ok 458 image first, cut to 90 bytes: load should throw
+ok 459 image first, cut to 90 bytes: strip should throw
+ok 460 image first, cut to 90 bytes: input should be unchanged
+ok 461 image first, cut to 91 bytes: load should throw
+ok 462 image first, cut to 91 bytes: strip should throw
+ok 463 image first, cut to 91 bytes: input should be unchanged
+ok 464 image first, cut to 92 bytes: load should throw
+ok 465 image first, cut to 92 bytes: strip should throw
+ok 466 image first, cut to 92 bytes: input should be unchanged
+ok 467 image first, cut to 93 bytes: load should throw
+ok 468 image first, cut to 93 bytes: strip should throw
+ok 469 image first, cut to 93 bytes: input should be unchanged
+ok 470 image first, cut to 94 bytes: load should throw
+ok 471 image first, cut to 94 bytes: strip should throw
+ok 472 image first, cut to 94 bytes: input should be unchanged
+ok 473 image first, cut to 95 bytes: load should throw
+ok 474 image first, cut to 95 bytes: strip should throw
+ok 475 image first, cut to 95 bytes: input should be unchanged
+ok 476 image first, cut to 96 bytes: load should throw
+ok 477 image first, cut to 96 bytes: strip should throw
+ok 478 image first, cut to 96 bytes: input should be unchanged
+ok 479 image first, cut to 97 bytes: load should throw
+ok 480 image first, cut to 97 bytes: strip should throw
+ok 481 image first, cut to 97 bytes: input should be unchanged
+ok 482 image first, cut to 98 bytes: load should throw
+ok 483 image first, cut to 98 bytes: strip should throw
+ok 484 image first, cut to 98 bytes: input should be unchanged
+ok 485 image first, cut to 99 bytes: load should throw
+ok 486 image first, cut to 99 bytes: strip should throw
+ok 487 image first, cut to 99 bytes: input should be unchanged
+ok 488 image first, cut to 100 bytes: load should throw
+ok 489 image first, cut to 100 bytes: strip should throw
+ok 490 image first, cut to 100 bytes: input should be unchanged
+ok 491 image first, cut to 101 bytes: load should throw
+ok 492 image first, cut to 101 bytes: strip should throw
+ok 493 image first, cut to 101 bytes: input should be unchanged
+ok 494 image first, cut to 102 bytes: load should throw
+ok 495 image first, cut to 102 bytes: strip should throw
+ok 496 image first, cut to 102 bytes: input should be unchanged
+ok 497 image first, cut to 103 bytes: load should throw
+ok 498 image first, cut to 103 bytes: strip should throw
+ok 499 image first, cut to 103 bytes: input should be unchanged
+ok 500 image first, cut to 104 bytes: load should throw
+ok 501 image first, cut to 104 bytes: strip should throw
+ok 502 image first, cut to 104 bytes: input should be unchanged
+ok 503 image first, cut to 105 bytes: load should throw
+ok 504 image first, cut to 105 bytes: strip should throw
+ok 505 image first, cut to 105 bytes: input should be unchanged
+ok 506 image first, cut to 106 bytes: load should throw
+ok 507 image first, cut to 106 bytes: strip should throw
+ok 508 image first, cut to 106 bytes: input should be unchanged
+ok 509 image first, cut to 107 bytes: load should throw
+ok 510 image first, cut to 107 bytes: strip should throw
+ok 511 image first, cut to 107 bytes: input should be unchanged
+ok 512 image first, cut to 108 bytes: load should throw
+ok 513 image first, cut to 108 bytes: strip should throw
+ok 514 image first, cut to 108 bytes: input should be unchanged
+ok 515 image first, cut to 109 bytes: load should throw
+ok 516 image first, cut to 109 bytes: strip should throw
+ok 517 image first, cut to 109 bytes: input should be unchanged
+ok 518 image first, cut to 110 bytes: load should throw
+ok 519 image first, cut to 110 bytes: strip should throw
+ok 520 image first, cut to 110 bytes: input should be unchanged
+ok 521 image first, cut to 111 bytes: load should throw
+ok 522 image first, cut to 111 bytes: strip should throw
+ok 523 image first, cut to 111 bytes: input should be unchanged
+ok 524 image first, cut to 112 bytes: load should throw
+ok 525 image first, cut to 112 bytes: strip should throw
+ok 526 image first, cut to 112 bytes: input should be unchanged
+ok 527 image first, cut to 113 bytes: load should throw
+ok 528 image first, cut to 113 bytes: strip should throw
+ok 529 image first, cut to 113 bytes: input should be unchanged
+ok 530 image first, cut to 114 bytes: load should throw
+ok 531 image first, cut to 114 bytes: strip should throw
+ok 532 image first, cut to 114 bytes: input should be unchanged
+ok 533 image first, cut to 115 bytes: load should throw
+ok 534 image first, cut to 115 bytes: strip should throw
+ok 535 image first, cut to 115 bytes: input should be unchanged
+ok 536 image first, cut to 116 bytes: load should throw
+ok 537 image first, cut to 116 bytes: strip should throw
+ok 538 image first, cut to 116 bytes: input should be unchanged
+ok 539 image first, cut to 117 bytes: load should throw
+ok 540 image first, cut to 117 bytes: strip should throw
+ok 541 image first, cut to 117 bytes: input should be unchanged
+ok 542 image first, cut to 118 bytes: load should throw
+ok 543 image first, cut to 118 bytes: strip should throw
+ok 544 image first, cut to 118 bytes: input should be unchanged
+ok 545 image first, cut to 119 bytes: load should throw
+ok 546 image first, cut to 119 bytes: strip should throw
+ok 547 image first, cut to 119 bytes: input should be unchanged
+ok 548 image first, cut to 120 bytes: load should throw
+ok 549 image first, cut to 120 bytes: strip should throw
+ok 550 image first, cut to 120 bytes: input should be unchanged
+ok 551 image first, cut to 121 bytes: load should throw
+ok 552 image first, cut to 121 bytes: strip should throw
+ok 553 image first, cut to 121 bytes: input should be unchanged
+ok 554 image first, cut to 122 bytes: load should throw
+ok 555 image first, cut to 122 bytes: strip should throw
+ok 556 image first, cut to 122 bytes: input should be unchanged
+ok 557 image first, cut to 123 bytes: load should throw
+ok 558 image first, cut to 123 bytes: strip should throw
+ok 559 image first, cut to 123 bytes: input should be unchanged
+ok 560 image first, cut to 124 bytes: load should throw
+ok 561 image first, cut to 124 bytes: strip should throw
+ok 562 image first, cut to 124 bytes: input should be unchanged
+ok 563 image first, cut to 125 bytes: load should throw
+ok 564 image first, cut to 125 bytes: strip should throw
+ok 565 image first, cut to 125 bytes: input should be unchanged
+ok 566 image first, cut to 126 bytes: load should throw
+ok 567 image first, cut to 126 bytes: strip should throw
+ok 568 image first, cut to 126 bytes: input should be unchanged
+ok 569 image first, cut to 127 bytes: load should throw
+ok 570 image first, cut to 127 bytes: strip should throw
+ok 571 image first, cut to 127 bytes: input should be unchanged
+ok 572 image first, cut to 128 bytes: load should throw
+ok 573 image first, cut to 128 bytes: strip should throw
+ok 574 image first, cut to 128 bytes: input should be unchanged
+ok 575 image first, cut to 129 bytes: load should throw
+ok 576 image first, cut to 129 bytes: strip should throw
+ok 577 image first, cut to 129 bytes: input should be unchanged
+ok 578 image first, cut to 130 bytes: load should throw
+ok 579 image first, cut to 130 bytes: strip should throw
+ok 580 image first, cut to 130 bytes: input should be unchanged
+ok 581 image first, cut to 131 bytes: load should throw
+ok 582 image first, cut to 131 bytes: strip should throw
+ok 583 image first, cut to 131 bytes: input should be unchanged
+ok 584 image first, cut to 132 bytes: load should throw
+ok 585 image first, cut to 132 bytes: strip should throw
+ok 586 image first, cut to 132 bytes: input should be unchanged
+ok 587 image first, cut to 133 bytes: load should throw
+ok 588 image first, cut to 133 bytes: strip should throw
+ok 589 image first, cut to 133 bytes: input should be unchanged
+ok 590 image first, cut to 134 bytes: load should throw
+ok 591 image first, cut to 134 bytes: strip should throw
+ok 592 image first, cut to 134 bytes: input should be unchanged
+ok 593 image first, cut to 135 bytes: load should throw
+ok 594 image first, cut to 135 bytes: strip should throw
+ok 595 image first, cut to 135 bytes: input should be unchanged
+ok 596 image first, cut to 136 bytes: load should throw
+ok 597 image first, cut to 136 bytes: strip should throw
+ok 598 image first, cut to 136 bytes: input should be unchanged
+ok 599 image first, cut to 137 bytes: load should throw
+ok 600 image first, cut to 137 bytes: strip should throw
+ok 601 image first, cut to 137 bytes: input should be unchanged
+ok 602 image first, cut to 138 bytes: load should throw
+ok 603 image first, cut to 138 bytes: strip should throw
+ok 604 image first, cut to 138 bytes: input should be unchanged
+ok 605 image first, cut to 139 bytes: load should throw
+ok 606 image first, cut to 139 bytes: strip should throw
+ok 607 image first, cut to 139 bytes: input should be unchanged
+ok 608 image first, cut to 140 bytes: load should throw
+ok 609 image first, cut to 140 bytes: strip should throw
+ok 610 image first, cut to 140 bytes: input should be unchanged
+ok 611 image first, cut to 141 bytes: load should throw
+ok 612 image first, cut to 141 bytes: strip should throw
+ok 613 image first, cut to 141 bytes: input should be unchanged
+ok 614 image first, cut to 142 bytes: load should throw
+ok 615 image first, cut to 142 bytes: strip should throw
+ok 616 image first, cut to 142 bytes: input should be unchanged
+ok 617 image first, cut to 143 bytes: load should throw
+ok 618 image first, cut to 143 bytes: strip should throw
+ok 619 image first, cut to 143 bytes: input should be unchanged
+ok 620 image first, cut to 144 bytes: load should throw
+ok 621 image first, cut to 144 bytes: strip should throw
+ok 622 image first, cut to 144 bytes: input should be unchanged
+ok 623 image first, cut to 145 bytes: load should throw
+ok 624 image first, cut to 145 bytes: strip should throw
+ok 625 image first, cut to 145 bytes: input should be unchanged
+ok 626 image first, cut to 146 bytes: load should throw
+ok 627 image first, cut to 146 bytes: strip should throw
+ok 628 image first, cut to 146 bytes: input should be unchanged
+ok 629 image first, cut to 147 bytes: load should throw
+ok 630 image first, cut to 147 bytes: strip should throw
+ok 631 image first, cut to 147 bytes: input should be unchanged
+ok 632 image first, cut to 148 bytes: load should throw
+ok 633 image first, cut to 148 bytes: strip should throw
+ok 634 image first, cut to 148 bytes: input should be unchanged
+ok 635 image first, cut to 149 bytes: load should throw
+ok 636 image first, cut to 149 bytes: strip should throw
+ok 637 image first, cut to 149 bytes: input should be unchanged
+ok 638 image first, cut to 150 bytes: load should throw
+ok 639 image first, cut to 150 bytes: strip should throw
+ok 640 image first, cut to 150 bytes: input should be unchanged
+ok 641 image first, cut to 151 bytes: load should throw
+ok 642 image first, cut to 151 bytes: strip should throw
+ok 643 image first, cut to 151 bytes: input should be unchanged
+ok 644 image first, cut to 152 bytes: load should throw
+ok 645 image first, cut to 152 bytes: strip should throw
+ok 646 image first, cut to 152 bytes: input should be unchanged
+ok 647 image first, cut to 153 bytes: load should throw
+ok 648 image first, cut to 153 bytes: strip should throw
+ok 649 image first, cut to 153 bytes: input should be unchanged
+ok 650 image first, cut to 154 bytes: load should throw
+ok 651 image first, cut to 154 bytes: strip should throw
+ok 652 image first, cut to 154 bytes: input should be unchanged
+ok 653 image first, cut to 155 bytes: load should throw
+ok 654 image first, cut to 155 bytes: strip should throw
+ok 655 image first, cut to 155 bytes: input should be unchanged
+ok 656 image first, cut to 156 bytes: load should throw
+ok 657 image first, cut to 156 bytes: strip should throw
+ok 658 image first, cut to 156 bytes: input should be unchanged
+ok 659 image first, cut to 157 bytes: load should throw
+ok 660 image first, cut to 157 bytes: strip should throw
+ok 661 image first, cut to 157 bytes: input should be unchanged
+ok 662 image first, cut to 158 bytes: load should throw
+ok 663 image first, cut to 158 bytes: strip should throw
+ok 664 image first, cut to 158 bytes: input should be unchanged
+ok 665 image first, cut to 159 bytes: load should throw
+ok 666 image first, cut to 159 bytes: strip should throw
+ok 667 image first, cut to 159 bytes: input should be unchanged
+ok 668 image first, cut to 160 bytes: load should throw
+ok 669 image first, cut to 160 bytes: strip should throw
+ok 670 image first, cut to 160 bytes: input should be unchanged
+ok 671 image first, cut to 161 bytes: load should throw
+ok 672 image first, cut to 161 bytes: strip should throw
+ok 673 image first, cut to 161 bytes: input should be unchanged
+ok 674 image first, cut to 162 bytes: load should throw
+ok 675 image first, cut to 162 bytes: strip should throw
+ok 676 image first, cut to 162 bytes: input should be unchanged
+ok 677 image first, cut to 163 bytes: load should throw
+ok 678 image first, cut to 163 bytes: strip should throw
+ok 679 image first, cut to 163 bytes: input should be unchanged
+ok 680 image first, cut to 164 bytes: load should throw
+ok 681 image first, cut to 164 bytes: strip should throw
+ok 682 image first, cut to 164 bytes: input should be unchanged
+ok 683 image first, cut to 165 bytes: load should throw
+ok 684 image first, cut to 165 bytes: strip should throw
+ok 685 image first, cut to 165 bytes: input should be unchanged
+ok 686 image first, cut to 166 bytes: load should throw
+ok 687 image first, cut to 166 bytes: strip should throw
+ok 688 image first, cut to 166 bytes: input should be unchanged
+ok 689 image first, cut to 167 bytes: load should throw
+ok 690 image first, cut to 167 bytes: strip should throw
+ok 691 image first, cut to 167 bytes: input should be unchanged
+ok 692 image first, cut to 168 bytes: load should throw
+ok 693 image first, cut to 168 bytes: strip should throw
+ok 694 image first, cut to 168 bytes: input should be unchanged
+ok 695 image first, cut to 169 bytes: load should throw
+ok 696 image first, cut to 169 bytes: strip should throw
+ok 697 image first, cut to 169 bytes: input should be unchanged
+ok 698 image first, cut to 170 bytes: load should throw
+ok 699 image first, cut to 170 bytes: strip should throw
+ok 700 image first, cut to 170 bytes: input should be unchanged
+ok 701 image first, cut to 171 bytes: load should throw
+ok 702 image first, cut to 171 bytes: strip should throw
+ok 703 image first, cut to 171 bytes: input should be unchanged
+ok 704 image first, cut to 172 bytes: load should throw
+ok 705 image first, cut to 172 bytes: strip should throw
+ok 706 image first, cut to 172 bytes: input should be unchanged
+ok 707 image first, cut to 173 bytes: load should throw
+ok 708 image first, cut to 173 bytes: strip should throw
+ok 709 image first, cut to 173 bytes: input should be unchanged
+ok 710 image first, cut to 174 bytes: load should throw
+ok 711 image first, cut to 174 bytes: strip should throw
+ok 712 image first, cut to 174 bytes: input should be unchanged
+ok 713 image first, cut to 175 bytes: load should throw
+ok 714 image first, cut to 175 bytes: strip should throw
+ok 715 image first, cut to 175 bytes: input should be unchanged
+ok 716 image first, cut to 176 bytes: load should throw
+ok 717 image first, cut to 176 bytes: strip should throw
+ok 718 image first, cut to 176 bytes: input should be unchanged
+ok 719 image first, cut to 177 bytes: load should throw
+ok 720 image first, cut to 177 bytes: strip should throw
+ok 721 image first, cut to 177 bytes: input should be unchanged
+ok 722 image first, cut to 178 bytes: load should throw
+ok 723 image first, cut to 178 bytes: strip should throw
+ok 724 image first, cut to 178 bytes: input should be unchanged
+ok 725 image first, cut to 179 bytes: load should throw
+ok 726 image first, cut to 179 bytes: strip should throw
+ok 727 image first, cut to 179 bytes: input should be unchanged
+ok 728 image first, cut to 180 bytes: load should throw
+ok 729 image first, cut to 180 bytes: strip should throw
+ok 730 image first, cut to 180 bytes: input should be unchanged
+ok 731 image first, cut to 181 bytes: load should throw
+ok 732 image first, cut to 181 bytes: strip should throw
+ok 733 image first, cut to 181 bytes: input should be unchanged
+ok 734 image first, cut to 182 bytes: load should throw
+ok 735 image first, cut to 182 bytes: strip should throw
+ok 736 image first, cut to 182 bytes: input should be unchanged
+ok 737 image first, cut to 183 bytes: load should throw
+ok 738 image first, cut to 183 bytes: strip should throw
+ok 739 image first, cut to 183 bytes: input should be unchanged
+ok 740 image first, cut to 184 bytes: load should throw
+ok 741 image first, cut to 184 bytes: strip should throw
+ok 742 image first, cut to 184 bytes: input should be unchanged
+ok 743 image first, cut to 185 bytes: load should throw
+ok 744 image first, cut to 185 bytes: strip should throw
+ok 745 image first, cut to 185 bytes: input should be unchanged
+ok 746 image first, cut to 186 bytes: load should throw
+ok 747 image first, cut to 186 bytes: strip should throw
+ok 748 image first, cut to 186 bytes: input should be unchanged
+ok 749 image first, cut to 187 bytes: load should throw
+ok 750 image first, cut to 187 bytes: strip should throw
+ok 751 image first, cut to 187 bytes: input should be unchanged
+ok 752 image first, cut to 188 bytes: load should throw
+ok 753 image first, cut to 188 bytes: strip should throw
+ok 754 image first, cut to 188 bytes: input should be unchanged
+ok 755 image first, cut to 189 bytes: load should throw
+ok 756 image first, cut to 189 bytes: strip should throw
+ok 757 image first, cut to 189 bytes: input should be unchanged
+ok 758 image first, cut to 190 bytes: load should throw
+ok 759 image first, cut to 190 bytes: strip should throw
+ok 760 image first, cut to 190 bytes: input should be unchanged
+ok 761 image first, cut to 191 bytes: load should throw
+ok 762 image first, cut to 191 bytes: strip should throw
+ok 763 image first, cut to 191 bytes: input should be unchanged
+ok 764 image first, cut to 192 bytes: load should throw
+ok 765 image first, cut to 192 bytes: strip should throw
+ok 766 image first, cut to 192 bytes: input should be unchanged
+ok 767 image first, cut to 193 bytes: load should throw
+ok 768 image first, cut to 193 bytes: strip should throw
+ok 769 image first, cut to 193 bytes: input should be unchanged
+ok 770 image first, cut to 194 bytes: load should throw
+ok 771 image first, cut to 194 bytes: strip should throw
+ok 772 image first, cut to 194 bytes: input should be unchanged
+ok 773 image first, cut to 195 bytes: load should throw
+ok 774 image first, cut to 195 bytes: strip should throw
+ok 775 image first, cut to 195 bytes: input should be unchanged
+ok 776 image first, cut to 196 bytes: load should throw
+ok 777 image first, cut to 196 bytes: strip should throw
+ok 778 image first, cut to 196 bytes: input should be unchanged
+ok 779 image first, cut to 197 bytes: load should throw
+ok 780 image first, cut to 197 bytes: strip should throw
+ok 781 image first, cut to 197 bytes: input should be unchanged
+ok 782 image first, cut to 198 bytes: load should throw
+ok 783 image first, cut to 198 bytes: strip should throw
+ok 784 image first, cut to 198 bytes: input should be unchanged
+ok 785 image first, cut to 199 bytes: load should throw
+ok 786 image first, cut to 199 bytes: strip should throw
+ok 787 image first, cut to 199 bytes: input should be unchanged
+ok 788 image first, cut to 200 bytes: load should throw
+ok 789 image first, cut to 200 bytes: strip should throw
+ok 790 image first, cut to 200 bytes: input should be unchanged
+ok 791 image first, cut to 201 bytes: load should throw
+ok 792 image first, cut to 201 bytes: strip should throw
+ok 793 image first, cut to 201 bytes: input should be unchanged
+ok 794 image first, cut to 202 bytes: load should throw
+ok 795 image first, cut to 202 bytes: strip should throw
+ok 796 image first, cut to 202 bytes: input should be unchanged
+ok 797 image first, cut to 203 bytes: load should throw
+ok 798 image first, cut to 203 bytes: strip should throw
+ok 799 image first, cut to 203 bytes: input should be unchanged
+ok 800 image first, cut to 204 bytes: load should throw
+ok 801 image first, cut to 204 bytes: strip should throw
+ok 802 image first, cut to 204 bytes: input should be unchanged
+ok 803 image first, cut to 205 bytes: load should throw
+ok 804 image first, cut to 205 bytes: strip should throw
+ok 805 image first, cut to 205 bytes: input should be unchanged
+ok 806 image first, cut to 206 bytes: load should throw
+ok 807 image first, cut to 206 bytes: strip should throw
+ok 808 image first, cut to 206 bytes: input should be unchanged
+ok 809 image first, cut to 207 bytes: load should throw
+ok 810 image first, cut to 207 bytes: strip should throw
+ok 811 image first, cut to 207 bytes: input should be unchanged
+ok 812 image first, cut to 208 bytes: load should throw
+ok 813 image first, cut to 208 bytes: strip should throw
+ok 814 image first, cut to 208 bytes: input should be unchanged
+ok 815 image first, cut to 209 bytes: load should throw
+ok 816 image first, cut to 209 bytes: strip should throw
+ok 817 image first, cut to 209 bytes: input should be unchanged
+ok 818 image first, cut to 210 bytes: load should throw
+ok 819 image first, cut to 210 bytes: strip should throw
+ok 820 image first, cut to 210 bytes: input should be unchanged
+ok 821 image first, cut to 211 bytes: load should throw
+ok 822 image first, cut to 211 bytes: strip should throw
+ok 823 image first, cut to 211 bytes: input should be unchanged
+ok 824 image first, cut to 212 bytes: load should throw
+ok 825 image first, cut to 212 bytes: strip should throw
+ok 826 image first, cut to 212 bytes: input should be unchanged
+ok 827 image first, cut to 213 bytes: load should throw
+ok 828 image first, cut to 213 bytes: strip should throw
+ok 829 image first, cut to 213 bytes: input should be unchanged
+ok 830 image first, cut to 214 bytes: load should throw
+ok 831 image first, cut to 214 bytes: strip should throw
+ok 832 image first, cut to 214 bytes: input should be unchanged
+ok 833 image first, cut to 215 bytes: load should throw
+ok 834 image first, cut to 215 bytes: strip should throw
+ok 835 image first, cut to 215 bytes: input should be unchanged
+ok 836 image first, cut to 216 bytes: load should throw
+ok 837 image first, cut to 216 bytes: strip should throw
+ok 838 image first, cut to 216 bytes: input should be unchanged
+ok 839 image first, cut to 217 bytes: load should throw
+ok 840 image first, cut to 217 bytes: strip should throw
+ok 841 image first, cut to 217 bytes: input should be unchanged
+ok 842 image first, cut to 218 bytes: load should throw
+ok 843 image first, cut to 218 bytes: strip should throw
+ok 844 image first, cut to 218 bytes: input should be unchanged
+ok 845 image first, cut to 219 bytes: load should throw
+ok 846 image first, cut to 219 bytes: strip should throw
+ok 847 image first, cut to 219 bytes: input should be unchanged
+ok 848 image first, cut to 220 bytes: load should throw
+ok 849 image first, cut to 220 bytes: strip should throw
+ok 850 image first, cut to 220 bytes: input should be unchanged
+ok 851 image first, cut to 221 bytes: load should throw
+ok 852 image first, cut to 221 bytes: strip should throw
+ok 853 image first, cut to 221 bytes: input should be unchanged
+ok 854 image first, cut to 222 bytes: load should throw
+ok 855 image first, cut to 222 bytes: strip should throw
+ok 856 image first, cut to 222 bytes: input should be unchanged
+ok 857 image first, cut to 223 bytes: load should throw
+ok 858 image first, cut to 223 bytes: strip should throw
+ok 859 image first, cut to 223 bytes: input should be unchanged
+ok 860 image first, cut to 224 bytes: load should throw
+ok 861 image first, cut to 224 bytes: strip should throw
+ok 862 image first, cut to 224 bytes: input should be unchanged
+ok 863 image first, cut to 225 bytes: load should throw
+ok 864 image first, cut to 225 bytes: strip should throw
+ok 865 image first, cut to 225 bytes: input should be unchanged
+ok 866 image first, cut to 226 bytes: load should throw
+ok 867 image first, cut to 226 bytes: strip should throw
+ok 868 image first, cut to 226 bytes: input should be unchanged
+ok 869 image first, cut to 227 bytes: load should throw
+ok 870 image first, cut to 227 bytes: strip should throw
+ok 871 image first, cut to 227 bytes: input should be unchanged
+ok 872 image first, cut to 228 bytes: load should throw
+ok 873 image first, cut to 228 bytes: strip should throw
+ok 874 image first, cut to 228 bytes: input should be unchanged
+ok 875 image first, cut to 229 bytes: load should throw
+ok 876 image first, cut to 229 bytes: strip should throw
+ok 877 image first, cut to 229 bytes: input should be unchanged
+ok 878 image first, cut to 230 bytes: load should throw
+ok 879 image first, cut to 230 bytes: strip should throw
+ok 880 image first, cut to 230 bytes: input should be unchanged
+ok 881 image first, cut to 231 bytes: load should throw
+ok 882 image first, cut to 231 bytes: strip should throw
+ok 883 image first, cut to 231 bytes: input should be unchanged
+ok 884 image first, cut to 232 bytes: load should throw
+ok 885 image first, cut to 232 bytes: strip should throw
+ok 886 image first, cut to 232 bytes: input should be unchanged
+ok 887 image first, cut to 233 bytes: load should throw
+ok 888 image first, cut to 233 bytes: strip should throw
+ok 889 image first, cut to 233 bytes: input should be unchanged
+ok 890 image first, cut to 234 bytes: load should throw
+ok 891 image first, cut to 234 bytes: strip should throw
+ok 892 image first, cut to 234 bytes: input should be unchanged
+ok 893 image first, cut to 235 bytes: load should throw
+ok 894 image first, cut to 235 bytes: strip should throw
+ok 895 image first, cut to 235 bytes: input should be unchanged
+ok 896 image first, cut to 236 bytes: load should throw
+ok 897 image first, cut to 236 bytes: strip should throw
+ok 898 image first, cut to 236 bytes: input should be unchanged
+ok 899 image first, cut to 237 bytes: load should throw
+ok 900 image first, cut to 237 bytes: strip should throw
+ok 901 image first, cut to 237 bytes: input should be unchanged
+ok 902 image first, cut to 238 bytes: load should throw
+ok 903 image first, cut to 238 bytes: strip should throw
+ok 904 image first, cut to 238 bytes: input should be unchanged
+ok 905 image first, cut to 239 bytes: load should throw
+ok 906 image first, cut to 239 bytes: strip should throw
+ok 907 image first, cut to 239 bytes: input should be unchanged
+ok 908 image first, cut to 240 bytes: load should throw
+ok 909 image first, cut to 240 bytes: strip should throw
+ok 910 image first, cut to 240 bytes: input should be unchanged
+ok 911 image first, cut to 241 bytes: load should throw
+ok 912 image first, cut to 241 bytes: strip should throw
+ok 913 image first, cut to 241 bytes: input should be unchanged
+ok 914 image first, cut to 242 bytes: load should throw
+ok 915 image first, cut to 242 bytes: strip should throw
+ok 916 image first, cut to 242 bytes: input should be unchanged
+ok 917 image first, cut to 243 bytes: load should throw
+ok 918 image first, cut to 243 bytes: strip should throw
+ok 919 image first, cut to 243 bytes: input should be unchanged
+ok 920 image first, cut to 244 bytes: load should throw
+ok 921 image first, cut to 244 bytes: strip should throw
+ok 922 image first, cut to 244 bytes: input should be unchanged
+ok 923 image first, cut to 245 bytes: load should throw
+ok 924 image first, cut to 245 bytes: strip should throw
+ok 925 image first, cut to 245 bytes: input should be unchanged
+ok 926 image first, cut to 246 bytes: load should throw
+ok 927 image first, cut to 246 bytes: strip should throw
+ok 928 image first, cut to 246 bytes: input should be unchanged
+ok 929 image first, cut to 247 bytes: load should throw
+ok 930 image first, cut to 247 bytes: strip should throw
+ok 931 image first, cut to 247 bytes: input should be unchanged
+ok 932 image first, cut to 248 bytes: load should throw
+ok 933 image first, cut to 248 bytes: strip should throw
+ok 934 image first, cut to 248 bytes: input should be unchanged
+ok 935 image first, cut to 249 bytes: load should throw
+ok 936 image first, cut to 249 bytes: strip should throw
+ok 937 image first, cut to 249 bytes: input should be unchanged
+ok 938 image first, cut to 250 bytes: load should throw
+ok 939 image first, cut to 250 bytes: strip should throw
+ok 940 image first, cut to 250 bytes: input should be unchanged
+ok 941 image first, cut to 251 bytes: load should throw
+ok 942 image first, cut to 251 bytes: strip should throw
+ok 943 image first, cut to 251 bytes: input should be unchanged
+ok 944 image first, cut to 252 bytes: load should throw
+ok 945 image first, cut to 252 bytes: strip should throw
+ok 946 image first, cut to 252 bytes: input should be unchanged
+ok 947 image first, cut to 253 bytes: load should throw
+ok 948 image first, cut to 253 bytes: strip should throw
+ok 949 image first, cut to 253 bytes: input should be unchanged
+ok 950 image first, cut to 254 bytes: load should throw
+ok 951 image first, cut to 254 bytes: strip should throw
+ok 952 image first, cut to 254 bytes: input should be unchanged
+ok 953 image first, cut to 255 bytes: load should throw
+ok 954 image first, cut to 255 bytes: strip should throw
+ok 955 image first, cut to 255 bytes: input should be unchanged
+ok 956 image first, cut to 256 bytes: load should throw
+ok 957 image first, cut to 256 bytes: strip should throw
+ok 958 image first, cut to 256 bytes: input should be unchanged
+ok 959 image first, cut to 257 bytes: load should throw
+ok 960 image first, cut to 257 bytes: strip should throw
+ok 961 image first, cut to 257 bytes: input should be unchanged
+ok 962 image first, cut to 258 bytes: load should throw
+ok 963 image first, cut to 258 bytes: strip should throw
+ok 964 image first, cut to 258 bytes: input should be unchanged
+ok 965 image first, cut to 259 bytes: load should throw
+ok 966 image first, cut to 259 bytes: strip should throw
+ok 967 image first, cut to 259 bytes: input should be unchanged
+ok 968 image first, cut to 260 bytes: load should throw
+ok 969 image first, cut to 260 bytes: strip should throw
+ok 970 image first, cut to 260 bytes: input should be unchanged
+ok 971 image first, cut to 261 bytes: load should throw
+ok 972 image first, cut to 261 bytes: strip should throw
+ok 973 image first, cut to 261 bytes: input should be unchanged
+ok 974 image first, cut to 262 bytes: load should throw
+ok 975 image first, cut to 262 bytes: strip should throw
+ok 976 image first, cut to 262 bytes: input should be unchanged
+ok 977 image first, cut to 263 bytes: load should throw
+ok 978 image first, cut to 263 bytes: strip should throw
+ok 979 image first, cut to 263 bytes: input should be unchanged
+ok 980 image first, cut to 264 bytes: load should throw
+ok 981 image first, cut to 264 bytes: strip should throw
+ok 982 image first, cut to 264 bytes: input should be unchanged
+ok 983 image first, cut to 265 bytes: load should throw
+ok 984 image first, cut to 265 bytes: strip should throw
+ok 985 image first, cut to 265 bytes: input should be unchanged
+ok 986 image first, cut to 266 bytes: load should throw
+ok 987 image first, cut to 266 bytes: strip should throw
+ok 988 image first, cut to 266 bytes: input should be unchanged
+ok 989 image first, cut to 267 bytes: load should throw
+ok 990 image first, cut to 267 bytes: strip should throw
+ok 991 image first, cut to 267 bytes: input should be unchanged
+ok 992 image first, cut to 268 bytes: load should throw
+ok 993 image first, cut to 268 bytes: strip should throw
+ok 994 image first, cut to 268 bytes: input should be unchanged
+ok 995 image first, cut to 269 bytes: load should throw
+ok 996 image first, cut to 269 bytes: strip should throw
+ok 997 image first, cut to 269 bytes: input should be unchanged
+ok 998 image first, cut to 270 bytes: load should throw
+ok 999 image first, cut to 270 bytes: strip should throw
+ok 1000 image first, cut to 270 bytes: input should be unchanged
+ok 1001 image first, cut to 271 bytes: load should throw
+ok 1002 image first, cut to 271 bytes: strip should throw
+ok 1003 image first, cut to 271 bytes: input should be unchanged
+ok 1004 image first, cut to 272 bytes: load should throw
+ok 1005 image first, cut to 272 bytes: strip should throw
+ok 1006 image first, cut to 272 bytes: input should be unchanged
+ok 1007 image first, cut to 273 bytes: load should throw
+ok 1008 image first, cut to 273 bytes: strip should throw
+ok 1009 image first, cut to 273 bytes: input should be unchanged
+ok 1010 image first, cut to 274 bytes: load should throw
+ok 1011 image first, cut to 274 bytes: strip should throw
+ok 1012 image first, cut to 274 bytes: input should be unchanged
+ok 1013 image first, cut to 275 bytes: load should throw
+ok 1014 image first, cut to 275 bytes: strip should throw
+ok 1015 image first, cut to 275 bytes: input should be unchanged
+ok 1016 image first, cut to 276 bytes: load should throw
+ok 1017 image first, cut to 276 bytes: strip should throw
+ok 1018 image first, cut to 276 bytes: input should be unchanged
+ok 1019 image first, cut to 277 bytes: load should throw
+ok 1020 image first, cut to 277 bytes: strip should throw
+ok 1021 image first, cut to 277 bytes: input should be unchanged
+ok 1022 image first, cut to 278 bytes: load should throw
+ok 1023 image first, cut to 278 bytes: strip should throw
+ok 1024 image first, cut to 278 bytes: input should be unchanged
+ok 1025 image first, cut to 279 bytes: load should throw
+ok 1026 image first, cut to 279 bytes: strip should throw
+ok 1027 image first, cut to 279 bytes: input should be unchanged
+ok 1028 image first, cut to 280 bytes: load should throw
+ok 1029 image first, cut to 280 bytes: strip should throw
+ok 1030 image first, cut to 280 bytes: input should be unchanged
+ok 1031 image first, cut to 281 bytes: load should throw
+ok 1032 image first, cut to 281 bytes: strip should throw
+ok 1033 image first, cut to 281 bytes: input should be unchanged
+ok 1034 image first, cut to 282 bytes: load should throw
+ok 1035 image first, cut to 282 bytes: strip should throw
+ok 1036 image first, cut to 282 bytes: input should be unchanged
+ok 1037 image first, cut to 283 bytes: load should throw
+ok 1038 image first, cut to 283 bytes: strip should throw
+ok 1039 image first, cut to 283 bytes: input should be unchanged
+ok 1040 image first, cut to 284 bytes: load should throw
+ok 1041 image first, cut to 284 bytes: strip should throw
+ok 1042 image first, cut to 284 bytes: input should be unchanged
+ok 1043 image first, cut to 285 bytes: load should throw
+ok 1044 image first, cut to 285 bytes: strip should throw
+ok 1045 image first, cut to 285 bytes: input should be unchanged
+ok 1046 image first, cut to 286 bytes: load should throw
+ok 1047 image first, cut to 286 bytes: strip should throw
+ok 1048 image first, cut to 286 bytes: input should be unchanged
+ok 1049 image first, cut to 287 bytes: load should throw
+ok 1050 image first, cut to 287 bytes: strip should throw
+ok 1051 image first, cut to 287 bytes: input should be unchanged
+ok 1052 image first, cut to 288 bytes: load should throw
+ok 1053 image first, cut to 288 bytes: strip should throw
+ok 1054 image first, cut to 288 bytes: input should be unchanged
+ok 1055 image first, cut to 289 bytes: load should throw
+ok 1056 image first, cut to 289 bytes: strip should throw
+ok 1057 image first, cut to 289 bytes: input should be unchanged
+ok 1058 image first, cut to 290 bytes: load should throw
+ok 1059 image first, cut to 290 bytes: strip should throw
+ok 1060 image first, cut to 290 bytes: input should be unchanged
+ok 1061 image first, cut to 291 bytes: load should throw
+ok 1062 image first, cut to 291 bytes: strip should throw
+ok 1063 image first, cut to 291 bytes: input should be unchanged
+ok 1064 image first, cut to 292 bytes: load should throw
+ok 1065 image first, cut to 292 bytes: strip should throw
+ok 1066 image first, cut to 292 bytes: input should be unchanged
+ok 1067 image first, cut to 293 bytes: load should throw
+ok 1068 image first, cut to 293 bytes: strip should throw
+ok 1069 image first, cut to 293 bytes: input should be unchanged
+ok 1070 image first, cut to 294 bytes: load should throw
+ok 1071 image first, cut to 294 bytes: strip should throw
+ok 1072 image first, cut to 294 bytes: input should be unchanged
+ok 1073 image first, cut to 295 bytes: load should throw
+ok 1074 image first, cut to 295 bytes: strip should throw
+ok 1075 image first, cut to 295 bytes: input should be unchanged
+ok 1076 image first, cut to 296 bytes: load should throw
+ok 1077 image first, cut to 296 bytes: strip should throw
+ok 1078 image first, cut to 296 bytes: input should be unchanged
+ok 1079 image first, cut to 297 bytes: load should throw
+ok 1080 image first, cut to 297 bytes: strip should throw
+ok 1081 image first, cut to 297 bytes: input should be unchanged
+ok 1082 image first, cut to 298 bytes: load should throw
+ok 1083 image first, cut to 298 bytes: strip should throw
+ok 1084 image first, cut to 298 bytes: input should be unchanged
+ok 1085 image first, cut to 299 bytes: load should throw
+ok 1086 image first, cut to 299 bytes: strip should throw
+ok 1087 image first, cut to 299 bytes: input should be unchanged
+ok 1088 image first, cut to 300 bytes: load should throw
+ok 1089 image first, cut to 300 bytes: strip should throw
+ok 1090 image first, cut to 300 bytes: input should be unchanged
+ok 1091 image first, cut to 301 bytes: load should throw
+ok 1092 image first, cut to 301 bytes: strip should throw
+ok 1093 image first, cut to 301 bytes: input should be unchanged
+ok 1094 image first, cut to 302 bytes: load should throw
+ok 1095 image first, cut to 302 bytes: strip should throw
+ok 1096 image first, cut to 302 bytes: input should be unchanged
+ok 1097 image first, cut to 303 bytes: load should throw
+ok 1098 image first, cut to 303 bytes: strip should throw
+ok 1099 image first, cut to 303 bytes: input should be unchanged
+ok 1100 image first, cut to 304 bytes: load should throw
+ok 1101 image first, cut to 304 bytes: strip should throw
+ok 1102 image first, cut to 304 bytes: input should be unchanged
+ok 1103 image first, cut to 305 bytes: load should throw
+ok 1104 image first, cut to 305 bytes: strip should throw
+ok 1105 image first, cut to 305 bytes: input should be unchanged
+ok 1106 image first, cut to 306 bytes: load should throw
+ok 1107 image first, cut to 306 bytes: strip should throw
+ok 1108 image first, cut to 306 bytes: input should be unchanged
+ok 1109 image first, cut to 307 bytes: load should throw
+ok 1110 image first, cut to 307 bytes: strip should throw
+ok 1111 image first, cut to 307 bytes: input should be unchanged
+ok 1112 image first, cut to 308 bytes: load should throw
+ok 1113 image first, cut to 308 bytes: strip should throw
+ok 1114 image first, cut to 308 bytes: input should be unchanged
+ok 1115 image first, cut to 309 bytes: load should throw
+ok 1116 image first, cut to 309 bytes: strip should throw
+ok 1117 image first, cut to 309 bytes: input should be unchanged
+ok 1118 image first, cut to 310 bytes: load should throw
+ok 1119 image first, cut to 310 bytes: strip should throw
+ok 1120 image first, cut to 310 bytes: input should be unchanged
+ok 1121 image first, cut to 311 bytes: load should throw
+ok 1122 image first, cut to 311 bytes: strip should throw
+ok 1123 image first, cut to 311 bytes: input should be unchanged
+ok 1124 image first, cut to 312 bytes: load should throw
+ok 1125 image first, cut to 312 bytes: strip should throw
+ok 1126 image first, cut to 312 bytes: input should be unchanged
+ok 1127 image first, cut to 313 bytes: load should throw
+ok 1128 image first, cut to 313 bytes: strip should throw
+ok 1129 image first, cut to 313 bytes: input should be unchanged
+ok 1130 image first, cut to 314 bytes: load should throw
+ok 1131 image first, cut to 314 bytes: strip should throw
+ok 1132 image first, cut to 314 bytes: input should be unchanged
+ok 1133 image first, cut to 315 bytes: load should throw
+ok 1134 image first, cut to 315 bytes: strip should throw
+ok 1135 image first, cut to 315 bytes: input should be unchanged
+ok 1136 image first, cut to 316 bytes: load should throw
+ok 1137 image first, cut to 316 bytes: strip should throw
+ok 1138 image first, cut to 316 bytes: input should be unchanged
+ok 1139 image first, cut to 317 bytes: load should throw
+ok 1140 image first, cut to 317 bytes: strip should throw
+ok 1141 image first, cut to 317 bytes: input should be unchanged
+ok 1142 image first, cut to 318 bytes: load should throw
+ok 1143 image first, cut to 318 bytes: strip should throw
+ok 1144 image first, cut to 318 bytes: input should be unchanged
+ok 1145 image first, cut to 319 bytes: load should throw
+ok 1146 image first, cut to 319 bytes: strip should throw
+ok 1147 image first, cut to 319 bytes: input should be unchanged
+ok 1148 image first, cut to 320 bytes: load should throw
+ok 1149 image first, cut to 320 bytes: strip should throw
+ok 1150 image first, cut to 320 bytes: input should be unchanged
+ok 1151 image first, cut to 321 bytes: load should throw
+ok 1152 image first, cut to 321 bytes: strip should throw
+ok 1153 image first, cut to 321 bytes: input should be unchanged
+ok 1154 image first, cut to 322 bytes: load should throw
+ok 1155 image first, cut to 322 bytes: strip should throw
+ok 1156 image first, cut to 322 bytes: input should be unchanged
+ok 1157 image first, cut to 323 bytes: load should throw
+ok 1158 image first, cut to 323 bytes: strip should throw
+ok 1159 image first, cut to 323 bytes: input should be unchanged
+ok 1160 Exif first, cut to 24 bytes: load should throw
+ok 1161 Exif first, cut to 24 bytes: strip should throw
+ok 1162 Exif first, cut to 24 bytes: input should be unchanged
+ok 1163 Exif first, cut to 25 bytes: load should throw
+ok 1164 Exif first, cut to 25 bytes: strip should throw
+ok 1165 Exif first, cut to 25 bytes: input should be unchanged
+ok 1166 Exif first, cut to 26 bytes: load should throw
+ok 1167 Exif first, cut to 26 bytes: strip should throw
+ok 1168 Exif first, cut to 26 bytes: input should be unchanged
+ok 1169 Exif first, cut to 27 bytes: load should throw
+ok 1170 Exif first, cut to 27 bytes: strip should throw
+ok 1171 Exif first, cut to 27 bytes: input should be unchanged
+ok 1172 Exif first, cut to 28 bytes: load should throw
+ok 1173 Exif first, cut to 28 bytes: strip should throw
+ok 1174 Exif first, cut to 28 bytes: input should be unchanged
+ok 1175 Exif first, cut to 29 bytes: load should throw
+ok 1176 Exif first, cut to 29 bytes: strip should throw
+ok 1177 Exif first, cut to 29 bytes: input should be unchanged
+ok 1178 Exif first, cut to 30 bytes: load should throw
+ok 1179 Exif first, cut to 30 bytes: strip should throw
+ok 1180 Exif first, cut to 30 bytes: input should be unchanged
+ok 1181 Exif first, cut to 31 bytes: load should throw
+ok 1182 Exif first, cut to 31 bytes: strip should throw
+ok 1183 Exif first, cut to 31 bytes: input should be unchanged
+ok 1184 Exif first, cut to 32 bytes: load should throw
+ok 1185 Exif first, cut to 32 bytes: strip should throw
+ok 1186 Exif first, cut to 32 bytes: input should be unchanged
+ok 1187 Exif first, cut to 33 bytes: load should throw
+ok 1188 Exif first, cut to 33 bytes: strip should throw
+ok 1189 Exif first, cut to 33 bytes: input should be unchanged
+ok 1190 Exif first, cut to 34 bytes: load should throw
+ok 1191 Exif first, cut to 34 bytes: strip should throw
+ok 1192 Exif first, cut to 34 bytes: input should be unchanged
+ok 1193 Exif first, cut to 35 bytes: load should throw
+ok 1194 Exif first, cut to 35 bytes: strip should throw
+ok 1195 Exif first, cut to 35 bytes: input should be unchanged
+ok 1196 Exif first, cut to 36 bytes: load should throw
+ok 1197 Exif first, cut to 36 bytes: strip should throw
+ok 1198 Exif first, cut to 36 bytes: input should be unchanged
+ok 1199 Exif first, cut to 37 bytes: load should throw
+ok 1200 Exif first, cut to 37 bytes: strip should throw
+ok 1201 Exif first, cut to 37 bytes: input should be unchanged
+ok 1202 Exif first, cut to 38 bytes: load should throw
+ok 1203 Exif first, cut to 38 bytes: strip should throw
+ok 1204 Exif first, cut to 38 bytes: input should be unchanged
+ok 1205 Exif first, cut to 39 bytes: load should throw
+ok 1206 Exif first, cut to 39 bytes: strip should throw
+ok 1207 Exif first, cut to 39 bytes: input should be unchanged
+ok 1208 Exif first, cut to 40 bytes: load should throw
+ok 1209 Exif first, cut to 40 bytes: strip should throw
+ok 1210 Exif first, cut to 40 bytes: input should be unchanged
+ok 1211 Exif first, cut to 41 bytes: load should throw
+ok 1212 Exif first, cut to 41 bytes: strip should throw
+ok 1213 Exif first, cut to 41 bytes: input should be unchanged
+ok 1214 Exif first, cut to 42 bytes: load should throw
+ok 1215 Exif first, cut to 42 bytes: strip should throw
+ok 1216 Exif first, cut to 42 bytes: input should be unchanged
+ok 1217 Exif first, cut to 43 bytes: load should throw
+ok 1218 Exif first, cut to 43 bytes: strip should throw
+ok 1219 Exif first, cut to 43 bytes: input should be unchanged
+ok 1220 Exif first, cut to 44 bytes: load should throw
+ok 1221 Exif first, cut to 44 bytes: strip should throw
+ok 1222 Exif first, cut to 44 bytes: input should be unchanged
+ok 1223 Exif first, cut to 45 bytes: load should throw
+ok 1224 Exif first, cut to 45 bytes: strip should throw
+ok 1225 Exif first, cut to 45 bytes: input should be unchanged
+ok 1226 Exif first, cut to 46 bytes: load should throw
+ok 1227 Exif first, cut to 46 bytes: strip should throw
+ok 1228 Exif first, cut to 46 bytes: input should be unchanged
+ok 1229 Exif first, cut to 47 bytes: load should throw
+ok 1230 Exif first, cut to 47 bytes: strip should throw
+ok 1231 Exif first, cut to 47 bytes: input should be unchanged
+ok 1232 Exif first, cut to 48 bytes: load should throw
+ok 1233 Exif first, cut to 48 bytes: strip should throw
+ok 1234 Exif first, cut to 48 bytes: input should be unchanged
+ok 1235 Exif first, cut to 49 bytes: load should throw
+ok 1236 Exif first, cut to 49 bytes: strip should throw
+ok 1237 Exif first, cut to 49 bytes: input should be unchanged
+ok 1238 Exif first, cut to 50 bytes: load should throw
+ok 1239 Exif first, cut to 50 bytes: strip should throw
+ok 1240 Exif first, cut to 50 bytes: input should be unchanged
+ok 1241 Exif first, cut to 51 bytes: load should throw
+ok 1242 Exif first, cut to 51 bytes: strip should throw
+ok 1243 Exif first, cut to 51 bytes: input should be unchanged
+ok 1244 Exif first, cut to 52 bytes: load should throw
+ok 1245 Exif first, cut to 52 bytes: strip should throw
+ok 1246 Exif first, cut to 52 bytes: input should be unchanged
+ok 1247 Exif first, cut to 53 bytes: load should throw
+ok 1248 Exif first, cut to 53 bytes: strip should throw
+ok 1249 Exif first, cut to 53 bytes: input should be unchanged
+ok 1250 Exif first, cut to 54 bytes: load should throw
+ok 1251 Exif first, cut to 54 bytes: strip should throw
+ok 1252 Exif first, cut to 54 bytes: input should be unchanged
+ok 1253 Exif first, cut to 55 bytes: load should throw
+ok 1254 Exif first, cut to 55 bytes: strip should throw
+ok 1255 Exif first, cut to 55 bytes: input should be unchanged
+ok 1256 Exif first, cut to 56 bytes: load should throw
+ok 1257 Exif first, cut to 56 bytes: strip should throw
+ok 1258 Exif first, cut to 56 bytes: input should be unchanged
+ok 1259 Exif first, cut to 57 bytes: load should throw
+ok 1260 Exif first, cut to 57 bytes: strip should throw
+ok 1261 Exif first, cut to 57 bytes: input should be unchanged
+ok 1262 Exif first, cut to 58 bytes: load should throw
+ok 1263 Exif first, cut to 58 bytes: strip should throw
+ok 1264 Exif first, cut to 58 bytes: input should be unchanged
+ok 1265 Exif first, cut to 59 bytes: load should throw
+ok 1266 Exif first, cut to 59 bytes: strip should throw
+ok 1267 Exif first, cut to 59 bytes: input should be unchanged
+ok 1268 Exif first, cut to 60 bytes: load should throw
+ok 1269 Exif first, cut to 60 bytes: strip should throw
+ok 1270 Exif first, cut to 60 bytes: input should be unchanged
+ok 1271 Exif first, cut to 61 bytes: load should throw
+ok 1272 Exif first, cut to 61 bytes: strip should throw
+ok 1273 Exif first, cut to 61 bytes: input should be unchanged
+ok 1274 Exif first, cut to 62 bytes: load should throw
+ok 1275 Exif first, cut to 62 bytes: strip should throw
+ok 1276 Exif first, cut to 62 bytes: input should be unchanged
+ok 1277 Exif first, cut to 63 bytes: load should throw
+ok 1278 Exif first, cut to 63 bytes: strip should throw
+ok 1279 Exif first, cut to 63 bytes: input should be unchanged
+ok 1280 Exif first, cut to 64 bytes: load should throw
+ok 1281 Exif first, cut to 64 bytes: strip should throw
+ok 1282 Exif first, cut to 64 bytes: input should be unchanged
+ok 1283 Exif first, cut to 65 bytes: load should throw
+ok 1284 Exif first, cut to 65 bytes: strip should throw
+ok 1285 Exif first, cut to 65 bytes: input should be unchanged
+ok 1286 Exif first, cut to 66 bytes: load should throw
+ok 1287 Exif first, cut to 66 bytes: strip should throw
+ok 1288 Exif first, cut to 66 bytes: input should be unchanged
+ok 1289 Exif first, cut to 67 bytes: load should throw
+ok 1290 Exif first, cut to 67 bytes: strip should throw
+ok 1291 Exif first, cut to 67 bytes: input should be unchanged
+ok 1292 Exif first, cut to 68 bytes: load should throw
+ok 1293 Exif first, cut to 68 bytes: strip should throw
+ok 1294 Exif first, cut to 68 bytes: input should be unchanged
+ok 1295 Exif first, cut to 69 bytes: load should throw
+ok 1296 Exif first, cut to 69 bytes: strip should throw
+ok 1297 Exif first, cut to 69 bytes: input should be unchanged
+ok 1298 Exif first, cut to 70 bytes: load should throw
+ok 1299 Exif first, cut to 70 bytes: strip should throw
+ok 1300 Exif first, cut to 70 bytes: input should be unchanged
+ok 1301 Exif first, cut to 71 bytes: load should throw
+ok 1302 Exif first, cut to 71 bytes: strip should throw
+ok 1303 Exif first, cut to 71 bytes: input should be unchanged
+ok 1304 Exif first, cut to 72 bytes: load should throw
+ok 1305 Exif first, cut to 72 bytes: strip should throw
+ok 1306 Exif first, cut to 72 bytes: input should be unchanged
+ok 1307 Exif first, cut to 73 bytes: load should throw
+ok 1308 Exif first, cut to 73 bytes: strip should throw
+ok 1309 Exif first, cut to 73 bytes: input should be unchanged
+ok 1310 Exif first, cut to 74 bytes: load should throw
+ok 1311 Exif first, cut to 74 bytes: strip should throw
+ok 1312 Exif first, cut to 74 bytes: input should be unchanged
+ok 1313 Exif first, cut to 75 bytes: load should throw
+ok 1314 Exif first, cut to 75 bytes: strip should throw
+ok 1315 Exif first, cut to 75 bytes: input should be unchanged
+ok 1316 Exif first, cut to 76 bytes: load should throw
+ok 1317 Exif first, cut to 76 bytes: strip should throw
+ok 1318 Exif first, cut to 76 bytes: input should be unchanged
+ok 1319 Exif first, cut to 77 bytes: load should throw
+ok 1320 Exif first, cut to 77 bytes: strip should throw
+ok 1321 Exif first, cut to 77 bytes: input should be unchanged
+ok 1322 Exif first, cut to 78 bytes: load should throw
+ok 1323 Exif first, cut to 78 bytes: strip should throw
+ok 1324 Exif first, cut to 78 bytes: input should be unchanged
+ok 1325 Exif first, cut to 79 bytes: load should throw
+ok 1326 Exif first, cut to 79 bytes: strip should throw
+ok 1327 Exif first, cut to 79 bytes: input should be unchanged
+ok 1328 Exif first, cut to 80 bytes: load should throw
+ok 1329 Exif first, cut to 80 bytes: strip should throw
+ok 1330 Exif first, cut to 80 bytes: input should be unchanged
+ok 1331 Exif first, cut to 81 bytes: load should throw
+ok 1332 Exif first, cut to 81 bytes: strip should throw
+ok 1333 Exif first, cut to 81 bytes: input should be unchanged
+ok 1334 Exif first, cut to 82 bytes: load should throw
+ok 1335 Exif first, cut to 82 bytes: strip should throw
+ok 1336 Exif first, cut to 82 bytes: input should be unchanged
+ok 1337 Exif first, cut to 83 bytes: load should throw
+ok 1338 Exif first, cut to 83 bytes: strip should throw
+ok 1339 Exif first, cut to 83 bytes: input should be unchanged
+ok 1340 Exif first, cut to 84 bytes: load should throw
+ok 1341 Exif first, cut to 84 bytes: strip should throw
+ok 1342 Exif first, cut to 84 bytes: input should be unchanged
+ok 1343 Exif first, cut to 85 bytes: load should throw
+ok 1344 Exif first, cut to 85 bytes: strip should throw
+ok 1345 Exif first, cut to 85 bytes: input should be unchanged
+ok 1346 Exif first, cut to 86 bytes: load should throw
+ok 1347 Exif first, cut to 86 bytes: strip should throw
+ok 1348 Exif first, cut to 86 bytes: input should be unchanged
+ok 1349 Exif first, cut to 87 bytes: load should throw
+ok 1350 Exif first, cut to 87 bytes: strip should throw
+ok 1351 Exif first, cut to 87 bytes: input should be unchanged
+ok 1352 Exif first, cut to 88 bytes: load should throw
+ok 1353 Exif first, cut to 88 bytes: strip should throw
+ok 1354 Exif first, cut to 88 bytes: input should be unchanged
+ok 1355 Exif first, cut to 89 bytes: load should throw
+ok 1356 Exif first, cut to 89 bytes: strip should throw
+ok 1357 Exif first, cut to 89 bytes: input should be unchanged
+ok 1358 Exif first, cut to 90 bytes: load should throw
+ok 1359 Exif first, cut to 90 bytes: strip should throw
+ok 1360 Exif first, cut to 90 bytes: input should be unchanged
+ok 1361 Exif first, cut to 91 bytes: load should throw
+ok 1362 Exif first, cut to 91 bytes: strip should throw
+ok 1363 Exif first, cut to 91 bytes: input should be unchanged
+ok 1364 Exif first, cut to 92 bytes: load should throw
+ok 1365 Exif first, cut to 92 bytes: strip should throw
+ok 1366 Exif first, cut to 92 bytes: input should be unchanged
+ok 1367 Exif first, cut to 93 bytes: load should throw
+ok 1368 Exif first, cut to 93 bytes: strip should throw
+ok 1369 Exif first, cut to 93 bytes: input should be unchanged
+ok 1370 Exif first, cut to 94 bytes: load should throw
+ok 1371 Exif first, cut to 94 bytes: strip should throw
+ok 1372 Exif first, cut to 94 bytes: input should be unchanged
+ok 1373 Exif first, cut to 95 bytes: load should throw
+ok 1374 Exif first, cut to 95 bytes: strip should throw
+ok 1375 Exif first, cut to 95 bytes: input should be unchanged
+ok 1376 Exif first, cut to 96 bytes: load should throw
+ok 1377 Exif first, cut to 96 bytes: strip should throw
+ok 1378 Exif first, cut to 96 bytes: input should be unchanged
+ok 1379 Exif first, cut to 97 bytes: load should throw
+ok 1380 Exif first, cut to 97 bytes: strip should throw
+ok 1381 Exif first, cut to 97 bytes: input should be unchanged
+ok 1382 Exif first, cut to 98 bytes: load should throw
+ok 1383 Exif first, cut to 98 bytes: strip should throw
+ok 1384 Exif first, cut to 98 bytes: input should be unchanged
+ok 1385 Exif first, cut to 99 bytes: load should throw
+ok 1386 Exif first, cut to 99 bytes: strip should throw
+ok 1387 Exif first, cut to 99 bytes: input should be unchanged
+ok 1388 Exif first, cut to 100 bytes: load should throw
+ok 1389 Exif first, cut to 100 bytes: strip should throw
+ok 1390 Exif first, cut to 100 bytes: input should be unchanged
+ok 1391 Exif first, cut to 101 bytes: load should throw
+ok 1392 Exif first, cut to 101 bytes: strip should throw
+ok 1393 Exif first, cut to 101 bytes: input should be unchanged
+ok 1394 Exif first, cut to 102 bytes: load should throw
+ok 1395 Exif first, cut to 102 bytes: strip should throw
+ok 1396 Exif first, cut to 102 bytes: input should be unchanged
+ok 1397 Exif first, cut to 103 bytes: load should throw
+ok 1398 Exif first, cut to 103 bytes: strip should throw
+ok 1399 Exif first, cut to 103 bytes: input should be unchanged
+ok 1400 Exif first, cut to 104 bytes: load should throw
+ok 1401 Exif first, cut to 104 bytes: strip should throw
+ok 1402 Exif first, cut to 104 bytes: input should be unchanged
+ok 1403 Exif first, cut to 105 bytes: load should throw
+ok 1404 Exif first, cut to 105 bytes: strip should throw
+ok 1405 Exif first, cut to 105 bytes: input should be unchanged
+ok 1406 Exif first, cut to 106 bytes: load should throw
+ok 1407 Exif first, cut to 106 bytes: strip should throw
+ok 1408 Exif first, cut to 106 bytes: input should be unchanged
+ok 1409 Exif first, cut to 107 bytes: load should throw
+ok 1410 Exif first, cut to 107 bytes: strip should throw
+ok 1411 Exif first, cut to 107 bytes: input should be unchanged
+ok 1412 Exif first, cut to 108 bytes: load should throw
+ok 1413 Exif first, cut to 108 bytes: strip should throw
+ok 1414 Exif first, cut to 108 bytes: input should be unchanged
+ok 1415 Exif first, cut to 109 bytes: load should throw
+ok 1416 Exif first, cut to 109 bytes: strip should throw
+ok 1417 Exif first, cut to 109 bytes: input should be unchanged
+ok 1418 Exif first, cut to 110 bytes: load should throw
+ok 1419 Exif first, cut to 110 bytes: strip should throw
+ok 1420 Exif first, cut to 110 bytes: input should be unchanged
+ok 1421 Exif first, cut to 111 bytes: load should throw
+ok 1422 Exif first, cut to 111 bytes: strip should throw
+ok 1423 Exif first, cut to 111 bytes: input should be unchanged
+ok 1424 Exif first, cut to 112 bytes: load should throw
+ok 1425 Exif first, cut to 112 bytes: strip should throw
+ok 1426 Exif first, cut to 112 bytes: input should be unchanged
+ok 1427 Exif first, cut to 113 bytes: load should throw
+ok 1428 Exif first, cut to 113 bytes: strip should throw
+ok 1429 Exif first, cut to 113 bytes: input should be unchanged
+ok 1430 Exif first, cut to 114 bytes: load should throw
+ok 1431 Exif first, cut to 114 bytes: strip should throw
+ok 1432 Exif first, cut to 114 bytes: input should be unchanged
+ok 1433 Exif first, cut to 115 bytes: load should throw
+ok 1434 Exif first, cut to 115 bytes: strip should throw
+ok 1435 Exif first, cut to 115 bytes: input should be unchanged
+ok 1436 Exif first, cut to 116 bytes: load should throw
+ok 1437 Exif first, cut to 116 bytes: strip should throw
+ok 1438 Exif first, cut to 116 bytes: input should be unchanged
+ok 1439 Exif first, cut to 117 bytes: load should throw
+ok 1440 Exif first, cut to 117 bytes: strip should throw
+ok 1441 Exif first, cut to 117 bytes: input should be unchanged
+ok 1442 Exif first, cut to 118 bytes: load should throw
+ok 1443 Exif first, cut to 118 bytes: strip should throw
+ok 1444 Exif first, cut to 118 bytes: input should be unchanged
+ok 1445 Exif first, cut to 119 bytes: load should throw
+ok 1446 Exif first, cut to 119 bytes: strip should throw
+ok 1447 Exif first, cut to 119 bytes: input should be unchanged
+ok 1448 Exif first, cut to 120 bytes: load should throw
+ok 1449 Exif first, cut to 120 bytes: strip should throw
+ok 1450 Exif first, cut to 120 bytes: input should be unchanged
+ok 1451 Exif first, cut to 121 bytes: load should throw
+ok 1452 Exif first, cut to 121 bytes: strip should throw
+ok 1453 Exif first, cut to 121 bytes: input should be unchanged
+ok 1454 Exif first, cut to 122 bytes: load should throw
+ok 1455 Exif first, cut to 122 bytes: strip should throw
+ok 1456 Exif first, cut to 122 bytes: input should be unchanged
+ok 1457 Exif first, cut to 123 bytes: load should throw
+ok 1458 Exif first, cut to 123 bytes: strip should throw
+ok 1459 Exif first, cut to 123 bytes: input should be unchanged
+ok 1460 Exif first, cut to 124 bytes: load should throw
+ok 1461 Exif first, cut to 124 bytes: strip should throw
+ok 1462 Exif first, cut to 124 bytes: input should be unchanged
+ok 1463 Exif first, cut to 125 bytes: load should throw
+ok 1464 Exif first, cut to 125 bytes: strip should throw
+ok 1465 Exif first, cut to 125 bytes: input should be unchanged
+ok 1466 Exif first, cut to 126 bytes: load should throw
+ok 1467 Exif first, cut to 126 bytes: strip should throw
+ok 1468 Exif first, cut to 126 bytes: input should be unchanged
+ok 1469 Exif first, cut to 127 bytes: load should throw
+ok 1470 Exif first, cut to 127 bytes: strip should throw
+ok 1471 Exif first, cut to 127 bytes: input should be unchanged
+ok 1472 Exif first, cut to 128 bytes: load should throw
+ok 1473 Exif first, cut to 128 bytes: strip should throw
+ok 1474 Exif first, cut to 128 bytes: input should be unchanged
+ok 1475 Exif first, cut to 129 bytes: load should throw
+ok 1476 Exif first, cut to 129 bytes: strip should throw
+ok 1477 Exif first, cut to 129 bytes: input should be unchanged
+ok 1478 Exif first, cut to 130 bytes: load should throw
+ok 1479 Exif first, cut to 130 bytes: strip should throw
+ok 1480 Exif first, cut to 130 bytes: input should be unchanged
+ok 1481 Exif first, cut to 131 bytes: load should throw
+ok 1482 Exif first, cut to 131 bytes: strip should throw
+ok 1483 Exif first, cut to 131 bytes: input should be unchanged
+ok 1484 Exif first, cut to 132 bytes: load should throw
+ok 1485 Exif first, cut to 132 bytes: strip should throw
+ok 1486 Exif first, cut to 132 bytes: input should be unchanged
+ok 1487 Exif first, cut to 133 bytes: load should throw
+ok 1488 Exif first, cut to 133 bytes: strip should throw
+ok 1489 Exif first, cut to 133 bytes: input should be unchanged
+ok 1490 Exif first, cut to 134 bytes: load should throw
+ok 1491 Exif first, cut to 134 bytes: strip should throw
+ok 1492 Exif first, cut to 134 bytes: input should be unchanged
+ok 1493 Exif first, cut to 135 bytes: load should throw
+ok 1494 Exif first, cut to 135 bytes: strip should throw
+ok 1495 Exif first, cut to 135 bytes: input should be unchanged
+ok 1496 Exif first, cut to 136 bytes: load should throw
+ok 1497 Exif first, cut to 136 bytes: strip should throw
+ok 1498 Exif first, cut to 136 bytes: input should be unchanged
+ok 1499 Exif first, cut to 137 bytes: load should throw
+ok 1500 Exif first, cut to 137 bytes: strip should throw
+ok 1501 Exif first, cut to 137 bytes: input should be unchanged
+ok 1502 Exif first, cut to 138 bytes: load should throw
+ok 1503 Exif first, cut to 138 bytes: strip should throw
+ok 1504 Exif first, cut to 138 bytes: input should be unchanged
+ok 1505 Exif first, cut to 139 bytes: load should throw
+ok 1506 Exif first, cut to 139 bytes: strip should throw
+ok 1507 Exif first, cut to 139 bytes: input should be unchanged
+ok 1508 Exif first, cut to 140 bytes: load should throw
+ok 1509 Exif first, cut to 140 bytes: strip should throw
+ok 1510 Exif first, cut to 140 bytes: input should be unchanged
+ok 1511 Exif first, cut to 141 bytes: load should throw
+ok 1512 Exif first, cut to 141 bytes: strip should throw
+ok 1513 Exif first, cut to 141 bytes: input should be unchanged
+ok 1514 Exif first, cut to 142 bytes: load should throw
+ok 1515 Exif first, cut to 142 bytes: strip should throw
+ok 1516 Exif first, cut to 142 bytes: input should be unchanged
+ok 1517 Exif first, cut to 143 bytes: load should throw
+ok 1518 Exif first, cut to 143 bytes: strip should throw
+ok 1519 Exif first, cut to 143 bytes: input should be unchanged
+ok 1520 Exif first, cut to 144 bytes: load should throw
+ok 1521 Exif first, cut to 144 bytes: strip should throw
+ok 1522 Exif first, cut to 144 bytes: input should be unchanged
+ok 1523 Exif first, cut to 145 bytes: load should throw
+ok 1524 Exif first, cut to 145 bytes: strip should throw
+ok 1525 Exif first, cut to 145 bytes: input should be unchanged
+ok 1526 Exif first, cut to 146 bytes: load should throw
+ok 1527 Exif first, cut to 146 bytes: strip should throw
+ok 1528 Exif first, cut to 146 bytes: input should be unchanged
+ok 1529 Exif first, cut to 147 bytes: load should throw
+ok 1530 Exif first, cut to 147 bytes: strip should throw
+ok 1531 Exif first, cut to 147 bytes: input should be unchanged
+ok 1532 Exif first, cut to 148 bytes: load should throw
+ok 1533 Exif first, cut to 148 bytes: strip should throw
+ok 1534 Exif first, cut to 148 bytes: input should be unchanged
+ok 1535 Exif first, cut to 149 bytes: load should throw
+ok 1536 Exif first, cut to 149 bytes: strip should throw
+ok 1537 Exif first, cut to 149 bytes: input should be unchanged
+ok 1538 Exif first, cut to 150 bytes: load should throw
+ok 1539 Exif first, cut to 150 bytes: strip should throw
+ok 1540 Exif first, cut to 150 bytes: input should be unchanged
+ok 1541 Exif first, cut to 151 bytes: load should throw
+ok 1542 Exif first, cut to 151 bytes: strip should throw
+ok 1543 Exif first, cut to 151 bytes: input should be unchanged
+ok 1544 Exif first, cut to 152 bytes: load should throw
+ok 1545 Exif first, cut to 152 bytes: strip should throw
+ok 1546 Exif first, cut to 152 bytes: input should be unchanged
+ok 1547 Exif first, cut to 153 bytes: load should throw
+ok 1548 Exif first, cut to 153 bytes: strip should throw
+ok 1549 Exif first, cut to 153 bytes: input should be unchanged
+ok 1550 Exif first, cut to 154 bytes: load should throw
+ok 1551 Exif first, cut to 154 bytes: strip should throw
+ok 1552 Exif first, cut to 154 bytes: input should be unchanged
+ok 1553 Exif first, cut to 155 bytes: load should throw
+ok 1554 Exif first, cut to 155 bytes: strip should throw
+ok 1555 Exif first, cut to 155 bytes: input should be unchanged
+ok 1556 Exif first, cut to 156 bytes: load should throw
+ok 1557 Exif first, cut to 156 bytes: strip should throw
+ok 1558 Exif first, cut to 156 bytes: input should be unchanged
+ok 1559 Exif first, cut to 157 bytes: load should throw
+ok 1560 Exif first, cut to 157 bytes: strip should throw
+ok 1561 Exif first, cut to 157 bytes: input should be unchanged
+ok 1562 Exif first, cut to 158 bytes: load should throw
+ok 1563 Exif first, cut to 158 bytes: strip should throw
+ok 1564 Exif first, cut to 158 bytes: input should be unchanged
+ok 1565 Exif first, cut to 159 bytes: load should throw
+ok 1566 Exif first, cut to 159 bytes: strip should throw
+ok 1567 Exif first, cut to 159 bytes: input should be unchanged
+ok 1568 Exif first, cut to 160 bytes: load should throw
+ok 1569 Exif first, cut to 160 bytes: strip should throw
+ok 1570 Exif first, cut to 160 bytes: input should be unchanged
+ok 1571 Exif first, cut to 161 bytes: load should throw
+ok 1572 Exif first, cut to 161 bytes: strip should throw
+ok 1573 Exif first, cut to 161 bytes: input should be unchanged
+ok 1574 Exif first, cut to 162 bytes: load should throw
+ok 1575 Exif first, cut to 162 bytes: strip should throw
+ok 1576 Exif first, cut to 162 bytes: input should be unchanged
+ok 1577 Exif first, cut to 163 bytes: load should throw
+ok 1578 Exif first, cut to 163 bytes: strip should throw
+ok 1579 Exif first, cut to 163 bytes: input should be unchanged
+ok 1580 Exif first, cut to 164 bytes: load should throw
+ok 1581 Exif first, cut to 164 bytes: strip should throw
+ok 1582 Exif first, cut to 164 bytes: input should be unchanged
+ok 1583 Exif first, cut to 165 bytes: load should throw
+ok 1584 Exif first, cut to 165 bytes: strip should throw
+ok 1585 Exif first, cut to 165 bytes: input should be unchanged
+ok 1586 Exif first, cut to 166 bytes: load should throw
+ok 1587 Exif first, cut to 166 bytes: strip should throw
+ok 1588 Exif first, cut to 166 bytes: input should be unchanged
+ok 1589 Exif first, cut to 167 bytes: load should throw
+ok 1590 Exif first, cut to 167 bytes: strip should throw
+ok 1591 Exif first, cut to 167 bytes: input should be unchanged
+ok 1592 Exif first, cut to 168 bytes: load should throw
+ok 1593 Exif first, cut to 168 bytes: strip should throw
+ok 1594 Exif first, cut to 168 bytes: input should be unchanged
+ok 1595 Exif first, cut to 169 bytes: load should throw
+ok 1596 Exif first, cut to 169 bytes: strip should throw
+ok 1597 Exif first, cut to 169 bytes: input should be unchanged
+ok 1598 Exif first, cut to 170 bytes: load should throw
+ok 1599 Exif first, cut to 170 bytes: strip should throw
+ok 1600 Exif first, cut to 170 bytes: input should be unchanged
+ok 1601 Exif first, cut to 171 bytes: load should throw
+ok 1602 Exif first, cut to 171 bytes: strip should throw
+ok 1603 Exif first, cut to 171 bytes: input should be unchanged
+ok 1604 Exif first, cut to 172 bytes: load should throw
+ok 1605 Exif first, cut to 172 bytes: strip should throw
+ok 1606 Exif first, cut to 172 bytes: input should be unchanged
+ok 1607 Exif first, cut to 173 bytes: load should throw
+ok 1608 Exif first, cut to 173 bytes: strip should throw
+ok 1609 Exif first, cut to 173 bytes: input should be unchanged
+ok 1610 Exif first, cut to 174 bytes: load should throw
+ok 1611 Exif first, cut to 174 bytes: strip should throw
+ok 1612 Exif first, cut to 174 bytes: input should be unchanged
+ok 1613 Exif first, cut to 175 bytes: load should throw
+ok 1614 Exif first, cut to 175 bytes: strip should throw
+ok 1615 Exif first, cut to 175 bytes: input should be unchanged
+ok 1616 Exif first, cut to 176 bytes: load should throw
+ok 1617 Exif first, cut to 176 bytes: strip should throw
+ok 1618 Exif first, cut to 176 bytes: input should be unchanged
+ok 1619 Exif first, cut to 177 bytes: load should throw
+ok 1620 Exif first, cut to 177 bytes: strip should throw
+ok 1621 Exif first, cut to 177 bytes: input should be unchanged
+ok 1622 Exif first, cut to 178 bytes: load should throw
+ok 1623 Exif first, cut to 178 bytes: strip should throw
+ok 1624 Exif first, cut to 178 bytes: input should be unchanged
+ok 1625 Exif first, cut to 179 bytes: load should throw
+ok 1626 Exif first, cut to 179 bytes: strip should throw
+ok 1627 Exif first, cut to 179 bytes: input should be unchanged
+ok 1628 Exif first, cut to 180 bytes: load should throw
+ok 1629 Exif first, cut to 180 bytes: strip should throw
+ok 1630 Exif first, cut to 180 bytes: input should be unchanged
+ok 1631 Exif first, cut to 181 bytes: load should throw
+ok 1632 Exif first, cut to 181 bytes: strip should throw
+ok 1633 Exif first, cut to 181 bytes: input should be unchanged
+ok 1634 Exif first, cut to 182 bytes: load should throw
+ok 1635 Exif first, cut to 182 bytes: strip should throw
+ok 1636 Exif first, cut to 182 bytes: input should be unchanged
+ok 1637 Exif first, cut to 183 bytes: load should throw
+ok 1638 Exif first, cut to 183 bytes: strip should throw
+ok 1639 Exif first, cut to 183 bytes: input should be unchanged
+ok 1640 Exif first, cut to 184 bytes: load should throw
+ok 1641 Exif first, cut to 184 bytes: strip should throw
+ok 1642 Exif first, cut to 184 bytes: input should be unchanged
+ok 1643 Exif first, cut to 185 bytes: load should throw
+ok 1644 Exif first, cut to 185 bytes: strip should throw
+ok 1645 Exif first, cut to 185 bytes: input should be unchanged
+ok 1646 Exif first, cut to 186 bytes: load should throw
+ok 1647 Exif first, cut to 186 bytes: strip should throw
+ok 1648 Exif first, cut to 186 bytes: input should be unchanged
+ok 1649 Exif first, cut to 187 bytes: load should throw
+ok 1650 Exif first, cut to 187 bytes: strip should throw
+ok 1651 Exif first, cut to 187 bytes: input should be unchanged
+ok 1652 Exif first, cut to 188 bytes: load should throw
+ok 1653 Exif first, cut to 188 bytes: strip should throw
+ok 1654 Exif first, cut to 188 bytes: input should be unchanged
+ok 1655 Exif first, cut to 189 bytes: load should throw
+ok 1656 Exif first, cut to 189 bytes: strip should throw
+ok 1657 Exif first, cut to 189 bytes: input should be unchanged
+ok 1658 Exif first, cut to 190 bytes: load should throw
+ok 1659 Exif first, cut to 190 bytes: strip should throw
+ok 1660 Exif first, cut to 190 bytes: input should be unchanged
+ok 1661 Exif first, cut to 191 bytes: load should throw
+ok 1662 Exif first, cut to 191 bytes: strip should throw
+ok 1663 Exif first, cut to 191 bytes: input should be unchanged
+ok 1664 Exif first, cut to 192 bytes: load should throw
+ok 1665 Exif first, cut to 192 bytes: strip should throw
+ok 1666 Exif first, cut to 192 bytes: input should be unchanged
+ok 1667 Exif first, cut to 193 bytes: load should throw
+ok 1668 Exif first, cut to 193 bytes: strip should throw
+ok 1669 Exif first, cut to 193 bytes: input should be unchanged
+ok 1670 Exif first, cut to 194 bytes: load should throw
+ok 1671 Exif first, cut to 194 bytes: strip should throw
+ok 1672 Exif first, cut to 194 bytes: input should be unchanged
+ok 1673 Exif first, cut to 195 bytes: load should throw
+ok 1674 Exif first, cut to 195 bytes: strip should throw
+ok 1675 Exif first, cut to 195 bytes: input should be unchanged
+ok 1676 Exif first, cut to 196 bytes: load should throw
+ok 1677 Exif first, cut to 196 bytes: strip should throw
+ok 1678 Exif first, cut to 196 bytes: input should be unchanged
+ok 1679 Exif first, cut to 197 bytes: load should throw
+ok 1680 Exif first, cut to 197 bytes: strip should throw
+ok 1681 Exif first, cut to 197 bytes: input should be unchanged
+ok 1682 Exif first, cut to 198 bytes: load should throw
+ok 1683 Exif first, cut to 198 bytes: strip should throw
+ok 1684 Exif first, cut to 198 bytes: input should be unchanged
+ok 1685 Exif first, cut to 199 bytes: load should throw
+ok 1686 Exif first, cut to 199 bytes: strip should throw
+ok 1687 Exif first, cut to 199 bytes: input should be unchanged
+ok 1688 Exif first, cut to 200 bytes: load should throw
+ok 1689 Exif first, cut to 200 bytes: strip should throw
+ok 1690 Exif first, cut to 200 bytes: input should be unchanged
+ok 1691 Exif first, cut to 201 bytes: load should throw
+ok 1692 Exif first, cut to 201 bytes: strip should throw
+ok 1693 Exif first, cut to 201 bytes: input should be unchanged
+ok 1694 Exif first, cut to 202 bytes: load should throw
+ok 1695 Exif first, cut to 202 bytes: strip should throw
+ok 1696 Exif first, cut to 202 bytes: input should be unchanged
+ok 1697 Exif first, cut to 203 bytes: load should throw
+ok 1698 Exif first, cut to 203 bytes: strip should throw
+ok 1699 Exif first, cut to 203 bytes: input should be unchanged
+ok 1700 Exif first, cut to 204 bytes: load should throw
+ok 1701 Exif first, cut to 204 bytes: strip should throw
+ok 1702 Exif first, cut to 204 bytes: input should be unchanged
+ok 1703 Exif first, cut to 205 bytes: load should throw
+ok 1704 Exif first, cut to 205 bytes: strip should throw
+ok 1705 Exif first, cut to 205 bytes: input should be unchanged
+ok 1706 Exif first, cut to 206 bytes: load should throw
+ok 1707 Exif first, cut to 206 bytes: strip should throw
+ok 1708 Exif first, cut to 206 bytes: input should be unchanged
+ok 1709 Exif first, cut to 207 bytes: load should throw
+ok 1710 Exif first, cut to 207 bytes: strip should throw
+ok 1711 Exif first, cut to 207 bytes: input should be unchanged
+ok 1712 Exif first, cut to 208 bytes: load should throw
+ok 1713 Exif first, cut to 208 bytes: strip should throw
+ok 1714 Exif first, cut to 208 bytes: input should be unchanged
+ok 1715 Exif first, cut to 209 bytes: load should throw
+ok 1716 Exif first, cut to 209 bytes: strip should throw
+ok 1717 Exif first, cut to 209 bytes: input should be unchanged
+ok 1718 Exif first, cut to 210 bytes: load should throw
+ok 1719 Exif first, cut to 210 bytes: strip should throw
+ok 1720 Exif first, cut to 210 bytes: input should be unchanged
+ok 1721 Exif first, cut to 211 bytes: load should throw
+ok 1722 Exif first, cut to 211 bytes: strip should throw
+ok 1723 Exif first, cut to 211 bytes: input should be unchanged
+ok 1724 Exif first, cut to 212 bytes: load should throw
+ok 1725 Exif first, cut to 212 bytes: strip should throw
+ok 1726 Exif first, cut to 212 bytes: input should be unchanged
+ok 1727 Exif first, cut to 213 bytes: load should throw
+ok 1728 Exif first, cut to 213 bytes: strip should throw
+ok 1729 Exif first, cut to 213 bytes: input should be unchanged
+ok 1730 Exif first, cut to 214 bytes: load should throw
+ok 1731 Exif first, cut to 214 bytes: strip should throw
+ok 1732 Exif first, cut to 214 bytes: input should be unchanged
+ok 1733 Exif first, cut to 215 bytes: load should throw
+ok 1734 Exif first, cut to 215 bytes: strip should throw
+ok 1735 Exif first, cut to 215 bytes: input should be unchanged
+ok 1736 Exif first, cut to 216 bytes: load should throw
+ok 1737 Exif first, cut to 216 bytes: strip should throw
+ok 1738 Exif first, cut to 216 bytes: input should be unchanged
+ok 1739 Exif first, cut to 217 bytes: load should throw
+ok 1740 Exif first, cut to 217 bytes: strip should throw
+ok 1741 Exif first, cut to 217 bytes: input should be unchanged
+ok 1742 Exif first, cut to 218 bytes: load should throw
+ok 1743 Exif first, cut to 218 bytes: strip should throw
+ok 1744 Exif first, cut to 218 bytes: input should be unchanged
+ok 1745 Exif first, cut to 219 bytes: load should throw
+ok 1746 Exif first, cut to 219 bytes: strip should throw
+ok 1747 Exif first, cut to 219 bytes: input should be unchanged
+ok 1748 Exif first, cut to 220 bytes: load should throw
+ok 1749 Exif first, cut to 220 bytes: strip should throw
+ok 1750 Exif first, cut to 220 bytes: input should be unchanged
+ok 1751 Exif first, cut to 221 bytes: load should throw
+ok 1752 Exif first, cut to 221 bytes: strip should throw
+ok 1753 Exif first, cut to 221 bytes: input should be unchanged
+ok 1754 Exif first, cut to 222 bytes: load should throw
+ok 1755 Exif first, cut to 222 bytes: strip should throw
+ok 1756 Exif first, cut to 222 bytes: input should be unchanged
+ok 1757 Exif first, cut to 223 bytes: load should throw
+ok 1758 Exif first, cut to 223 bytes: strip should throw
+ok 1759 Exif first, cut to 223 bytes: input should be unchanged
+ok 1760 Exif first, cut to 224 bytes: load should throw
+ok 1761 Exif first, cut to 224 bytes: strip should throw
+ok 1762 Exif first, cut to 224 bytes: input should be unchanged
+ok 1763 Exif first, cut to 225 bytes: load should throw
+ok 1764 Exif first, cut to 225 bytes: strip should throw
+ok 1765 Exif first, cut to 225 bytes: input should be unchanged
+ok 1766 Exif first, cut to 226 bytes: load should throw
+ok 1767 Exif first, cut to 226 bytes: strip should throw
+ok 1768 Exif first, cut to 226 bytes: input should be unchanged
+ok 1769 Exif first, cut to 227 bytes: load should throw
+ok 1770 Exif first, cut to 227 bytes: strip should throw
+ok 1771 Exif first, cut to 227 bytes: input should be unchanged
+ok 1772 Exif first, cut to 228 bytes: load should throw
+ok 1773 Exif first, cut to 228 bytes: strip should throw
+ok 1774 Exif first, cut to 228 bytes: input should be unchanged
+ok 1775 Exif first, cut to 229 bytes: load should throw
+ok 1776 Exif first, cut to 229 bytes: strip should throw
+ok 1777 Exif first, cut to 229 bytes: input should be unchanged
+ok 1778 Exif first, cut to 230 bytes: load should throw
+ok 1779 Exif first, cut to 230 bytes: strip should throw
+ok 1780 Exif first, cut to 230 bytes: input should be unchanged
+ok 1781 Exif first, cut to 231 bytes: load should throw
+ok 1782 Exif first, cut to 231 bytes: strip should throw
+ok 1783 Exif first, cut to 231 bytes: input should be unchanged
+ok 1784 Exif first, cut to 232 bytes: load should throw
+ok 1785 Exif first, cut to 232 bytes: strip should throw
+ok 1786 Exif first, cut to 232 bytes: input should be unchanged
+ok 1787 Exif first, cut to 233 bytes: load should throw
+ok 1788 Exif first, cut to 233 bytes: strip should throw
+ok 1789 Exif first, cut to 233 bytes: input should be unchanged
+ok 1790 Exif first, cut to 234 bytes: load should throw
+ok 1791 Exif first, cut to 234 bytes: strip should throw
+ok 1792 Exif first, cut to 234 bytes: input should be unchanged
+ok 1793 Exif first, cut to 235 bytes: load should throw
+ok 1794 Exif first, cut to 235 bytes: strip should throw
+ok 1795 Exif first, cut to 235 bytes: input should be unchanged
+ok 1796 Exif first, cut to 236 bytes: load should throw
+ok 1797 Exif first, cut to 236 bytes: strip should throw
+ok 1798 Exif first, cut to 236 bytes: input should be unchanged
+ok 1799 Exif first, cut to 237 bytes: load should throw
+ok 1800 Exif first, cut to 237 bytes: strip should throw
+ok 1801 Exif first, cut to 237 bytes: input should be unchanged
+ok 1802 Exif first, cut to 238 bytes: load should throw
+ok 1803 Exif first, cut to 238 bytes: strip should throw
+ok 1804 Exif first, cut to 238 bytes: input should be unchanged
+ok 1805 Exif first, cut to 239 bytes: load should throw
+ok 1806 Exif first, cut to 239 bytes: strip should throw
+ok 1807 Exif first, cut to 239 bytes: input should be unchanged
+ok 1808 Exif first, cut to 240 bytes: load should throw
+ok 1809 Exif first, cut to 240 bytes: strip should throw
+ok 1810 Exif first, cut to 240 bytes: input should be unchanged
+ok 1811 Exif first, cut to 241 bytes: load should throw
+ok 1812 Exif first, cut to 241 bytes: strip should throw
+ok 1813 Exif first, cut to 241 bytes: input should be unchanged
+ok 1814 Exif first, cut to 242 bytes: load should throw
+ok 1815 Exif first, cut to 242 bytes: strip should throw
+ok 1816 Exif first, cut to 242 bytes: input should be unchanged
+ok 1817 Exif first, cut to 243 bytes: load should throw
+ok 1818 Exif first, cut to 243 bytes: strip should throw
+ok 1819 Exif first, cut to 243 bytes: input should be unchanged
+ok 1820 Exif first, cut to 244 bytes: load should throw
+ok 1821 Exif first, cut to 244 bytes: strip should throw
+ok 1822 Exif first, cut to 244 bytes: input should be unchanged
+ok 1823 Exif first, cut to 245 bytes: load should throw
+ok 1824 Exif first, cut to 245 bytes: strip should throw
+ok 1825 Exif first, cut to 245 bytes: input should be unchanged
+ok 1826 Exif first, cut to 246 bytes: load should throw
+ok 1827 Exif first, cut to 246 bytes: strip should throw
+ok 1828 Exif first, cut to 246 bytes: input should be unchanged
+ok 1829 Exif first, cut to 247 bytes: load should throw
+ok 1830 Exif first, cut to 247 bytes: strip should throw
+ok 1831 Exif first, cut to 247 bytes: input should be unchanged
+ok 1832 Exif first, cut to 248 bytes: load should throw
+ok 1833 Exif first, cut to 248 bytes: strip should throw
+ok 1834 Exif first, cut to 248 bytes: input should be unchanged
+ok 1835 Exif first, cut to 249 bytes: load should throw
+ok 1836 Exif first, cut to 249 bytes: strip should throw
+ok 1837 Exif first, cut to 249 bytes: input should be unchanged
+ok 1838 Exif first, cut to 250 bytes: load should throw
+ok 1839 Exif first, cut to 250 bytes: strip should throw
+ok 1840 Exif first, cut to 250 bytes: input should be unchanged
+ok 1841 Exif first, cut to 251 bytes: load should throw
+ok 1842 Exif first, cut to 251 bytes: strip should throw
+ok 1843 Exif first, cut to 251 bytes: input should be unchanged
+ok 1844 Exif first, cut to 252 bytes: load should throw
+ok 1845 Exif first, cut to 252 bytes: strip should throw
+ok 1846 Exif first, cut to 252 bytes: input should be unchanged
+ok 1847 Exif first, cut to 253 bytes: load should throw
+ok 1848 Exif first, cut to 253 bytes: strip should throw
+ok 1849 Exif first, cut to 253 bytes: input should be unchanged
+ok 1850 Exif first, cut to 254 bytes: load should throw
+ok 1851 Exif first, cut to 254 bytes: strip should throw
+ok 1852 Exif first, cut to 254 bytes: input should be unchanged
+ok 1853 Exif first, cut to 255 bytes: load should throw
+ok 1854 Exif first, cut to 255 bytes: strip should throw
+ok 1855 Exif first, cut to 255 bytes: input should be unchanged
+ok 1856 Exif first, cut to 256 bytes: load should throw
+ok 1857 Exif first, cut to 256 bytes: strip should throw
+ok 1858 Exif first, cut to 256 bytes: input should be unchanged
+ok 1859 Exif first, cut to 257 bytes: load should throw
+ok 1860 Exif first, cut to 257 bytes: strip should throw
+ok 1861 Exif first, cut to 257 bytes: input should be unchanged
+ok 1862 Exif first, cut to 258 bytes: load should throw
+ok 1863 Exif first, cut to 258 bytes: strip should throw
+ok 1864 Exif first, cut to 258 bytes: input should be unchanged
+ok 1865 Exif first, cut to 259 bytes: load should throw
+ok 1866 Exif first, cut to 259 bytes: strip should throw
+ok 1867 Exif first, cut to 259 bytes: input should be unchanged
+ok 1868 Exif first, cut to 260 bytes: load should throw
+ok 1869 Exif first, cut to 260 bytes: strip should throw
+ok 1870 Exif first, cut to 260 bytes: input should be unchanged
+ok 1871 Exif first, cut to 261 bytes: load should throw
+ok 1872 Exif first, cut to 261 bytes: strip should throw
+ok 1873 Exif first, cut to 261 bytes: input should be unchanged
+ok 1874 Exif first, cut to 262 bytes: load should throw
+ok 1875 Exif first, cut to 262 bytes: strip should throw
+ok 1876 Exif first, cut to 262 bytes: input should be unchanged
+ok 1877 Exif first, cut to 263 bytes: load should throw
+ok 1878 Exif first, cut to 263 bytes: strip should throw
+ok 1879 Exif first, cut to 263 bytes: input should be unchanged
+ok 1880 Exif first, cut to 264 bytes: load should throw
+ok 1881 Exif first, cut to 264 bytes: strip should throw
+ok 1882 Exif first, cut to 264 bytes: input should be unchanged
+ok 1883 Exif first, cut to 265 bytes: load should throw
+ok 1884 Exif first, cut to 265 bytes: strip should throw
+ok 1885 Exif first, cut to 265 bytes: input should be unchanged
+ok 1886 Exif first, cut to 266 bytes: load should throw
+ok 1887 Exif first, cut to 266 bytes: strip should throw
+ok 1888 Exif first, cut to 266 bytes: input should be unchanged
+ok 1889 Exif first, cut to 267 bytes: load should throw
+ok 1890 Exif first, cut to 267 bytes: strip should throw
+ok 1891 Exif first, cut to 267 bytes: input should be unchanged
+ok 1892 Exif first, cut to 268 bytes: load should throw
+ok 1893 Exif first, cut to 268 bytes: strip should throw
+ok 1894 Exif first, cut to 268 bytes: input should be unchanged
+ok 1895 Exif first, cut to 269 bytes: load should throw
+ok 1896 Exif first, cut to 269 bytes: strip should throw
+ok 1897 Exif first, cut to 269 bytes: input should be unchanged
+ok 1898 Exif first, cut to 270 bytes: load should throw
+ok 1899 Exif first, cut to 270 bytes: strip should throw
+ok 1900 Exif first, cut to 270 bytes: input should be unchanged
+ok 1901 Exif first, cut to 271 bytes: load should throw
+ok 1902 Exif first, cut to 271 bytes: strip should throw
+ok 1903 Exif first, cut to 271 bytes: input should be unchanged
+ok 1904 Exif first, cut to 272 bytes: load should throw
+ok 1905 Exif first, cut to 272 bytes: strip should throw
+ok 1906 Exif first, cut to 272 bytes: input should be unchanged
+ok 1907 Exif first, cut to 273 bytes: load should throw
+ok 1908 Exif first, cut to 273 bytes: strip should throw
+ok 1909 Exif first, cut to 273 bytes: input should be unchanged
+ok 1910 Exif first, cut to 274 bytes: load should throw
+ok 1911 Exif first, cut to 274 bytes: strip should throw
+ok 1912 Exif first, cut to 274 bytes: input should be unchanged
+ok 1913 Exif first, cut to 275 bytes: load should throw
+ok 1914 Exif first, cut to 275 bytes: strip should throw
+ok 1915 Exif first, cut to 275 bytes: input should be unchanged
+ok 1916 Exif first, cut to 276 bytes: load should throw
+ok 1917 Exif first, cut to 276 bytes: strip should throw
+ok 1918 Exif first, cut to 276 bytes: input should be unchanged
+ok 1919 Exif first, cut to 277 bytes: load should throw
+ok 1920 Exif first, cut to 277 bytes: strip should throw
+ok 1921 Exif first, cut to 277 bytes: input should be unchanged
+ok 1922 Exif first, cut to 278 bytes: load should throw
+ok 1923 Exif first, cut to 278 bytes: strip should throw
+ok 1924 Exif first, cut to 278 bytes: input should be unchanged
+ok 1925 Exif first, cut to 279 bytes: load should throw
+ok 1926 Exif first, cut to 279 bytes: strip should throw
+ok 1927 Exif first, cut to 279 bytes: input should be unchanged
+ok 1928 Exif first, cut to 280 bytes: load should throw
+ok 1929 Exif first, cut to 280 bytes: strip should throw
+ok 1930 Exif first, cut to 280 bytes: input should be unchanged
+ok 1931 Exif first, cut to 281 bytes: load should throw
+ok 1932 Exif first, cut to 281 bytes: strip should throw
+ok 1933 Exif first, cut to 281 bytes: input should be unchanged
+ok 1934 Exif first, cut to 282 bytes: load should throw
+ok 1935 Exif first, cut to 282 bytes: strip should throw
+ok 1936 Exif first, cut to 282 bytes: input should be unchanged
+ok 1937 Exif first, cut to 283 bytes: load should throw
+ok 1938 Exif first, cut to 283 bytes: strip should throw
+ok 1939 Exif first, cut to 283 bytes: input should be unchanged
+ok 1940 Exif first, cut to 284 bytes: load should throw
+ok 1941 Exif first, cut to 284 bytes: strip should throw
+ok 1942 Exif first, cut to 284 bytes: input should be unchanged
+ok 1943 Exif first, cut to 285 bytes: load should throw
+ok 1944 Exif first, cut to 285 bytes: strip should throw
+ok 1945 Exif first, cut to 285 bytes: input should be unchanged
+ok 1946 Exif first, cut to 286 bytes: load should throw
+ok 1947 Exif first, cut to 286 bytes: strip should throw
+ok 1948 Exif first, cut to 286 bytes: input should be unchanged
+ok 1949 Exif first, cut to 287 bytes: load should throw
+ok 1950 Exif first, cut to 287 bytes: strip should throw
+ok 1951 Exif first, cut to 287 bytes: input should be unchanged
+ok 1952 Exif first, cut to 288 bytes: load should throw
+ok 1953 Exif first, cut to 288 bytes: strip should throw
+ok 1954 Exif first, cut to 288 bytes: input should be unchanged
+ok 1955 Exif first, cut to 289 bytes: load should throw
+ok 1956 Exif first, cut to 289 bytes: strip should throw
+ok 1957 Exif first, cut to 289 bytes: input should be unchanged
+ok 1958 Exif first, cut to 290 bytes: load should throw
+ok 1959 Exif first, cut to 290 bytes: strip should throw
+ok 1960 Exif first, cut to 290 bytes: input should be unchanged
+ok 1961 Exif first, cut to 291 bytes: load should throw
+ok 1962 Exif first, cut to 291 bytes: strip should throw
+ok 1963 Exif first, cut to 291 bytes: input should be unchanged
+ok 1964 Exif first, cut to 292 bytes: load should throw
+ok 1965 Exif first, cut to 292 bytes: strip should throw
+ok 1966 Exif first, cut to 292 bytes: input should be unchanged
+ok 1967 Exif first, cut to 293 bytes: load should throw
+ok 1968 Exif first, cut to 293 bytes: strip should throw
+ok 1969 Exif first, cut to 293 bytes: input should be unchanged
+ok 1970 Exif first, cut to 294 bytes: load should throw
+ok 1971 Exif first, cut to 294 bytes: strip should throw
+ok 1972 Exif first, cut to 294 bytes: input should be unchanged
+ok 1973 Exif first, cut to 295 bytes: load should throw
+ok 1974 Exif first, cut to 295 bytes: strip should throw
+ok 1975 Exif first, cut to 295 bytes: input should be unchanged
+ok 1976 Exif first, cut to 296 bytes: load should throw
+ok 1977 Exif first, cut to 296 bytes: strip should throw
+ok 1978 Exif first, cut to 296 bytes: input should be unchanged
+ok 1979 Exif first, cut to 297 bytes: load should throw
+ok 1980 Exif first, cut to 297 bytes: strip should throw
+ok 1981 Exif first, cut to 297 bytes: input should be unchanged
+ok 1982 Exif first, cut to 298 bytes: load should throw
+ok 1983 Exif first, cut to 298 bytes: strip should throw
+ok 1984 Exif first, cut to 298 bytes: input should be unchanged
+ok 1985 Exif first, cut to 299 bytes: load should throw
+ok 1986 Exif first, cut to 299 bytes: strip should throw
+ok 1987 Exif first, cut to 299 bytes: input should be unchanged
+ok 1988 Exif first, cut to 300 bytes: load should throw
+ok 1989 Exif first, cut to 300 bytes: strip should throw
+ok 1990 Exif first, cut to 300 bytes: input should be unchanged
+ok 1991 Exif first, cut to 301 bytes: load should throw
+ok 1992 Exif first, cut to 301 bytes: strip should throw
+ok 1993 Exif first, cut to 301 bytes: input should be unchanged
+ok 1994 Exif first, cut to 302 bytes: load should throw
+ok 1995 Exif first, cut to 302 bytes: strip should throw
+ok 1996 Exif first, cut to 302 bytes: input should be unchanged
+ok 1997 Exif first, cut to 303 bytes: load should throw
+ok 1998 Exif first, cut to 303 bytes: strip should throw
+ok 1999 Exif first, cut to 303 bytes: input should be unchanged
+ok 2000 Exif first, cut to 304 bytes: load should throw
+ok 2001 Exif first, cut to 304 bytes: strip should throw
+ok 2002 Exif first, cut to 304 bytes: input should be unchanged
+ok 2003 Exif first, cut to 305 bytes: load should throw
+ok 2004 Exif first, cut to 305 bytes: strip should throw
+ok 2005 Exif first, cut to 305 bytes: input should be unchanged
+ok 2006 Exif first, cut to 306 bytes: load should throw
+ok 2007 Exif first, cut to 306 bytes: strip should throw
+ok 2008 Exif first, cut to 306 bytes: input should be unchanged
+ok 2009 Exif first, cut to 307 bytes: load should throw
+ok 2010 Exif first, cut to 307 bytes: strip should throw
+ok 2011 Exif first, cut to 307 bytes: input should be unchanged
+ok 2012 Exif first, cut to 308 bytes: load should throw
+ok 2013 Exif first, cut to 308 bytes: strip should throw
+ok 2014 Exif first, cut to 308 bytes: input should be unchanged
+ok 2015 Exif first, cut to 309 bytes: load should throw
+ok 2016 Exif first, cut to 309 bytes: strip should throw
+ok 2017 Exif first, cut to 309 bytes: input should be unchanged
+ok 2018 Exif first, cut to 310 bytes: load should throw
+ok 2019 Exif first, cut to 310 bytes: strip should throw
+ok 2020 Exif first, cut to 310 bytes: input should be unchanged
+ok 2021 Exif first, cut to 311 bytes: load should throw
+ok 2022 Exif first, cut to 311 bytes: strip should throw
+ok 2023 Exif first, cut to 311 bytes: input should be unchanged
+ok 2024 Exif first, cut to 312 bytes: load should throw
+ok 2025 Exif first, cut to 312 bytes: strip should throw
+ok 2026 Exif first, cut to 312 bytes: input should be unchanged
+ok 2027 Exif first, cut to 313 bytes: load should throw
+ok 2028 Exif first, cut to 313 bytes: strip should throw
+ok 2029 Exif first, cut to 313 bytes: input should be unchanged
+ok 2030 Exif first, cut to 314 bytes: load should throw
+ok 2031 Exif first, cut to 314 bytes: strip should throw
+ok 2032 Exif first, cut to 314 bytes: input should be unchanged
+ok 2033 Exif first, cut to 315 bytes: load should throw
+ok 2034 Exif first, cut to 315 bytes: strip should throw
+ok 2035 Exif first, cut to 315 bytes: input should be unchanged
+ok 2036 Exif first, cut to 316 bytes: load should throw
+ok 2037 Exif first, cut to 316 bytes: strip should throw
+ok 2038 Exif first, cut to 316 bytes: input should be unchanged
+ok 2039 Exif first, cut to 317 bytes: load should throw
+ok 2040 Exif first, cut to 317 bytes: strip should throw
+ok 2041 Exif first, cut to 317 bytes: input should be unchanged
+ok 2042 Exif first, cut to 318 bytes: load should throw
+ok 2043 Exif first, cut to 318 bytes: strip should throw
+ok 2044 Exif first, cut to 318 bytes: input should be unchanged
+ok 2045 Exif first, cut to 319 bytes: load should throw
+ok 2046 Exif first, cut to 319 bytes: strip should throw
+ok 2047 Exif first, cut to 319 bytes: input should be unchanged
+ok 2048 Exif first, cut to 320 bytes: load should throw
+ok 2049 Exif first, cut to 320 bytes: strip should throw
+ok 2050 Exif first, cut to 320 bytes: input should be unchanged
+ok 2051 Exif first, cut to 321 bytes: load should throw
+ok 2052 Exif first, cut to 321 bytes: strip should throw
+ok 2053 Exif first, cut to 321 bytes: input should be unchanged
+ok 2054 Exif first, cut to 322 bytes: load should throw
+ok 2055 Exif first, cut to 322 bytes: strip should throw
+ok 2056 Exif first, cut to 322 bytes: input should be unchanged
+ok 2057 Exif first, cut to 323 bytes: load should throw
+ok 2058 Exif first, cut to 323 bytes: strip should throw
+ok 2059 Exif first, cut to 323 bytes: input should be unchanged
+# a box whose size runs past its parent or the file throws
+ok 2060 top-level 'meta' past the file: load should throw
+ok 2061 top-level 'meta' past the file: strip should throw
+ok 2062 top-level 'meta' past the file: input should be unchanged
+ok 2063 top-level 'mdat' past the file: load should throw
+ok 2064 top-level 'mdat' past the file: strip should throw
+ok 2065 top-level 'mdat' past the file: input should be unchanged
+ok 2066 top-level 'meta' with a huge size: load should throw
+ok 2067 top-level 'meta' with a huge size: strip should throw
+ok 2068 top-level 'meta' with a huge size: input should be unchanged
+ok 2069 'iinf' past its parent: load should throw
+ok 2070 'iinf' past its parent: strip should throw
+ok 2071 'iinf' past its parent: input should be unchanged
+ok 2072 'iloc' past its parent: load should throw
+ok 2073 'iloc' past its parent: strip should throw
+ok 2074 'iloc' past its parent: input should be unchanged
+ok 2075 'iref' past its parent: load should throw
+ok 2076 'iref' past its parent: strip should throw
+ok 2077 'iref' past its parent: input should be unchanged
+ok 2078 'infe' past its parent: load should throw
+ok 2079 'infe' past its parent: strip should throw
+ok 2080 'infe' past its parent: input should be unchanged
+ok 2081 'cdsc' past its parent: load should throw
+ok 2082 'cdsc' past its parent: strip should throw
+ok 2083 'cdsc' past its parent: input should be unchanged
+ok 2084 'iloc' smaller than header: load should throw
+ok 2085 'iloc' smaller than header: strip should throw
+ok 2086 'iloc' smaller than header: input should be unchanged
+# a HEIF with no meta box makes both functions throw
+ok 2087 no meta: load should throw
+ok 2088 no meta: strip should throw
+ok 2089 no meta: input should be unchanged
+ok 2090 no meta, size-0 mdat: load should throw
+ok 2091 no meta, size-0 mdat: strip should throw
+ok 2092 no meta, size-0 mdat: input should be unchanged
+# an iinf or iloc count far beyond the remaining bytes throws
+ok 2093 iinf v0 count 0xFFFF: load should throw
+ok 2094 iinf v0 count 0xFFFF: strip should throw
+ok 2095 iinf v0 count 0xFFFF: input should be unchanged
+ok 2096 iinf v0 count 0xFFFF: should throw promptly
+ok 2097 iinf v1 count 0xFFFFFFFF: load should throw
+ok 2098 iinf v1 count 0xFFFFFFFF: strip should throw
+ok 2099 iinf v1 count 0xFFFFFFFF: input should be unchanged
+ok 2100 iinf v1 count 0xFFFFFFFF: should throw promptly
+ok 2101 iloc v1 count 0xFFFF: load should throw
+ok 2102 iloc v1 count 0xFFFF: strip should throw
+ok 2103 iloc v1 count 0xFFFF: input should be unchanged
+ok 2104 iloc v1 count 0xFFFF: should throw promptly
+ok 2105 iloc v2 count 0xFFFFFFFF: load should throw
+ok 2106 iloc v2 count 0xFFFFFFFF: strip should throw
+ok 2107 iloc v2 count 0xFFFFFFFF: input should be unchanged
+ok 2108 iloc v2 count 0xFFFFFFFF: should throw promptly
+# an Exif extent past the end of the file throws
+ok 2109 one byte past the end: load should throw
+ok 2110 one byte past the end: strip should throw
+ok 2111 one byte past the end: input should be unchanged
+ok 2112 far past the end: load should throw
+ok 2113 far past the end: strip should throw
+ok 2114 far past the end: input should be unchanged
+ok 2115 64-bit offset: load should throw
+ok 2116 64-bit offset: strip should throw
+ok 2117 64-bit offset: input should be unchanged
+# an Exif extent of length 0 (to the end) makes both throw
+ok 2118 extent_length 0: load should throw
+ok 2119 extent_length 0: strip should throw
+ok 2120 extent_length 0: input should be unchanged
+ok 2121 extent_length 0 in idat: load should throw
+ok 2122 extent_length 0 in idat: strip should throw
+ok 2123 extent_length 0 in idat: input should be unchanged
+ok 2124 length_size 0: load should throw
+ok 2125 length_size 0: strip should throw
+ok 2126 length_size 0: input should be unchanged
+# an Exif item in an external data reference makes both throw
+ok 2127 data_reference_index 1: load should throw
+ok 2128 data_reference_index 1: strip should throw
+ok 2129 data_reference_index 1: input should be unchanged
+# an Exif extent in idat outside the idat data throws
+ok 2130 an in-bounds idat item should load
+ok 2131 one byte past the end of idat: load should throw
+ok 2132 one byte past the end of idat: strip should throw
+ok 2133 one byte past the end of idat: input should be unchanged
+ok 2134 into the next box: load should throw
+ok 2135 into the next box: strip should throw
+ok 2136 into the next box: input should be unchanged
+ok 2137 far past idat: load should throw
+ok 2138 far past idat: strip should throw
+ok 2139 far past idat: input should be unchanged
+# an Exif item using construction method 2 makes stripExif() throw
+ok 2140 construction method 2: load should throw
+ok 2141 construction method 2: strip should throw
+ok 2142 construction method 2: input should be unchanged
+ok 2143 construction method 2, iloc v2: load should throw
+ok 2144 construction method 2, iloc v2: strip should throw
+ok 2145 construction method 2, iloc v2: input should be unchanged
+# HEIF with the Exif item stored in idat
+ok 2146 idat: should load Make
+ok 2147 idat: should load Software
+ok 2148 idat: should keep length
+ok 2149 idat: stripped should be empty
+ok 2150 stripExif() should change some bytes
+ok 2151 changed bytes should fit within the Exif payload
+# HEIF with the Exif payload split across two extents
+ok 2152 method 0, extents 10+61: should load Make
+ok 2153 method 0, extents 10+61: should load Software
+ok 2154 method 0, extents 10+61: should keep length
+ok 2155 method 0, extents 10+61: stripped should be empty
+ok 2156 method 0, extents 10+61: old tag bytes should be gone
+ok 2157 method 0, extents 61+10: should load Make
+ok 2158 method 0, extents 61+10: should load Software
+ok 2159 method 0, extents 61+10: should keep length
+ok 2160 method 0, extents 61+10: stripped should be empty
+ok 2161 method 0, extents 61+10: old tag bytes should be gone
+ok 2162 method 1, extents 10+61: should load Make
+ok 2163 method 1, extents 10+61: should load Software
+ok 2164 method 1, extents 10+61: should keep length
+ok 2165 method 1, extents 10+61: stripped should be empty
+ok 2166 method 1, extents 10+61: old tag bytes should be gone
+ok 2167 method 1, extents 61+10: should load Make
+ok 2168 method 1, extents 61+10: should load Software
+ok 2169 method 1, extents 61+10: should keep length
+ok 2170 method 1, extents 61+10: stripped should be empty
+ok 2171 method 1, extents 61+10: old tag bytes should be gone
+# HEIF with two Exif items loads the one linked to the primary
+ok 2172 order AB, item 2 linked: should load Exif A
+ok 2173 order AB, item 3 linked: should load Exif B
+ok 2174 order BA, item 2 linked: should load Exif A
+ok 2175 order BA, item 3 linked: should load Exif B
+# HEIF with two Exif items and none linked loads the first
+ok 2176 order AB, no iref: should load Exif A
+ok 2177 order AB, linked to another item: should load Exif A
+ok 2178 order BA, no iref: should load Exif B
+ok 2179 order BA, linked to another item: should load Exif B
+# HEIF with two Exif items: stripExif() neutralizes both
+ok 2180 should keep the length
+ok 2181 load() should return empty IFDs
+ok 2182 input should hold both Make values
+ok 2183 order AB: both Exif items should be neutralized
+ok 2184 should keep the length
+ok 2185 load() should return empty IFDs
+ok 2186 input should hold both Make values
+ok 2187 order BA: both Exif items should be neutralized
+# HEIF Exif payload shorter than 18 bytes is zero-filled
+ok 2188 the payload should be in the input
+ok 2189 should keep the length
+ok 2190 extents 12: only the payload should change, to zeros
+ok 2191 the payload should be in the input
+ok 2192 should keep the length
+ok 2193 extents 5,7: only the payload should change, to zeros
+# HEIF with major brand avif and no mif1 brand is recognized
+ok 2194 avif only: should load Make
+ok 2195 avif only: should load Software
+ok 2196 avif only: should keep length
+ok 2197 avif only: stripped should be empty
+# load() reads the 0th IFD from an AVIF
+ok 2198 should have a non-empty 0th IFD
+# stripExif() on an AVIF keeps the length and returns a copy
+ok 2199 should keep the same length
+ok 2200 should return a different buffer
+# stripExif() does not modify the input AVIF
+ok 2201 input should be byte-for-byte unchanged
+# load() on a stripped AVIF returns empty IFDs
+ok 2202 should have empty IFDs and a null thumbnail
+# stripExif() on an AVIF changes only the Exif payload bytes
+ok 2203 should change some bytes
+ok 2204 changed bytes should fit in one span no longer than the payload
+# stripExif() on a stripped AVIF changes nothing
+ok 2205 stripping twice should equal stripping once
+# basic load, dump, and insert
+ok 2206 exif data should roundtrip correctly
+# roundtrip test - load, dump, insert
+ok 2207 r_canon.jpg - 0th tag 270 should match
+ok 2208 r_canon.jpg - 0th tag 271 should match
+ok 2209 r_canon.jpg - 0th tag 272 should match
+ok 2210 r_canon.jpg - 0th tag 274 should match
+ok 2211 r_canon.jpg - 0th tag 282 should match
+ok 2212 r_canon.jpg - 0th tag 283 should match
+ok 2213 r_canon.jpg - 0th tag 296 should match
+ok 2214 r_canon.jpg - 0th tag 306 should match
+ok 2215 r_canon.jpg - 0th tag 315 should match
+ok 2216 r_canon.jpg - 0th tag 531 should match
+ok 2217 r_canon.jpg - 0th tag 33432 should match
+ok 2218 r_canon.jpg - Exif tag 33434 should match
+ok 2219 r_canon.jpg - Exif tag 33437 should match
+ok 2220 r_canon.jpg - Exif tag 34855 should match
+ok 2221 r_canon.jpg - Exif tag 34864 should match
+ok 2222 r_canon.jpg - Exif tag 36864 should match
+ok 2223 r_canon.jpg - Exif tag 36867 should match
+ok 2224 r_canon.jpg - Exif tag 36868 should match
+ok 2225 r_canon.jpg - Exif tag 37121 should match
+ok 2226 r_canon.jpg - Exif tag 37122 should match
+ok 2227 r_canon.jpg - Exif tag 37377 should match
+ok 2228 r_canon.jpg - Exif tag 37378 should match
+ok 2229 r_canon.jpg - Exif tag 37380 should match
+ok 2230 r_canon.jpg - Exif tag 37381 should match
+ok 2231 r_canon.jpg - Exif tag 37383 should match
+ok 2232 r_canon.jpg - Exif tag 37385 should match
+ok 2233 r_canon.jpg - Exif tag 37386 should match
+ok 2234 r_canon.jpg - Exif tag 37500 should match
+ok 2235 r_canon.jpg - Exif tag 37510 should match
+ok 2236 r_canon.jpg - Exif tag 40960 should match
+ok 2237 r_canon.jpg - Exif tag 40961 should match
+ok 2238 r_canon.jpg - Exif tag 40962 should match
+ok 2239 r_canon.jpg - Exif tag 40963 should match
+ok 2240 r_canon.jpg - Exif tag 41486 should match
+ok 2241 r_canon.jpg - Exif tag 41487 should match
+ok 2242 r_canon.jpg - Exif tag 41488 should match
+ok 2243 r_canon.jpg - Exif tag 41495 should match
+ok 2244 r_canon.jpg - Exif tag 41728 should match
+ok 2245 r_canon.jpg - Exif tag 41985 should match
+ok 2246 r_canon.jpg - Exif tag 41986 should match
+ok 2247 r_canon.jpg - Exif tag 41987 should match
+ok 2248 r_canon.jpg - Exif tag 41988 should match
+ok 2249 r_canon.jpg - Exif tag 41990 should match
+ok 2250 r_canon.jpg - Exif tag 42032 should match
+ok 2251 r_canon.jpg - GPS tag 0 should match
+ok 2252 r_canon.jpg - Interop tag 1 should match
+ok 2253 r_canon.jpg - 1st tag 259 should match
+ok 2254 r_canon.jpg - 1st tag 282 should match
+ok 2255 r_canon.jpg - 1st tag 283 should match
+ok 2256 r_canon.jpg - 1st tag 296 should match
+ok 2257 r_casio.jpg - 0th tag 271 should match
+ok 2258 r_casio.jpg - 0th tag 272 should match
+ok 2259 r_casio.jpg - 0th tag 274 should match
+ok 2260 r_casio.jpg - 0th tag 282 should match
+ok 2261 r_casio.jpg - 0th tag 283 should match
+ok 2262 r_casio.jpg - 0th tag 296 should match
+ok 2263 r_casio.jpg - 0th tag 305 should match
+ok 2264 r_casio.jpg - 0th tag 306 should match
+ok 2265 r_casio.jpg - 0th tag 531 should match
+ok 2266 r_casio.jpg - 0th tag 50341 should match
+ok 2267 r_casio.jpg - Exif tag 33434 should match
+ok 2268 r_casio.jpg - Exif tag 33437 should match
+ok 2269 r_casio.jpg - Exif tag 34850 should match
+ok 2270 r_casio.jpg - Exif tag 34855 should match
+ok 2271 r_casio.jpg - Exif tag 34864 should match
+ok 2272 r_casio.jpg - Exif tag 36864 should match
+ok 2273 r_casio.jpg - Exif tag 36867 should match
+ok 2274 r_casio.jpg - Exif tag 36868 should match
+ok 2275 r_casio.jpg - Exif tag 37121 should match
+ok 2276 r_casio.jpg - Exif tag 37122 should match
+ok 2277 r_casio.jpg - Exif tag 37380 should match
+ok 2278 r_casio.jpg - Exif tag 37381 should match
+ok 2279 r_casio.jpg - Exif tag 37383 should match
+ok 2280 r_casio.jpg - Exif tag 37384 should match
+ok 2281 r_casio.jpg - Exif tag 37385 should match
+ok 2282 r_casio.jpg - Exif tag 37386 should match
+ok 2283 r_casio.jpg - Exif tag 37500 should match
+ok 2284 r_casio.jpg - Exif tag 40960 should match
+ok 2285 r_casio.jpg - Exif tag 40961 should match
+ok 2286 r_casio.jpg - Exif tag 40962 should match
+ok 2287 r_casio.jpg - Exif tag 40963 should match
+ok 2288 r_casio.jpg - Exif tag 41728 should match
+ok 2289 r_casio.jpg - Exif tag 41985 should match
+ok 2290 r_casio.jpg - Exif tag 41986 should match
+ok 2291 r_casio.jpg - Exif tag 41987 should match
+ok 2292 r_casio.jpg - Exif tag 41988 should match
+ok 2293 r_casio.jpg - Exif tag 41989 should match
+ok 2294 r_casio.jpg - Exif tag 41990 should match
+ok 2295 r_casio.jpg - Exif tag 41991 should match
+ok 2296 r_casio.jpg - Exif tag 41992 should match
+ok 2297 r_casio.jpg - Exif tag 41993 should match
+ok 2298 r_casio.jpg - Exif tag 41994 should match
+ok 2299 r_casio.jpg - Exif tag 42033 should match
+ok 2300 r_casio.jpg - Interop tag 1 should match
+ok 2301 r_casio.jpg - 1st tag 259 should match
+ok 2302 r_casio.jpg - 1st tag 282 should match
+ok 2303 r_casio.jpg - 1st tag 283 should match
+ok 2304 r_casio.jpg - 1st tag 296 should match
+ok 2305 r_olympus.jpg - 0th tag 270 should match
+ok 2306 r_olympus.jpg - 0th tag 271 should match
+ok 2307 r_olympus.jpg - 0th tag 272 should match
+ok 2308 r_olympus.jpg - 0th tag 274 should match
+ok 2309 r_olympus.jpg - 0th tag 282 should match
+ok 2310 r_olympus.jpg - 0th tag 283 should match
+ok 2311 r_olympus.jpg - 0th tag 296 should match
+ok 2312 r_olympus.jpg - 0th tag 305 should match
+ok 2313 r_olympus.jpg - 0th tag 306 should match
+ok 2314 r_olympus.jpg - 0th tag 315 should match
+ok 2315 r_olympus.jpg - 0th tag 531 should match
+ok 2316 r_olympus.jpg - 0th tag 33432 should match
+ok 2317 r_olympus.jpg - 0th tag 50341 should match
+ok 2318 r_olympus.jpg - Exif tag 33434 should match
+ok 2319 r_olympus.jpg - Exif tag 33437 should match
+ok 2320 r_olympus.jpg - Exif tag 34850 should match
+ok 2321 r_olympus.jpg - Exif tag 34855 should match
+ok 2322 r_olympus.jpg - Exif tag 34864 should match
+ok 2323 r_olympus.jpg - Exif tag 36864 should match
+ok 2324 r_olympus.jpg - Exif tag 36867 should match
+ok 2325 r_olympus.jpg - Exif tag 36868 should match
+ok 2326 r_olympus.jpg - Exif tag 37121 should match
+ok 2327 r_olympus.jpg - Exif tag 37380 should match
+ok 2328 r_olympus.jpg - Exif tag 37381 should match
+ok 2329 r_olympus.jpg - Exif tag 37383 should match
+ok 2330 r_olympus.jpg - Exif tag 37384 should match
+ok 2331 r_olympus.jpg - Exif tag 37385 should match
+ok 2332 r_olympus.jpg - Exif tag 37386 should match
+ok 2333 r_olympus.jpg - Exif tag 37500 should match
+ok 2334 r_olympus.jpg - Exif tag 37510 should match
+ok 2335 r_olympus.jpg - Exif tag 40960 should match
+ok 2336 r_olympus.jpg - Exif tag 40961 should match
+ok 2337 r_olympus.jpg - Exif tag 40962 should match
+ok 2338 r_olympus.jpg - Exif tag 40963 should match
+ok 2339 r_olympus.jpg - Exif tag 41728 should match
+ok 2340 r_olympus.jpg - Exif tag 41985 should match
+ok 2341 r_olympus.jpg - Exif tag 41986 should match
+ok 2342 r_olympus.jpg - Exif tag 41987 should match
+ok 2343 r_olympus.jpg - Exif tag 41988 should match
+ok 2344 r_olympus.jpg - Exif tag 41989 should match
+ok 2345 r_olympus.jpg - Exif tag 41990 should match
+ok 2346 r_olympus.jpg - Exif tag 41991 should match
+ok 2347 r_olympus.jpg - Exif tag 41992 should match
+ok 2348 r_olympus.jpg - Exif tag 41993 should match
+ok 2349 r_olympus.jpg - Exif tag 41994 should match
+ok 2350 r_olympus.jpg - Exif tag 42034 should match
+ok 2351 r_olympus.jpg - Exif tag 42036 should match
+ok 2352 r_olympus.jpg - GPS tag 0 should match
+ok 2353 r_olympus.jpg - Interop tag 1 should match
+ok 2354 r_olympus.jpg - 1st tag 259 should match
+ok 2355 r_olympus.jpg - 1st tag 282 should match
+ok 2356 r_olympus.jpg - 1st tag 283 should match
+ok 2357 r_olympus.jpg - 1st tag 296 should match
+ok 2358 r_pana.jpg - 0th tag 271 should match
+ok 2359 r_pana.jpg - 0th tag 272 should match
+ok 2360 r_pana.jpg - 0th tag 274 should match
+ok 2361 r_pana.jpg - 0th tag 282 should match
+ok 2362 r_pana.jpg - 0th tag 283 should match
+ok 2363 r_pana.jpg - 0th tag 296 should match
+ok 2364 r_pana.jpg - 0th tag 306 should match
+ok 2365 r_pana.jpg - 0th tag 531 should match
+ok 2366 r_pana.jpg - 0th tag 50341 should match
+ok 2367 r_pana.jpg - Exif tag 33434 should match
+ok 2368 r_pana.jpg - Exif tag 33437 should match
+ok 2369 r_pana.jpg - Exif tag 34850 should match
+ok 2370 r_pana.jpg - Exif tag 34855 should match
+ok 2371 r_pana.jpg - Exif tag 36864 should match
+ok 2372 r_pana.jpg - Exif tag 36867 should match
+ok 2373 r_pana.jpg - Exif tag 36868 should match
+ok 2374 r_pana.jpg - Exif tag 37121 should match
+ok 2375 r_pana.jpg - Exif tag 37122 should match
+ok 2376 r_pana.jpg - Exif tag 37380 should match
+ok 2377 r_pana.jpg - Exif tag 37381 should match
+ok 2378 r_pana.jpg - Exif tag 37383 should match
+ok 2379 r_pana.jpg - Exif tag 37384 should match
+ok 2380 r_pana.jpg - Exif tag 37385 should match
+ok 2381 r_pana.jpg - Exif tag 37386 should match
+ok 2382 r_pana.jpg - Exif tag 37500 should match
+ok 2383 r_pana.jpg - Exif tag 40960 should match
+ok 2384 r_pana.jpg - Exif tag 40961 should match
+ok 2385 r_pana.jpg - Exif tag 40962 should match
+ok 2386 r_pana.jpg - Exif tag 40963 should match
+ok 2387 r_pana.jpg - Exif tag 41495 should match
+ok 2388 r_pana.jpg - Exif tag 41728 should match
+ok 2389 r_pana.jpg - Exif tag 41729 should match
+ok 2390 r_pana.jpg - Exif tag 41985 should match
+ok 2391 r_pana.jpg - Exif tag 41986 should match
+ok 2392 r_pana.jpg - Exif tag 41987 should match
+ok 2393 r_pana.jpg - Exif tag 41988 should match
+ok 2394 r_pana.jpg - Exif tag 41989 should match
+ok 2395 r_pana.jpg - Exif tag 41990 should match
+ok 2396 r_pana.jpg - Exif tag 41991 should match
+ok 2397 r_pana.jpg - Exif tag 41992 should match
+ok 2398 r_pana.jpg - Exif tag 41993 should match
+ok 2399 r_pana.jpg - Exif tag 41994 should match
+ok 2400 r_pana.jpg - Interop tag 1 should match
+ok 2401 r_pana.jpg - 1st tag 259 should match
+ok 2402 r_pana.jpg - 1st tag 274 should match
+ok 2403 r_pana.jpg - 1st tag 282 should match
+ok 2404 r_pana.jpg - 1st tag 283 should match
+ok 2405 r_pana.jpg - 1st tag 296 should match
+ok 2406 r_pana.jpg - 1st tag 531 should match
+ok 2407 r_ricoh.jpg - 0th tag 270 should match
+ok 2408 r_ricoh.jpg - 0th tag 271 should match
+ok 2409 r_ricoh.jpg - 0th tag 272 should match
+ok 2410 r_ricoh.jpg - 0th tag 274 should match
+ok 2411 r_ricoh.jpg - 0th tag 282 should match
+ok 2412 r_ricoh.jpg - 0th tag 283 should match
+ok 2413 r_ricoh.jpg - 0th tag 296 should match
+ok 2414 r_ricoh.jpg - 0th tag 305 should match
+ok 2415 r_ricoh.jpg - 0th tag 306 should match
+ok 2416 r_ricoh.jpg - 0th tag 531 should match
+ok 2417 r_ricoh.jpg - 0th tag 33432 should match
+ok 2418 r_ricoh.jpg - 0th tag 50341 should match
+ok 2419 r_ricoh.jpg - Exif tag 33434 should match
+ok 2420 r_ricoh.jpg - Exif tag 33437 should match
+ok 2421 r_ricoh.jpg - Exif tag 34850 should match
+ok 2422 r_ricoh.jpg - Exif tag 34855 should match
+ok 2423 r_ricoh.jpg - Exif tag 34864 should match
+ok 2424 r_ricoh.jpg - Exif tag 36864 should match
+ok 2425 r_ricoh.jpg - Exif tag 36867 should match
+ok 2426 r_ricoh.jpg - Exif tag 36868 should match
+ok 2427 r_ricoh.jpg - Exif tag 37121 should match
+ok 2428 r_ricoh.jpg - Exif tag 37122 should match
+ok 2429 r_ricoh.jpg - Exif tag 37378 should match
+ok 2430 r_ricoh.jpg - Exif tag 37379 should match
+ok 2431 r_ricoh.jpg - Exif tag 37380 should match
+ok 2432 r_ricoh.jpg - Exif tag 37381 should match
+ok 2433 r_ricoh.jpg - Exif tag 37383 should match
+ok 2434 r_ricoh.jpg - Exif tag 37384 should match
+ok 2435 r_ricoh.jpg - Exif tag 37385 should match
+ok 2436 r_ricoh.jpg - Exif tag 37386 should match
+ok 2437 r_ricoh.jpg - Exif tag 37500 should match
+ok 2438 r_ricoh.jpg - Exif tag 37510 should match
+ok 2439 r_ricoh.jpg - Exif tag 40960 should match
+ok 2440 r_ricoh.jpg - Exif tag 40961 should match
+ok 2441 r_ricoh.jpg - Exif tag 40962 should match
+ok 2442 r_ricoh.jpg - Exif tag 40963 should match
+ok 2443 r_ricoh.jpg - Exif tag 41986 should match
+ok 2444 r_ricoh.jpg - Exif tag 41987 should match
+ok 2445 r_ricoh.jpg - Exif tag 41989 should match
+ok 2446 r_ricoh.jpg - Exif tag 41990 should match
+ok 2447 r_ricoh.jpg - Exif tag 41994 should match
+ok 2448 r_ricoh.jpg - Exif tag 42032 should match
+ok 2449 r_ricoh.jpg - Exif tag 42034 should match
+ok 2450 r_ricoh.jpg - Exif tag 42035 should match
+ok 2451 r_ricoh.jpg - Exif tag 42036 should match
+ok 2452 r_ricoh.jpg - Interop tag 1 should match
+ok 2453 r_ricoh.jpg - 1st tag 259 should match
+ok 2454 r_ricoh.jpg - 1st tag 282 should match
+ok 2455 r_ricoh.jpg - 1st tag 283 should match
+ok 2456 r_ricoh.jpg - 1st tag 296 should match
+ok 2457 r_sigma.jpg - 0th tag 271 should match
+ok 2458 r_sigma.jpg - 0th tag 272 should match
+ok 2459 r_sigma.jpg - 0th tag 274 should match
+ok 2460 r_sigma.jpg - 0th tag 282 should match
+ok 2461 r_sigma.jpg - 0th tag 283 should match
+ok 2462 r_sigma.jpg - 0th tag 296 should match
+ok 2463 r_sigma.jpg - 0th tag 305 should match
+ok 2464 r_sigma.jpg - 0th tag 306 should match
+ok 2465 r_sigma.jpg - 0th tag 531 should match
+ok 2466 r_sigma.jpg - Exif tag 33434 should match
+ok 2467 r_sigma.jpg - Exif tag 33437 should match
+ok 2468 r_sigma.jpg - Exif tag 34850 should match
+ok 2469 r_sigma.jpg - Exif tag 34855 should match
+ok 2470 r_sigma.jpg - Exif tag 36864 should match
+ok 2471 r_sigma.jpg - Exif tag 36867 should match
+ok 2472 r_sigma.jpg - Exif tag 36868 should match
+ok 2473 r_sigma.jpg - Exif tag 37121 should match
+ok 2474 r_sigma.jpg - Exif tag 37380 should match
+ok 2475 r_sigma.jpg - Exif tag 37381 should match
+ok 2476 r_sigma.jpg - Exif tag 37383 should match
+ok 2477 r_sigma.jpg - Exif tag 37385 should match
+ok 2478 r_sigma.jpg - Exif tag 37386 should match
+ok 2479 r_sigma.jpg - Exif tag 37500 should match
+ok 2480 r_sigma.jpg - Exif tag 40960 should match
+ok 2481 r_sigma.jpg - Exif tag 40961 should match
+ok 2482 r_sigma.jpg - Exif tag 40962 should match
+ok 2483 r_sigma.jpg - Exif tag 40963 should match
+ok 2484 r_sigma.jpg - Exif tag 41495 should match
+ok 2485 r_sigma.jpg - Exif tag 41728 should match
+ok 2486 r_sigma.jpg - Exif tag 41985 should match
+ok 2487 r_sigma.jpg - Exif tag 41986 should match
+ok 2488 r_sigma.jpg - Exif tag 41987 should match
+ok 2489 r_sigma.jpg - Exif tag 41989 should match
+ok 2490 r_sigma.jpg - Exif tag 41990 should match
+ok 2491 r_sigma.jpg - Exif tag 42016 should match
+ok 2492 r_sigma.jpg - 1st tag 259 should match
+ok 2493 r_sigma.jpg - 1st tag 282 should match
+ok 2494 r_sigma.jpg - 1st tag 283 should match
+ok 2495 r_sigma.jpg - 1st tag 296 should match
+ok 2496 r_sigma.jpg - 1st tag 531 should match
+ok 2497 r_sony.jpg - 0th tag 270 should match
+ok 2498 r_sony.jpg - 0th tag 271 should match
+ok 2499 r_sony.jpg - 0th tag 272 should match
+ok 2500 r_sony.jpg - 0th tag 274 should match
+ok 2501 r_sony.jpg - 0th tag 282 should match
+ok 2502 r_sony.jpg - 0th tag 283 should match
+ok 2503 r_sony.jpg - 0th tag 296 should match
+ok 2504 r_sony.jpg - 0th tag 305 should match
+ok 2505 r_sony.jpg - 0th tag 306 should match
+ok 2506 r_sony.jpg - 0th tag 531 should match
+ok 2507 r_sony.jpg - 0th tag 50341 should match
+ok 2508 r_sony.jpg - Exif tag 33434 should match
+ok 2509 r_sony.jpg - Exif tag 33437 should match
+ok 2510 r_sony.jpg - Exif tag 34850 should match
+ok 2511 r_sony.jpg - Exif tag 34855 should match
+ok 2512 r_sony.jpg - Exif tag 34864 should match
+ok 2513 r_sony.jpg - Exif tag 34866 should match
+ok 2514 r_sony.jpg - Exif tag 36864 should match
+ok 2515 r_sony.jpg - Exif tag 36867 should match
+ok 2516 r_sony.jpg - Exif tag 36868 should match
+ok 2517 r_sony.jpg - Exif tag 37121 should match
+ok 2518 r_sony.jpg - Exif tag 37122 should match
+ok 2519 r_sony.jpg - Exif tag 37379 should match
+ok 2520 r_sony.jpg - Exif tag 37380 should match
+ok 2521 r_sony.jpg - Exif tag 37381 should match
+ok 2522 r_sony.jpg - Exif tag 37383 should match
+ok 2523 r_sony.jpg - Exif tag 37384 should match
+ok 2524 r_sony.jpg - Exif tag 37385 should match
+ok 2525 r_sony.jpg - Exif tag 37386 should match
+ok 2526 r_sony.jpg - Exif tag 37500 should match
+ok 2527 r_sony.jpg - Exif tag 37510 should match
+ok 2528 r_sony.jpg - Exif tag 40960 should match
+ok 2529 r_sony.jpg - Exif tag 40961 should match
+ok 2530 r_sony.jpg - Exif tag 40962 should match
+ok 2531 r_sony.jpg - Exif tag 40963 should match
+ok 2532 r_sony.jpg - Exif tag 41728 should match
+ok 2533 r_sony.jpg - Exif tag 41729 should match
+ok 2534 r_sony.jpg - Exif tag 41985 should match
+ok 2535 r_sony.jpg - Exif tag 41986 should match
+ok 2536 r_sony.jpg - Exif tag 41987 should match
+ok 2537 r_sony.jpg - Exif tag 41988 should match
+ok 2538 r_sony.jpg - Exif tag 41989 should match
+ok 2539 r_sony.jpg - Exif tag 41990 should match
+ok 2540 r_sony.jpg - Exif tag 41992 should match
+ok 2541 r_sony.jpg - Exif tag 41993 should match
+ok 2542 r_sony.jpg - Exif tag 41994 should match
+ok 2543 r_sony.jpg - Exif tag 42034 should match
+ok 2544 r_sony.jpg - Interop tag 1 should match
+ok 2545 r_sony.jpg - 1st tag 259 should match
+ok 2546 r_sony.jpg - 1st tag 270 should match
+ok 2547 r_sony.jpg - 1st tag 271 should match
+ok 2548 r_sony.jpg - 1st tag 272 should match
+ok 2549 r_sony.jpg - 1st tag 274 should match
+ok 2550 r_sony.jpg - 1st tag 282 should match
+ok 2551 r_sony.jpg - 1st tag 283 should match
+ok 2552 r_sony.jpg - 1st tag 296 should match
+ok 2553 r_sony.jpg - 1st tag 305 should match
+ok 2554 r_sony.jpg - 1st tag 306 should match
+ok 2555 r_sony.jpg - 1st tag 531 should match
+ok 2556 passed 8 file(s)
+# remove test
+ok 2557 should have 0 failed files (got 0)
+ok 2558 passed 7 file(s)
+
+1..2558
+# tests 2558
+# pass  2558
+
+# ok
+npm notice run @substrate-system/exif@1.0.18 test:browser
+npm notice run esbuild ./test/browser.ts --bundle --loader:.jpg=binary --loader:.heic=binary --loader:.avif=binary | tapout
+# Running tests in chromium
+TAP version 13
+# loadFromBlob - should load EXIF from Blob
+ok 1 should return EXIF data
+ok 2 should have 0th IFD
+ok 3 should have Exif IFD
+# dumpToBlob - should create Blob from EXIF data
+ok 4 should return a Blob
+ok 5 should have correct type
+ok 6 blob should contain data
+ok 7 should start with Exif header
+# insertIntoBlob - should insert EXIF into JPEG Blob
+ok 8 should return a Blob
+ok 9 should have JPEG mime type
+ok 10 should read back the Make tag
+ok 11 should read back the Software tag
+# roundtrip - load, dump, insert with Blobs
+ok 12 Make should survive roundtrip
+ok 13 Model should survive roundtrip
+ok 14 DateTimeOriginal should survive roundtrip
+# tag constants are accessible
+ok 15 ImageIFD.Make should be a number
+ok 16 ExifIFD.DateTimeOriginal should be a number
+ok 17 GPSIFD.GPSLatitude should be a number
+# GPS helper functions
+ok 18 degToDmsRational should return array
+ok 19 should return 3 components
+ok 20 degrees should be array
+ok 21 degrees should be 37
+ok 22 dmsRationalToDeg should return number
+ok 23 should convert back to approximately the same value
+ok 24 South should be negative
+ok 25 South should be negative value
+# removeFromBlob - should remove EXIF from JPEG
+ok 26 original should have EXIF
+ok 27 should return a Blob
+ok 28 should maintain JPEG type
+ok 29 file without EXIF should be smaller
+# work with multiple image formats
+ok 30 canon: should load EXIF data
+ok 31 canon: should have 0th IFD
+ok 32 canon: roundtrip should preserve 0th IFD
+ok 33 casio: should load EXIF data
+ok 34 casio: should have 0th IFD
+ok 35 casio: roundtrip should preserve 0th IFD
+ok 36 olympus: should load EXIF data
+ok 37 olympus: should have 0th IFD
+ok 38 olympus: roundtrip should preserve 0th IFD
+ok 39 panasonic: should load EXIF data
+ok 40 panasonic: should have 0th IFD
+ok 41 panasonic: roundtrip should preserve 0th IFD
+# modify EXIF data
+ok 42 Software tag should be modified
+ok 43 Artist tag should be added
+ok 44 UserComment should be modified
+# loadFromBlob - should load EXIF from a HEIC Blob
+ok 45 should have Orientation tag
+# removeFromBlob - should neutralize EXIF in a HEIC Blob
+ok 46 should keep the HEIC MIME type
+ok 47 should have an empty 0th IFD
+ok 48 should have an empty Exif IFD
+ok 49 should have no thumbnail
+# removeFromBlob - should neutralize EXIF in an AVIF Blob
+ok 50 should keep the AVIF MIME type
+ok 51 should have an empty 0th IFD
+ok 52 should have an empty Exif IFD
+ok 53 should have no thumbnail
+# a stripped AVIF still decodes to the same size
+ok 54 original should decode
+ok 55 should keep the width
+ok 56 should keep the height
+# all done
+
+1..56
+# tests 56
+# pass  56
+
+# ok

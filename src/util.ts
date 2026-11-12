@@ -46,3 +46,7 @@ export function getExifSeg (segments:Uint8Array[]):Uint8Array|null {
     }
     return null
 }
+
+// HEIF-family `ftyp` brands (major or compatible) that mark a still image
+// ('avif' is matched explicitly so AVIF files without 'mif1' still count)
+export const HEIF_BRANDS = ['mif1', 'heic', 'heix', 'heim', 'heis', 'avif']

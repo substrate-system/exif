@@ -21,7 +21,7 @@ useful), `test/sample.heic` -> `test/files/sample.heic`,
 `--loader:.heic=binary`), `test/types.d.ts` (module declaration for
 `*.heic`)
 
-**Status:** ready-for-agent
+**Status:** done
 
 Notes:
 
@@ -46,11 +46,11 @@ Notes:
 - The fixture's EXIF has only Orientation, XResolution, YResolution and
   ResolutionUnit, so committing it exposes no personal data.
 
-- [ ] `load()` on the HEIC fixture returns a non-empty `0th` IFD that
+- [x] `load()` on the HEIC fixture returns a non-empty `0th` IFD that
       contains the Orientation tag
-- [ ] `load()` on the HEIC fixture returns the same dictionary keys
+- [x] `load()` on the HEIC fixture returns the same dictionary keys
       (`0th`, `Exif`, `GPS`, `Interop`, `1st`, `thumbnail`) as for a JPEG
-- [ ] `loadFromBlob()` on a Blob of the HEIC fixture returns EXIF in the
+- [x] `loadFromBlob()` on a Blob of the HEIC fixture returns EXIF in the
       browser test run (proves the `.heic` loader is wired up)
-- [ ] All existing JPEG, PNG, WebP and pass-through tests still pass in
+- [x] All existing JPEG, PNG, WebP and pass-through tests still pass in
       both the Node and browser runs

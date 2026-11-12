@@ -24,9 +24,9 @@ Notes:
   match that.
 - Do not change ESLint settings.
 
-- [ ] After `npm run build`, importing `dist/index.js`, `dist/remove.js`
+- [x] After `npm run build`, importing `dist/index.js`, `dist/remove.js`
       and `dist/summary.js` from plain Node succeeds
-- [ ] After `npm run build`, `require()` of the matching `.cjs` entry
+- [x] After `npm run build`, `require()` of the matching `.cjs` entry
       points still succeeds
-- [ ] No relative import in `src/` lacks a file extension
-- [ ] `npm test` passes
+- [x] No relative import in `src/` lacks a file extension
+- [x] `npm test` passes

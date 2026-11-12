@@ -1,0 +1,951 @@
+npm notice run @substrate-system/exif@1.0.18 test
+npm notice run npm run test:node && npm run test:browser && npm run test:dist
+npm notice run @substrate-system/exif@1.0.18 test:node
+npm notice run esbuild ./test/index.ts --bundle --platform=node --format=esm | node
+TAP version 13
+# stripExif - JPEG
+ok 1 buffer size should decrease
+ok 2 should preserve SOI 0
+ok 3 should preserve SOI 1
+ok 4 should remove EXIF marker
+ok 5 should preserve SOS marker
+# stripExif - PNG
+ok 6 PNG size should decrease
+ok 7 should preserve PNG signature
+ok 8 should not contain eXIf chunk type
+ok 9 should preserve IHDR
+ok 10 should preserve IEND
+# stripExif - WebP
+ok 11 WebP size should decrease
+ok 12 should update RIFF size header
+ok 13 should remove EXIF chunk
+ok 14 should preserve image data chunk
+# stripExif - pass through
+ok 15 should return original if format unknown
+ok 16 content should be identical
+# basic load, dump, and insert
+ok 17 exif data should roundtrip correctly
+# roundtrip test - load, dump, insert
+ok 18 r_canon.jpg - 0th tag 270 should match
+ok 19 r_canon.jpg - 0th tag 271 should match
+ok 20 r_canon.jpg - 0th tag 272 should match
+ok 21 r_canon.jpg - 0th tag 274 should match
+ok 22 r_canon.jpg - 0th tag 282 should match
+ok 23 r_canon.jpg - 0th tag 283 should match
+ok 24 r_canon.jpg - 0th tag 296 should match
+ok 25 r_canon.jpg - 0th tag 306 should match
+ok 26 r_canon.jpg - 0th tag 315 should match
+ok 27 r_canon.jpg - 0th tag 531 should match
+ok 28 r_canon.jpg - 0th tag 33432 should match
+ok 29 r_canon.jpg - Exif tag 33434 should match
+ok 30 r_canon.jpg - Exif tag 33437 should match
+ok 31 r_canon.jpg - Exif tag 34855 should match
+ok 32 r_canon.jpg - Exif tag 34864 should match
+ok 33 r_canon.jpg - Exif tag 36864 should match
+ok 34 r_canon.jpg - Exif tag 36867 should match
+ok 35 r_canon.jpg - Exif tag 36868 should match
+ok 36 r_canon.jpg - Exif tag 37121 should match
+ok 37 r_canon.jpg - Exif tag 37122 should match
+ok 38 r_canon.jpg - Exif tag 37377 should match
+ok 39 r_canon.jpg - Exif tag 37378 should match
+ok 40 r_canon.jpg - Exif tag 37380 should match
+ok 41 r_canon.jpg - Exif tag 37381 should match
+ok 42 r_canon.jpg - Exif tag 37383 should match
+ok 43 r_canon.jpg - Exif tag 37385 should match
+ok 44 r_canon.jpg - Exif tag 37386 should match
+ok 45 r_canon.jpg - Exif tag 37500 should match
+ok 46 r_canon.jpg - Exif tag 37510 should match
+ok 47 r_canon.jpg - Exif tag 40960 should match
+ok 48 r_canon.jpg - Exif tag 40961 should match
+ok 49 r_canon.jpg - Exif tag 40962 should match
+ok 50 r_canon.jpg - Exif tag 40963 should match
+ok 51 r_canon.jpg - Exif tag 41486 should match
+ok 52 r_canon.jpg - Exif tag 41487 should match
+ok 53 r_canon.jpg - Exif tag 41488 should match
+ok 54 r_canon.jpg - Exif tag 41495 should match
+ok 55 r_canon.jpg - Exif tag 41728 should match
+ok 56 r_canon.jpg - Exif tag 41985 should match
+ok 57 r_canon.jpg - Exif tag 41986 should match
+ok 58 r_canon.jpg - Exif tag 41987 should match
+ok 59 r_canon.jpg - Exif tag 41988 should match
+ok 60 r_canon.jpg - Exif tag 41990 should match
+ok 61 r_canon.jpg - Exif tag 42032 should match
+ok 62 r_canon.jpg - GPS tag 0 should match
+ok 63 r_canon.jpg - Interop tag 1 should match
+ok 64 r_canon.jpg - 1st tag 259 should match
+ok 65 r_canon.jpg - 1st tag 282 should match
+ok 66 r_canon.jpg - 1st tag 283 should match
+ok 67 r_canon.jpg - 1st tag 296 should match
+ok 68 r_casio.jpg - 0th tag 271 should match
+ok 69 r_casio.jpg - 0th tag 272 should match
+ok 70 r_casio.jpg - 0th tag 274 should match
+ok 71 r_casio.jpg - 0th tag 282 should match
+ok 72 r_casio.jpg - 0th tag 283 should match
+ok 73 r_casio.jpg - 0th tag 296 should match
+ok 74 r_casio.jpg - 0th tag 305 should match
+ok 75 r_casio.jpg - 0th tag 306 should match
+ok 76 r_casio.jpg - 0th tag 531 should match
+ok 77 r_casio.jpg - 0th tag 50341 should match
+ok 78 r_casio.jpg - Exif tag 33434 should match
+ok 79 r_casio.jpg - Exif tag 33437 should match
+ok 80 r_casio.jpg - Exif tag 34850 should match
+ok 81 r_casio.jpg - Exif tag 34855 should match
+ok 82 r_casio.jpg - Exif tag 34864 should match
+ok 83 r_casio.jpg - Exif tag 36864 should match
+ok 84 r_casio.jpg - Exif tag 36867 should match
+ok 85 r_casio.jpg - Exif tag 36868 should match
+ok 86 r_casio.jpg - Exif tag 37121 should match
+ok 87 r_casio.jpg - Exif tag 37122 should match
+ok 88 r_casio.jpg - Exif tag 37380 should match
+ok 89 r_casio.jpg - Exif tag 37381 should match
+ok 90 r_casio.jpg - Exif tag 37383 should match
+ok 91 r_casio.jpg - Exif tag 37384 should match
+ok 92 r_casio.jpg - Exif tag 37385 should match
+ok 93 r_casio.jpg - Exif tag 37386 should match
+ok 94 r_casio.jpg - Exif tag 37500 should match
+ok 95 r_casio.jpg - Exif tag 40960 should match
+ok 96 r_casio.jpg - Exif tag 40961 should match
+ok 97 r_casio.jpg - Exif tag 40962 should match
+ok 98 r_casio.jpg - Exif tag 40963 should match
+ok 99 r_casio.jpg - Exif tag 41728 should match
+ok 100 r_casio.jpg - Exif tag 41985 should match
+ok 101 r_casio.jpg - Exif tag 41986 should match
+ok 102 r_casio.jpg - Exif tag 41987 should match
+ok 103 r_casio.jpg - Exif tag 41988 should match
+ok 104 r_casio.jpg - Exif tag 41989 should match
+ok 105 r_casio.jpg - Exif tag 41990 should match
+ok 106 r_casio.jpg - Exif tag 41991 should match
+ok 107 r_casio.jpg - Exif tag 41992 should match
+ok 108 r_casio.jpg - Exif tag 41993 should match
+ok 109 r_casio.jpg - Exif tag 41994 should match
+ok 110 r_casio.jpg - Exif tag 42033 should match
+ok 111 r_casio.jpg - Interop tag 1 should match
+ok 112 r_casio.jpg - 1st tag 259 should match
+ok 113 r_casio.jpg - 1st tag 282 should match
+ok 114 r_casio.jpg - 1st tag 283 should match
+ok 115 r_casio.jpg - 1st tag 296 should match
+ok 116 r_olympus.jpg - 0th tag 270 should match
+ok 117 r_olympus.jpg - 0th tag 271 should match
+ok 118 r_olympus.jpg - 0th tag 272 should match
+ok 119 r_olympus.jpg - 0th tag 274 should match
+ok 120 r_olympus.jpg - 0th tag 282 should match
+ok 121 r_olympus.jpg - 0th tag 283 should match
+ok 122 r_olympus.jpg - 0th tag 296 should match
+ok 123 r_olympus.jpg - 0th tag 305 should match
+ok 124 r_olympus.jpg - 0th tag 306 should match
+ok 125 r_olympus.jpg - 0th tag 315 should match
+ok 126 r_olympus.jpg - 0th tag 531 should match
+ok 127 r_olympus.jpg - 0th tag 33432 should match
+ok 128 r_olympus.jpg - 0th tag 50341 should match
+ok 129 r_olympus.jpg - Exif tag 33434 should match
+ok 130 r_olympus.jpg - Exif tag 33437 should match
+ok 131 r_olympus.jpg - Exif tag 34850 should match
+ok 132 r_olympus.jpg - Exif tag 34855 should match
+ok 133 r_olympus.jpg - Exif tag 34864 should match
+ok 134 r_olympus.jpg - Exif tag 36864 should match
+ok 135 r_olympus.jpg - Exif tag 36867 should match
+ok 136 r_olympus.jpg - Exif tag 36868 should match
+ok 137 r_olympus.jpg - Exif tag 37121 should match
+ok 138 r_olympus.jpg - Exif tag 37380 should match
+ok 139 r_olympus.jpg - Exif tag 37381 should match
+ok 140 r_olympus.jpg - Exif tag 37383 should match
+ok 141 r_olympus.jpg - Exif tag 37384 should match
+ok 142 r_olympus.jpg - Exif tag 37385 should match
+ok 143 r_olympus.jpg - Exif tag 37386 should match
+ok 144 r_olympus.jpg - Exif tag 37500 should match
+ok 145 r_olympus.jpg - Exif tag 37510 should match
+ok 146 r_olympus.jpg - Exif tag 40960 should match
+ok 147 r_olympus.jpg - Exif tag 40961 should match
+ok 148 r_olympus.jpg - Exif tag 40962 should match
+ok 149 r_olympus.jpg - Exif tag 40963 should match
+ok 150 r_olympus.jpg - Exif tag 41728 should match
+ok 151 r_olympus.jpg - Exif tag 41985 should match
+ok 152 r_olympus.jpg - Exif tag 41986 should match
+ok 153 r_olympus.jpg - Exif tag 41987 should match
+ok 154 r_olympus.jpg - Exif tag 41988 should match
+ok 155 r_olympus.jpg - Exif tag 41989 should match
+ok 156 r_olympus.jpg - Exif tag 41990 should match
+ok 157 r_olympus.jpg - Exif tag 41991 should match
+ok 158 r_olympus.jpg - Exif tag 41992 should match
+ok 159 r_olympus.jpg - Exif tag 41993 should match
+ok 160 r_olympus.jpg - Exif tag 41994 should match
+ok 161 r_olympus.jpg - Exif tag 42034 should match
+ok 162 r_olympus.jpg - Exif tag 42036 should match
+ok 163 r_olympus.jpg - GPS tag 0 should match
+ok 164 r_olympus.jpg - Interop tag 1 should match
+ok 165 r_olympus.jpg - 1st tag 259 should match
+ok 166 r_olympus.jpg - 1st tag 282 should match
+ok 167 r_olympus.jpg - 1st tag 283 should match
+ok 168 r_olympus.jpg - 1st tag 296 should match
+ok 169 r_pana.jpg - 0th tag 271 should match
+ok 170 r_pana.jpg - 0th tag 272 should match
+ok 171 r_pana.jpg - 0th tag 274 should match
+ok 172 r_pana.jpg - 0th tag 282 should match
+ok 173 r_pana.jpg - 0th tag 283 should match
+ok 174 r_pana.jpg - 0th tag 296 should match
+ok 175 r_pana.jpg - 0th tag 306 should match
+ok 176 r_pana.jpg - 0th tag 531 should match
+ok 177 r_pana.jpg - 0th tag 50341 should match
+ok 178 r_pana.jpg - Exif tag 33434 should match
+ok 179 r_pana.jpg - Exif tag 33437 should match
+ok 180 r_pana.jpg - Exif tag 34850 should match
+ok 181 r_pana.jpg - Exif tag 34855 should match
+ok 182 r_pana.jpg - Exif tag 36864 should match
+ok 183 r_pana.jpg - Exif tag 36867 should match
+ok 184 r_pana.jpg - Exif tag 36868 should match
+ok 185 r_pana.jpg - Exif tag 37121 should match
+ok 186 r_pana.jpg - Exif tag 37122 should match
+ok 187 r_pana.jpg - Exif tag 37380 should match
+ok 188 r_pana.jpg - Exif tag 37381 should match
+ok 189 r_pana.jpg - Exif tag 37383 should match
+ok 190 r_pana.jpg - Exif tag 37384 should match
+ok 191 r_pana.jpg - Exif tag 37385 should match
+ok 192 r_pana.jpg - Exif tag 37386 should match
+ok 193 r_pana.jpg - Exif tag 37500 should match
+ok 194 r_pana.jpg - Exif tag 40960 should match
+ok 195 r_pana.jpg - Exif tag 40961 should match
+ok 196 r_pana.jpg - Exif tag 40962 should match
+ok 197 r_pana.jpg - Exif tag 40963 should match
+ok 198 r_pana.jpg - Exif tag 41495 should match
+ok 199 r_pana.jpg - Exif tag 41728 should match
+ok 200 r_pana.jpg - Exif tag 41729 should match
+ok 201 r_pana.jpg - Exif tag 41985 should match
+ok 202 r_pana.jpg - Exif tag 41986 should match
+ok 203 r_pana.jpg - Exif tag 41987 should match
+ok 204 r_pana.jpg - Exif tag 41988 should match
+ok 205 r_pana.jpg - Exif tag 41989 should match
+ok 206 r_pana.jpg - Exif tag 41990 should match
+ok 207 r_pana.jpg - Exif tag 41991 should match
+ok 208 r_pana.jpg - Exif tag 41992 should match
+ok 209 r_pana.jpg - Exif tag 41993 should match
+ok 210 r_pana.jpg - Exif tag 41994 should match
+ok 211 r_pana.jpg - Interop tag 1 should match
+ok 212 r_pana.jpg - 1st tag 259 should match
+ok 213 r_pana.jpg - 1st tag 274 should match
+ok 214 r_pana.jpg - 1st tag 282 should match
+ok 215 r_pana.jpg - 1st tag 283 should match
+ok 216 r_pana.jpg - 1st tag 296 should match
+ok 217 r_pana.jpg - 1st tag 531 should match
+ok 218 r_ricoh.jpg - 0th tag 270 should match
+ok 219 r_ricoh.jpg - 0th tag 271 should match
+ok 220 r_ricoh.jpg - 0th tag 272 should match
+ok 221 r_ricoh.jpg - 0th tag 274 should match
+ok 222 r_ricoh.jpg - 0th tag 282 should match
+ok 223 r_ricoh.jpg - 0th tag 283 should match
+ok 224 r_ricoh.jpg - 0th tag 296 should match
+ok 225 r_ricoh.jpg - 0th tag 305 should match
+ok 226 r_ricoh.jpg - 0th tag 306 should match
+ok 227 r_ricoh.jpg - 0th tag 531 should match
+ok 228 r_ricoh.jpg - 0th tag 33432 should match
+ok 229 r_ricoh.jpg - 0th tag 50341 should match
+ok 230 r_ricoh.jpg - Exif tag 33434 should match
+ok 231 r_ricoh.jpg - Exif tag 33437 should match
+ok 232 r_ricoh.jpg - Exif tag 34850 should match
+ok 233 r_ricoh.jpg - Exif tag 34855 should match
+ok 234 r_ricoh.jpg - Exif tag 34864 should match
+ok 235 r_ricoh.jpg - Exif tag 36864 should match
+ok 236 r_ricoh.jpg - Exif tag 36867 should match
+ok 237 r_ricoh.jpg - Exif tag 36868 should match
+ok 238 r_ricoh.jpg - Exif tag 37121 should match
+ok 239 r_ricoh.jpg - Exif tag 37122 should match
+ok 240 r_ricoh.jpg - Exif tag 37378 should match
+ok 241 r_ricoh.jpg - Exif tag 37379 should match
+ok 242 r_ricoh.jpg - Exif tag 37380 should match
+ok 243 r_ricoh.jpg - Exif tag 37381 should match
+ok 244 r_ricoh.jpg - Exif tag 37383 should match
+ok 245 r_ricoh.jpg - Exif tag 37384 should match
+ok 246 r_ricoh.jpg - Exif tag 37385 should match
+ok 247 r_ricoh.jpg - Exif tag 37386 should match
+ok 248 r_ricoh.jpg - Exif tag 37500 should match
+ok 249 r_ricoh.jpg - Exif tag 37510 should match
+ok 250 r_ricoh.jpg - Exif tag 40960 should match
+ok 251 r_ricoh.jpg - Exif tag 40961 should match
+ok 252 r_ricoh.jpg - Exif tag 40962 should match
+ok 253 r_ricoh.jpg - Exif tag 40963 should match
+ok 254 r_ricoh.jpg - Exif tag 41986 should match
+ok 255 r_ricoh.jpg - Exif tag 41987 should match
+ok 256 r_ricoh.jpg - Exif tag 41989 should match
+ok 257 r_ricoh.jpg - Exif tag 41990 should match
+ok 258 r_ricoh.jpg - Exif tag 41994 should match
+ok 259 r_ricoh.jpg - Exif tag 42032 should match
+ok 260 r_ricoh.jpg - Exif tag 42034 should match
+ok 261 r_ricoh.jpg - Exif tag 42035 should match
+ok 262 r_ricoh.jpg - Exif tag 42036 should match
+ok 263 r_ricoh.jpg - Interop tag 1 should match
+ok 264 r_ricoh.jpg - 1st tag 259 should match
+ok 265 r_ricoh.jpg - 1st tag 282 should match
+ok 266 r_ricoh.jpg - 1st tag 283 should match
+ok 267 r_ricoh.jpg - 1st tag 296 should match
+ok 268 r_sigma.jpg - 0th tag 271 should match
+ok 269 r_sigma.jpg - 0th tag 272 should match
+ok 270 r_sigma.jpg - 0th tag 274 should match
+ok 271 r_sigma.jpg - 0th tag 282 should match
+ok 272 r_sigma.jpg - 0th tag 283 should match
+ok 273 r_sigma.jpg - 0th tag 296 should match
+ok 274 r_sigma.jpg - 0th tag 305 should match
+ok 275 r_sigma.jpg - 0th tag 306 should match
+ok 276 r_sigma.jpg - 0th tag 531 should match
+ok 277 r_sigma.jpg - Exif tag 33434 should match
+ok 278 r_sigma.jpg - Exif tag 33437 should match
+ok 279 r_sigma.jpg - Exif tag 34850 should match
+ok 280 r_sigma.jpg - Exif tag 34855 should match
+ok 281 r_sigma.jpg - Exif tag 36864 should match
+ok 282 r_sigma.jpg - Exif tag 36867 should match
+ok 283 r_sigma.jpg - Exif tag 36868 should match
+ok 284 r_sigma.jpg - Exif tag 37121 should match
+ok 285 r_sigma.jpg - Exif tag 37380 should match
+ok 286 r_sigma.jpg - Exif tag 37381 should match
+ok 287 r_sigma.jpg - Exif tag 37383 should match
+ok 288 r_sigma.jpg - Exif tag 37385 should match
+ok 289 r_sigma.jpg - Exif tag 37386 should match
+ok 290 r_sigma.jpg - Exif tag 37500 should match
+ok 291 r_sigma.jpg - Exif tag 40960 should match
+ok 292 r_sigma.jpg - Exif tag 40961 should match
+ok 293 r_sigma.jpg - Exif tag 40962 should match
+ok 294 r_sigma.jpg - Exif tag 40963 should match
+ok 295 r_sigma.jpg - Exif tag 41495 should match
+ok 296 r_sigma.jpg - Exif tag 41728 should match
+ok 297 r_sigma.jpg - Exif tag 41985 should match
+ok 298 r_sigma.jpg - Exif tag 41986 should match
+ok 299 r_sigma.jpg - Exif tag 41987 should match
+ok 300 r_sigma.jpg - Exif tag 41989 should match
+ok 301 r_sigma.jpg - Exif tag 41990 should match
+ok 302 r_sigma.jpg - Exif tag 42016 should match
+ok 303 r_sigma.jpg - 1st tag 259 should match
+ok 304 r_sigma.jpg - 1st tag 282 should match
+ok 305 r_sigma.jpg - 1st tag 283 should match
+ok 306 r_sigma.jpg - 1st tag 296 should match
+ok 307 r_sigma.jpg - 1st tag 531 should match
+ok 308 r_sony.jpg - 0th tag 270 should match
+ok 309 r_sony.jpg - 0th tag 271 should match
+ok 310 r_sony.jpg - 0th tag 272 should match
+ok 311 r_sony.jpg - 0th tag 274 should match
+ok 312 r_sony.jpg - 0th tag 282 should match
+ok 313 r_sony.jpg - 0th tag 283 should match
+ok 314 r_sony.jpg - 0th tag 296 should match
+ok 315 r_sony.jpg - 0th tag 305 should match
+ok 316 r_sony.jpg - 0th tag 306 should match
+ok 317 r_sony.jpg - 0th tag 531 should match
+ok 318 r_sony.jpg - 0th tag 50341 should match
+ok 319 r_sony.jpg - Exif tag 33434 should match
+ok 320 r_sony.jpg - Exif tag 33437 should match
+ok 321 r_sony.jpg - Exif tag 34850 should match
+ok 322 r_sony.jpg - Exif tag 34855 should match
+ok 323 r_sony.jpg - Exif tag 34864 should match
+ok 324 r_sony.jpg - Exif tag 34866 should match
+ok 325 r_sony.jpg - Exif tag 36864 should match
+ok 326 r_sony.jpg - Exif tag 36867 should match
+ok 327 r_sony.jpg - Exif tag 36868 should match
+ok 328 r_sony.jpg - Exif tag 37121 should match
+ok 329 r_sony.jpg - Exif tag 37122 should match
+ok 330 r_sony.jpg - Exif tag 37379 should match
+ok 331 r_sony.jpg - Exif tag 37380 should match
+ok 332 r_sony.jpg - Exif tag 37381 should match
+ok 333 r_sony.jpg - Exif tag 37383 should match
+ok 334 r_sony.jpg - Exif tag 37384 should match
+ok 335 r_sony.jpg - Exif tag 37385 should match
+ok 336 r_sony.jpg - Exif tag 37386 should match
+ok 337 r_sony.jpg - Exif tag 37500 should match
+ok 338 r_sony.jpg - Exif tag 37510 should match
+ok 339 r_sony.jpg - Exif tag 40960 should match
+ok 340 r_sony.jpg - Exif tag 40961 should match
+ok 341 r_sony.jpg - Exif tag 40962 should match
+ok 342 r_sony.jpg - Exif tag 40963 should match
+ok 343 r_sony.jpg - Exif tag 41728 should match
+ok 344 r_sony.jpg - Exif tag 41729 should match
+ok 345 r_sony.jpg - Exif tag 41985 should match
+ok 346 r_sony.jpg - Exif tag 41986 should match
+ok 347 r_sony.jpg - Exif tag 41987 should match
+ok 348 r_sony.jpg - Exif tag 41988 should match
+ok 349 r_sony.jpg - Exif tag 41989 should match
+ok 350 r_sony.jpg - Exif tag 41990 should match
+ok 351 r_sony.jpg - Exif tag 41992 should match
+ok 352 r_sony.jpg - Exif tag 41993 should match
+ok 353 r_sony.jpg - Exif tag 41994 should match
+ok 354 r_sony.jpg - Exif tag 42034 should match
+ok 355 r_sony.jpg - Interop tag 1 should match
+ok 356 r_sony.jpg - 1st tag 259 should match
+ok 357 r_sony.jpg - 1st tag 270 should match
+ok 358 r_sony.jpg - 1st tag 271 should match
+ok 359 r_sony.jpg - 1st tag 272 should match
+ok 360 r_sony.jpg - 1st tag 274 should match
+ok 361 r_sony.jpg - 1st tag 282 should match
+ok 362 r_sony.jpg - 1st tag 283 should match
+ok 363 r_sony.jpg - 1st tag 296 should match
+ok 364 r_sony.jpg - 1st tag 305 should match
+ok 365 r_sony.jpg - 1st tag 306 should match
+ok 366 r_sony.jpg - 1st tag 531 should match
+ok 367 passed 8 file(s)
+# remove test
+ok 368 should have 0 failed files (got 0)
+ok 369 passed 7 file(s)
+
+1..369
+# tests 369
+# pass  369
+
+# ok
+npm notice run @substrate-system/exif@1.0.18 test:browser
+npm notice run esbuild ./test/browser.ts --bundle --loader:.jpg=binary | tapout
+# Running tests in chromium
+TAP version 13
+# loadFromBlob - should load EXIF from Blob
+ok 1 should return EXIF data
+ok 2 should have 0th IFD
+ok 3 should have Exif IFD
+# dumpToBlob - should create Blob from EXIF data
+ok 4 should return a Blob
+ok 5 should have correct type
+ok 6 blob should contain data
+ok 7 should start with Exif header
+# insertIntoBlob - should insert EXIF into JPEG Blob
+ok 8 should return a Blob
+ok 9 should have JPEG mime type
+ok 10 should read back the Make tag
+ok 11 should read back the Software tag
+# roundtrip - load, dump, insert with Blobs
+ok 12 Make should survive roundtrip
+ok 13 Model should survive roundtrip
+ok 14 DateTimeOriginal should survive roundtrip
+# tag constants are accessible
+ok 15 ImageIFD.Make should be a number
+ok 16 ExifIFD.DateTimeOriginal should be a number
+ok 17 GPSIFD.GPSLatitude should be a number
+# GPS helper functions
+ok 18 degToDmsRational should return array
+ok 19 should return 3 components
+ok 20 degrees should be array
+ok 21 degrees should be 37
+ok 22 dmsRationalToDeg should return number
+ok 23 should convert back to approximately the same value
+ok 24 South should be negative
+ok 25 South should be negative value
+# removeFromBlob - should remove EXIF from JPEG
+ok 26 original should have EXIF
+ok 27 should return a Blob
+ok 28 should maintain JPEG type
+ok 29 file without EXIF should be smaller
+# work with multiple image formats
+ok 30 canon: should load EXIF data
+ok 31 canon: should have 0th IFD
+ok 32 canon: roundtrip should preserve 0th IFD
+ok 33 casio: should load EXIF data
+ok 34 casio: should have 0th IFD
+ok 35 casio: roundtrip should preserve 0th IFD
+ok 36 olympus: should load EXIF data
+ok 37 olympus: should have 0th IFD
+ok 38 olympus: roundtrip should preserve 0th IFD
+ok 39 panasonic: should load EXIF data
+ok 40 panasonic: should have 0th IFD
+ok 41 panasonic: roundtrip should preserve 0th IFD
+# modify EXIF data
+ok 42 Software tag should be modified
+ok 43 Artist tag should be added
+ok 44 UserComment should be modified
+# all done
+
+1..44
+# tests 44
+# pass  44
+
+# ok
+npm notice run @substrate-system/exif@1.0.18 test:dist
+npm notice run npm run build && node ./test/dist.mjs
+npm notice run @substrate-system/exif@1.0.18 build
+npm notice run mkdir -p ./dist && rm -rf ./dist/* && npm run build-cjs && npm run build-esm && npm run build-esm:min && npm run build-cjs:min && npm run build:node && npm run build:cli
+npm notice run @substrate-system/exif@1.0.18 build-cjs
+npm notice run esbuild $(find src/** -maxdepth 1 -name '*.ts' ! -name 'node.ts' ! -name 'cli.ts') --format=cjs --keep-names --tsconfig=tsconfig.build.json --outdir=./dist --out-extension:.js=.cjs --sourcemap
+
+  dist/index.cjs               21.3kb
+  dist/tags/index.cjs          18.7kb
+  dist/tags/image-ifd.cjs      13.5kb
+  dist/exif-reader.cjs          8.4kb
+  dist/tags/exif-ifd.cjs        5.8kb
+  dist/binary-utils.cjs         5.8kb
+  dist/summary.cjs              5.6kb
+  dist/remove.cjs               4.6kb
+  dist/browser.cjs              3.8kb
+  dist/tags/gps-ifd.cjs         3.0kb
+  dist/util.cjs                 2.9kb
+  dist/tags/index.cjs.map      45.6kb
+  dist/index.cjs.map           34.0kb
+  dist/exif-reader.cjs.map     13.2kb
+  dist/tags/image-ifd.cjs.map  10.7kb
+  dist/binary-utils.cjs.map     9.7kb
+  dist/summary.cjs.map          9.2kb
+  dist/remove.cjs.map           8.3kb
+  dist/browser.cjs.map          4.5kb
+  dist/tags/exif-ifd.cjs.map    4.2kb
+  ...and 2 more output files...
+
+⚡ Done in 11ms
+npm notice run @substrate-system/exif@1.0.18 build-esm
+npm notice run esbuild $(find src/** -maxdepth 1 -name '*.ts' ! -name 'node.ts' ! -name 'cli.ts') --format=esm --metafile=dist/meta.json --keep-names --tsconfig=tsconfig.build.json --outdir=./dist --sourcemap && tsc --emitDeclarationOnly --project tsconfig.build.json --outDir dist
+
+  dist/tags/index.js          17.8kb
+  dist/index.js               17.4kb
+  dist/tags/image-ifd.js       8.6kb
+  dist/exif-reader.js          6.7kb
+  dist/binary-utils.js         4.8kb
+  dist/summary.js              4.4kb
+  dist/remove.js               3.7kb
+  dist/tags/exif-ifd.js        3.4kb
+  dist/browser.js              2.5kb
+  dist/util.js                 1.8kb
+  dist/tags/gps-ifd.js         1.4kb
+  dist/tags/index.js.map      45.5kb
+  dist/index.js.map           33.9kb
+  dist/exif-reader.js.map     13.2kb
+  dist/tags/image-ifd.js.map   9.8kb
+  dist/binary-utils.js.map     9.6kb
+  dist/summary.js.map          9.3kb
+  dist/remove.js.map           8.4kb
+  dist/browser.js.map          4.3kb
+  dist/tags/exif-ifd.js.map    3.9kb
+  ...and 2 more output files...
+
+⚡ Done in 12ms
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es5.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2016.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2018.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2019.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2021.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2022.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.dom.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.webworker.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.core.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.collection.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.generator.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.iterable.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.promise.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.proxy.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.reflect.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.symbol.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.symbol.wellknown.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2016.array.include.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2016.intl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.arraybuffer.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.date.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.object.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.sharedmemory.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.string.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.intl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.typedarrays.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2018.asyncgenerator.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2018.asynciterable.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2018.intl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2018.promise.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2018.regexp.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2019.array.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2019.object.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2019.string.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2019.symbol.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2019.intl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.bigint.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.date.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.promise.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.sharedmemory.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.string.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.symbol.wellknown.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.intl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.number.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2021.promise.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2021.string.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2021.weakref.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2021.intl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2022.array.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2022.error.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2022.intl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2022.object.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2022.string.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2022.regexp.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.decorators.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.decorators.legacy.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/tags/index.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/util.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/exif-reader.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/tags/exif-ifd.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/tags/image-ifd.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/tags/gps-ifd.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/index.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/binary-utils.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/remove.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/browser.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/yargs-parser/index.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/yargs/index.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/yargs/index.d.mts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/yargs/helpers.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/yargs/helpers.d.mts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/summary.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/cli.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/node.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/vite/types/hmrPayload.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/vite/types/customEvent.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/vite/types/hot.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/vite/types/importGlob.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/vite/types/importMeta.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/vite/client.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/compatibility/disposable.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/compatibility/indexable.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/compatibility/iterators.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/compatibility/index.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/globals.typedarray.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/buffer.buffer.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/globals.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/web-globals/abortcontroller.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/web-globals/domexception.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/web-globals/events.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/header.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/readable.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/file.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/fetch.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/formdata.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/connector.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/client.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/errors.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/dispatcher.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/global-dispatcher.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/global-origin.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/pool-stats.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/pool.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/handlers.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/balanced-pool.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/agent.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/mock-interceptor.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/mock-agent.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/mock-client.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/mock-pool.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/mock-errors.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/proxy-agent.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/env-http-proxy-agent.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/retry-handler.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/retry-agent.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/api.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/interceptors.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/util.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/cookies.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/patch.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/websocket.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/eventsource.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/filereader.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/diagnostics-channel.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/content-type.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/cache.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/index.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/web-globals/fetch.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/web-globals/navigator.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/web-globals/storage.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/web-globals/streams.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/assert.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/assert/strict.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/async_hooks.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/buffer.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/child_process.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/cluster.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/console.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/constants.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/crypto.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/dgram.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/diagnostics_channel.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/dns.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/dns/promises.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/domain.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/events.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/fs.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/fs/promises.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/http.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/http2.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/https.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/inspector.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/inspector.generated.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/module.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/net.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/os.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/path.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/perf_hooks.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/process.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/punycode.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/querystring.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/readline.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/readline/promises.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/repl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/sea.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/sqlite.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/stream.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/stream/promises.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/stream/consumers.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/stream/web.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/string_decoder.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/test.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/timers.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/timers/promises.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/tls.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/trace_events.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/tty.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/url.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/util.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/v8.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/vm.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/wasi.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/worker_threads.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/zlib.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/index.d.ts
+npm notice run @substrate-system/exif@1.0.18 build-esm:min
+npm notice run esbuild $(find src/** -maxdepth 1 -name '*.ts' ! -name 'node.ts' ! -name 'cli.ts') --format=esm --keep-names --bundle --tsconfig=tsconfig.build.json --minify --out-extension:.js=.min.js --outdir=./dist --sourcemap
+
+  dist/index.min.js                34.0kb
+  dist/browser.min.js              26.0kb
+  dist/exif-reader.min.js          16.7kb
+  dist/summary.min.js              12.5kb
+  dist/tags/index.min.js           12.3kb
+  dist/tags/image-ifd.min.js        5.3kb
+  dist/binary-utils.min.js          2.7kb
+  dist/tags/exif-ifd.min.js         2.0kb
+  dist/util.min.js                  2.0kb
+  dist/remove.min.js                2.0kb
+  dist/tags/gps-ifd.min.js          836b 
+  dist/index.min.js.map           122.1kb
+  dist/browser.min.js.map         111.3kb
+  dist/exif-reader.min.js.map      63.7kb
+  dist/summary.min.js.map          63.6kb
+  dist/tags/index.min.js.map       40.1kb
+  dist/remove.min.js.map           17.4kb
+  dist/tags/image-ifd.min.js.map   12.2kb
+  dist/util.min.js.map             11.1kb
+  dist/binary-utils.min.js.map      9.9kb
+  ...and 2 more output files...
+
+⚡ Done in 11ms
+npm notice run @substrate-system/exif@1.0.18 build-cjs:min
+npm notice run esbuild $(find src/** -maxdepth 1 -name '*.ts' ! -name 'node.ts' ! -name 'cli.ts') --format=cjs --minify --keep-names --tsconfig=tsconfig.build.json --outdir=./dist --out-extension:.js=.min.cjs --sourcemap
+
+  dist/tags/index.min.cjs          12.8kb
+  dist/index.min.cjs                9.5kb
+  dist/tags/image-ifd.min.cjs       5.9kb
+  dist/exif-reader.min.cjs          3.7kb
+  dist/binary-utils.min.cjs         3.2kb
+  dist/summary.min.cjs              2.8kb
+  dist/tags/exif-ifd.min.cjs        2.6kb
+  dist/remove.min.cjs               2.2kb
+  dist/browser.min.cjs              2.0kb
+  dist/util.min.cjs                 1.5kb
+  dist/tags/gps-ifd.min.cjs         1.3kb
+  dist/tags/index.min.cjs.map      40.3kb
+  dist/index.min.cjs.map           34.7kb
+  dist/tags/image-ifd.min.cjs.map  14.5kb
+  dist/exif-reader.min.cjs.map     12.6kb
+  dist/binary-utils.min.cjs.map    10.2kb
+  dist/summary.min.cjs.map          9.8kb
+  dist/remove.min.cjs.map           8.7kb
+  dist/tags/exif-ifd.min.cjs.map    5.7kb
+  dist/browser.min.cjs.map          5.3kb
+  ...and 2 more output files...
+
+⚡ Done in 9ms
+npm notice run @substrate-system/exif@1.0.18 build:node
+npm notice run esbuild ./src/node.ts --format=esm --keep-names --tsconfig=tsconfig.node.json --outdir=./dist --sourcemap && tsc --emitDeclarationOnly --project tsconfig.node.json --outDir dist
+
+  dist/node.js      2.0kb
+  dist/node.js.map  3.3kb
+
+⚡ Done in 4ms
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es5.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2016.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2018.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2019.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2021.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2022.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.dom.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.webworker.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.core.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.collection.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.generator.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.iterable.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.promise.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.proxy.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.reflect.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.symbol.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2015.symbol.wellknown.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2016.array.include.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2016.intl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.arraybuffer.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.date.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.object.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.sharedmemory.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.string.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.intl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2017.typedarrays.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2018.asyncgenerator.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2018.asynciterable.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2018.intl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2018.promise.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2018.regexp.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2019.array.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2019.object.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2019.string.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2019.symbol.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2019.intl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.bigint.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.date.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.promise.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.sharedmemory.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.string.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.symbol.wellknown.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.intl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2020.number.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2021.promise.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2021.string.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2021.weakref.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2021.intl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2022.array.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2022.error.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2022.intl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2022.object.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2022.string.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.es2022.regexp.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.decorators.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/typescript/lib/lib.decorators.legacy.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/tags/index.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/util.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/exif-reader.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/tags/exif-ifd.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/tags/image-ifd.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/tags/gps-ifd.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/index.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/binary-utils.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/remove.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/browser.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/yargs-parser/index.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/yargs/index.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/yargs/index.d.mts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/yargs/helpers.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/yargs/helpers.d.mts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/summary.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/cli.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/src/node.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/compatibility/disposable.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/compatibility/indexable.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/compatibility/iterators.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/compatibility/index.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/globals.typedarray.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/buffer.buffer.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/globals.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/web-globals/abortcontroller.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/web-globals/domexception.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/web-globals/events.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/header.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/readable.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/file.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/fetch.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/formdata.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/connector.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/client.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/errors.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/dispatcher.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/global-dispatcher.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/global-origin.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/pool-stats.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/pool.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/handlers.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/balanced-pool.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/agent.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/mock-interceptor.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/mock-agent.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/mock-client.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/mock-pool.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/mock-errors.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/proxy-agent.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/env-http-proxy-agent.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/retry-handler.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/retry-agent.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/api.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/interceptors.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/util.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/cookies.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/patch.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/websocket.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/eventsource.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/filereader.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/diagnostics-channel.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/content-type.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/cache.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/undici-types/index.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/web-globals/fetch.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/web-globals/navigator.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/web-globals/storage.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/web-globals/streams.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/assert.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/assert/strict.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/async_hooks.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/buffer.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/child_process.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/cluster.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/console.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/constants.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/crypto.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/dgram.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/diagnostics_channel.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/dns.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/dns/promises.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/domain.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/events.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/fs.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/fs/promises.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/http.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/http2.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/https.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/inspector.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/inspector.generated.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/module.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/net.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/os.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/path.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/perf_hooks.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/process.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/punycode.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/querystring.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/readline.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/readline/promises.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/repl.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/sea.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/sqlite.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/stream.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/stream/promises.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/stream/consumers.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/stream/web.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/string_decoder.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/test.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/timers.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/timers/promises.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/tls.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/trace_events.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/tty.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/url.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/util.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/v8.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/vm.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/wasi.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/worker_threads.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/zlib.d.ts
+/Users/nick/code/exif.heic-support-08-fix-esm-extensionless-imports/node_modules/@types/node/index.d.ts
+npm notice run @substrate-system/exif@1.0.18 build:cli
+npm notice run esbuild ./src/cli.ts --format=esm --platform=node --bundle --packages=external --keep-names --tsconfig=tsconfig.node.json --outdir=./dist --sourcemap
+
+  dist/cli.js       60.9kb
+  dist/cli.js.map  131.7kb
+
+⚡ Done in 9ms
+ok - import dist/index.js
+ok - require dist/index.cjs
+ok - import dist/remove.js
+ok - require dist/remove.cjs
+ok - import dist/summary.js
+ok - require dist/summary.cjs
+ok - no extensionless relative imports in src/
+# all passed

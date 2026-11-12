@@ -1,6 +1,12 @@
 import { test } from '@substrate-system/tapzero'
 import { GPSLatitude } from '../src/tags/gps-ifd.js'
-import { Make, Model, Software, Artist } from '../src/tags/image-ifd.js'
+import {
+    Make,
+    Model,
+    Software,
+    Artist,
+    Orientation
+} from '../src/tags/image-ifd.js'
 import { DateTimeOriginal, UserComment } from '../src/tags/exif-ifd.js'
 import { GPSHelper } from '../src/index.js'
 import {
@@ -17,6 +23,8 @@ import casioData from './files/r_casio.jpg'
 import olympusData from './files/r_olympus.jpg'
 import panaData from './files/r_pana.jpg'
 import sonyData from './files/r_sony.jpg'
+import heicData from './files/sample.heic'
+import avifData from './files/r_canon.avif'
 
 // Helper to create Blob from binary data
 function dataToBlob (data:Uint8Array):Blob {
@@ -237,6 +245,45 @@ test('modify EXIF data', async t => {
         'Artist tag should be added')
     t.equal(readBack.Exif?.[UserComment], 'Test comment from browser',
         'UserComment should be modified')
+})
+
+test('loadFromBlob - should load EXIF from a HEIC Blob', async t => {
+    const blob = new Blob([heicData as BlobPart], { type: 'image/heic' })
+    const exifData = await loadFromBlob(blob)
+
+    t.ok(Orientation in exifData['0th']!, 'should have Orientation tag')
+})
+
+test('removeFromBlob - should neutralize EXIF in a HEIC Blob', async t => {
+    const blob = new Blob([heicData as BlobPart], { type: 'image/heic' })
+    const stripped = await removeFromBlob(blob)
+    const exifData = await loadFromBlob(stripped)
+
+    t.equal(stripped.type, 'image/heic', 'should keep the HEIC MIME type')
+    t.deepEqual(exifData['0th'], {}, 'should have an empty 0th IFD')
+    t.deepEqual(exifData.Exif, {}, 'should have an empty Exif IFD')
+    t.equal(exifData.thumbnail, null, 'should have no thumbnail')
+})
+
+test('removeFromBlob - should neutralize EXIF in an AVIF Blob', async t => {
+    const blob = new Blob([avifData as BlobPart], { type: 'image/avif' })
+    const stripped = await removeFromBlob(blob)
+    const exifData = await loadFromBlob(stripped)
+
+    t.equal(stripped.type, 'image/avif', 'should keep the AVIF MIME type')
+    t.deepEqual(exifData['0th'], {}, 'should have an empty 0th IFD')
+    t.deepEqual(exifData.Exif, {}, 'should have an empty Exif IFD')
+    t.equal(exifData.thumbnail, null, 'should have no thumbnail')
+})
+
+test('a stripped AVIF still decodes to the same size', async t => {
+    const blob = new Blob([avifData as BlobPart], { type: 'image/avif' })
+    const original = await createImageBitmap(blob)
+    const stripped = await createImageBitmap(await removeFromBlob(blob))
+
+    t.ok(original.width > 0, 'original should decode')
+    t.equal(stripped.width, original.width, 'should keep the width')
+    t.equal(stripped.height, original.height, 'should keep the height')
 })
 
 test('all done', () => {

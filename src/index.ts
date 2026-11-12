@@ -4,9 +4,11 @@ import {
     EXIF_HEADER,
     EXIF_MARKER,
     splitIntoSegments,
-    TIFF_HEADER_II
+    TIFF_HEADER_II,
+    TIFF_HEADER_MM
 } from './util.js'
 import { ExifReader } from './exif-reader.js'
+import { isHeif, readHeifExif } from './heif.js'
 import { InteroperabilityTag } from './tags/exif-ifd.js'
 import { ExifTag, GPSTag } from './tags/image-ifd.js'
 import {
@@ -56,17 +58,45 @@ export function insert (exif:Uint8Array, jpeg:Uint8Array):Uint8Array {
     return mergeSegments(segments, exifSegment)
 }
 
+/**
+ * Read EXIF from a JPEG, HEIC or AVIF file, or from a raw `Exif\0\0`
+ * block. HEIC and AVIF share one path: the Exif item linked to the
+ * primary image is read, else the first Exif item. A file with no EXIF
+ * gives empty IFDs and a null thumbnail.
+ *
+ * @throws If the format is not recognized (PNG and WebP are not read),
+ *   or a HEIC or AVIF file is malformed.
+ */
 export function load (data:Uint8Array):Exif {
-    let inputData:Uint8Array
+    return exifFromTiff(findTiff(data))
+}
 
+/**
+ * Locate the TIFF bytes (byte-order mark onward) inside a supported file.
+ * Returns null when the file is recognized but carries no EXIF.
+ */
+function findTiff (data:Uint8Array):Uint8Array|null {
     if (equals(data, JPEG_MARKER, 0, 0, 2)) {
-        inputData = data
-    } else if (equals(data, stringToBytes('Exif'), 0, 0, 4)) {
-        inputData = data.subarray(6)
-    } else {
-        throw new Error("'load' gots invalid file data.")
+        return new ExifReader(data).tiftag
     }
+    if (equals(data, stringToBytes('Exif'), 0, 0, 4)) {
+        return new ExifReader(data.subarray(6)).tiftag
+    }
+    if (isHeif(data)) {
+        const tiff = readHeifExif(data)
+        const isTiff = tiff !== null && (
+            equals(tiff, TIFF_HEADER_II, 0, 0, 2) ||
+            equals(tiff, TIFF_HEADER_MM, 0, 0, 2)
+        )
+        return isTiff ? tiff : null
+    }
+    throw new Error("'load' gots invalid file data.")
+}
 
+/**
+ * Parse TIFF bytes into an EXIF dictionary. `null` gives empty IFDs.
+ */
+function exifFromTiff (tiff:Uint8Array|null):Exif {
     const exifDict:Exif = {
         '0th': {},
         Exif: {},
@@ -76,7 +106,10 @@ export function load (data:Uint8Array):Exif {
         thumbnail: null
     }
 
-    const exifReader = new ExifReader(inputData)
+    if (tiff === null) {
+        return exifDict
+    }
+    const exifReader = new ExifReader(tiff)
     if (exifReader.tiftag === null) {
         return exifDict
     }
