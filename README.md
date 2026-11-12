@@ -29,7 +29,6 @@ or remove its EXIF. It returns unrecognized formats unchanged.
 
 <!-- toc -->
 
-- [Supported formats](#supported-formats)
 - [Install](#install)
 - [Example](#example)
   * [Read EXIF data](#read-exif-data)
