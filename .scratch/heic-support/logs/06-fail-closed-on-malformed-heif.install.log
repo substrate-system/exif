@@ -1,8 +1,0 @@
-
-up to date in 712ms
-npm warn install-scripts 3 packages had install scripts blocked because they are not covered by allowScripts:
-npm warn install-scripts   @substrate-system/tapout@0.0.30 (postinstall: playwright install msedge --with-deps)
-npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
-npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
-npm warn install-scripts
-npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.

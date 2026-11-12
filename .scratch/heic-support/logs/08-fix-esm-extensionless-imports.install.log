@@ -1,5 +1,0 @@
-npm error code EJSONPARSE
-npm error JSON.parse Invalid package.json: JSONParseError: Expected double-quoted property name in JSON at position 876 (line 36 column 1) while parsing near "...format=esm | node\",\n<<<<<<< HEAD\n    \"te..."
-npm error JSON.parse Failed to parse JSON data.
-npm error JSON.parse Note: package.json must be actual JSON, not just JavaScript.
-npm error A complete log of this run can be found in: /Users/nick/.npm/_logs/2026-11-11T23_32_09_465Z-debug-0.log
