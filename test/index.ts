@@ -153,3 +153,27 @@ test('remove test', async t => {
     t.ok(passedFile > 0, `passed ${passedFile} file(s)`)
 })
 
+test('huge IFD count throws instead of exhausting the heap', t => {
+    // Big-endian TIFF, IFD0 at 8, one entry: Orientation (0x0112),
+    // SHORT, count 1073741825, value offset 0. The declared value
+    // extends far past the 26-byte TIFF data.
+    const tiff = Buffer.from([
+        0x4d, 0x4d, 0x00, 0x2a, 0x00, 0x00, 0x00, 0x08, // MM, 42, IFD0 at 8
+        0x00, 0x01, // one entry
+        0x01, 0x12, 0x00, 0x03, 0x40, 0x00, 0x00, 0x01, // tag, type, count
+        0x00, 0x00, 0x00, 0x00, // value offset
+        0x00, 0x00, 0x00, 0x00 // next IFD
+    ])
+    const data = Buffer.concat([Buffer.from('Exif\0\0', 'binary'), tiff])
+
+    let err:Error | null = null
+    try {
+        exif.loadFromBuffer(data)
+    } catch (e) {
+        err = e as Error
+    }
+    t.ok(err, 'load should throw a catchable error')
+    t.ok(err && /extends past the end/.test(err.message),
+        'error should name the out-of-bounds value')
+})
+
