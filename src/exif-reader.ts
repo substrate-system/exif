@@ -41,6 +41,10 @@ export class ExifReader {
         const tagCount = unpack(this.endianMark + 'H',
             this.tiftag!.subarray(pointer, pointer + 2))[0] as number
         const offset = pointer + 2
+        if (offset + 12 * tagCount > this.tiftag!.length) {
+            throw new Error('Exif might be wrong. IFD entries ' +
+                'extend past the end of the TIFF data.')
+        }
         let t:TagKey
         if (['0th', '1st'].indexOf(ifdName) > -1) {
             t = 'Image'
@@ -79,6 +83,27 @@ export class ExifReader {
         const length = val[1]
         const value:Uint8Array = val[2]
         let pointer:number
+
+        // Reject values that extend past the TIFF data before
+        // allocating a format string or looping `length` times.
+        // A crafted IFD entry can declare a huge count in a tiny
+        // file; without this check load() exhausts the heap
+        // instead of throwing a catchable Error.
+        const typeSizes:Record<number, number> = {
+            1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8
+        }
+        if (t in typeSizes) {
+            const byteLength = length * typeSizes[t]
+            if (byteLength > 4) {
+                pointer = unpack(this.endianMark + 'L', value)[0] as number
+                if (pointer > this.tiftag!.length ||
+                        byteLength > this.tiftag!.length - pointer) {
+                    throw new Error('Exif might be wrong. IFD value ' +
+                        'extends past the end of the TIFF data. ' +
+                        'type:' + t + ' count:' + length)
+                }
+            }
+        }
 
         if (t === 1) { // BYTE
             if (length > 4) {
